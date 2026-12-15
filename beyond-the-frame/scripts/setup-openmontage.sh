@@ -18,11 +18,17 @@ if sys.version_info < (3, 10):
     raise SystemExit("OpenMontage requires Python 3.10+.")
 PY
 
-NODE_MAJOR="$(node -p 'Number(process.versions.node.split(".")[0])')"
-if [ "$NODE_MAJOR" -lt 22 ]; then
-  echo "OpenMontage requires Node.js 22.23.4+ (or supported newer 24.x/26.x patched releases)." >&2
-  exit 1
-fi
+node - <<'JS'
+const [major, minor, patch] = process.versions.node.split(".").map(Number);
+const supported =
+  (major === 22 && (minor > 23 || (minor === 23 && patch >= 4))) ||
+  (major === 24 && (minor > 22 || (minor === 22 && patch >= 1))) ||
+  (major === 26 && (minor > 12 || (minor === 12 && patch >= 1)));
+if (!supported) {
+  console.error("OpenMontage requires Node 22.23.4+, 24.22.1+, or 26.12.1+.");
+  process.exit(1);
+}
+JS
 
 mkdir -p "$(dirname "$DEST")"
 if [ -d "$DEST/.git" ]; then
