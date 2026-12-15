@@ -1,67 +1,79 @@
-name: OpenMontage setup and preflight
+name: Build Beyond the Frame Episode 01
 
 on:
   push:
     branches: [beyond-the-frame]
     paths:
       - ".github/workflows/openmontage-preflight.yml"
-      - "beyond-the-frame/scripts/setup-openmontage.sh"
-      - "beyond-the-frame/docs/OPENMONTAGE_SETUP.md"
+      - "beyond-the-frame/**"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: openmontage-preflight-${{ github.ref }}
+  group: beyond-frame-episode-001
   cancel-in-progress: true
 
 jobs:
-  install-and-preflight:
+  render-short:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Install system dependencies
+      - name: Install FFmpeg and offline Arabic TTS
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg make git
+          sudo apt-get install -y ffmpeg espeak-ng
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Set up Node
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22.23.4"
 
-      - name: Clone official OpenMontage
+      - name: Install Remotion dependencies
+        working-directory: beyond-the-frame
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check composition
+        working-directory: beyond-the-frame
+        run: npm run check
+
+      - name: Render animated vertical episode
+        working-directory: beyond-the-frame
         run: |
-          mkdir -p vendor
-          git clone --depth 1 https://github.com/OpenMontageInc/OpenMontage.git vendor/OpenMontage
+          mkdir -p out
+          npm run render:episode1
 
-      - name: Install OpenMontage
-        working-directory: vendor/OpenMontage
-        run: make setup
+      - name: Generate free Arabic narration
+        working-directory: beyond-the-frame
+        run: |
+          espeak-ng -v ar -s 142 -p 38 -a 165 -w out/narration.wav "في قلب الصحراء، مسافر وحيد لقى بوصلة قديمة مدفونة في الرمال. أول ما لمسها، بوابة غريبة بدأت تفتح. الخطوة الأولى بدأت، والرحلة قلبت الموازين. وفي نهاية الممر، ظهر باب ضخم عليه نقوش مضيئة. الباب ده ليه مفتاح، هنشوفه في الحلقة الجاية."
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/narration.wav
 
-      - name: Discover available providers (no paid generation)
-        working-directory: vendor/OpenMontage
-        run: make preflight
+      - name: Mix cinematic ambience and narration
+        working-directory: beyond-the-frame
+        run: |
+          ffmpeg -y -i out/episode-001.mp4 -i out/narration.wav \
+            -filter_complex "[1:a]highpass=f=100,lowpass=f=6500,acompressor=threshold=0.08:ratio=3:attack=15:release=220,volume=1.0[voice];sine=frequency=55:sample_rate=48000:duration=30,volume=0.035,afade=t=in:st=0:d=2,afade=t=out:st=27:d=3[drone];[voice][drone]amix=inputs=2:duration=first:dropout_transition=2,loudnorm=I=-16:TP=-1.5:LRA=11[a]" \
+            -map 0:v:0 -map "[a]" -c:v copy -c:a aac -b:a 192k \
+            -t 30 -movflags +faststart out/episode-001-final.mp4
 
-      - name: Validate HyperFrames runtime
-        working-directory: vendor/OpenMontage
-        run: make hyperframes-doctor
+      - name: Validate final MP4
+        working-directory: beyond-the-frame
+        run: |
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of json out/episode-001-final.mp4
+          ffprobe -v error -show_entries format=duration -of json out/episode-001-final.mp4
+          ffmpeg -v error -i out/episode-001-final.mp4 -f null -
 
-      - name: Upload diagnostic report
-        if: always()
+      - name: Upload finished Short
         uses: actions/upload-artifact@v4
         with:
-          name: openmontage-preflight-report
+          name: beyond-the-frame-episode-001
           path: |
-            vendor/OpenMontage/.env.example
-          if-no-files-found: ignore
-          retention-days: 7
+            beyond-the-frame/out/episode-001-final.mp4
+            beyond-the-frame/out/narration.wav
+          if-no-files-found: error
+          retention-days: 14
