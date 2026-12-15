@@ -321,9 +321,6 @@ export const BeyondTheFrame: React.FC = () => {
       <Sequence from={300} durationInFrames={300}>
         <Caption text="الخطوة الأولى بدأت.. والرحلة قلبت الموازين" />
       </Sequence>
-      <Sequence from={810} durationInFrames={90}>
-        <Caption text="الباب ده ليه مفتاح.. هنشوفه في الحلقة الجاية" />
-      </Sequence>
       <Grain />
       {/* Voiceover and subtitles will be added after the storyboard timing is approved. */}
     </AbsoluteFill>
