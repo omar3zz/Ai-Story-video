@@ -4,7 +4,6 @@ import {
   interpolate,
   Sequence,
   useCurrentFrame,
-  useVideoConfig,
 } from "remotion";
 
 const gold = "#f4c66a";
