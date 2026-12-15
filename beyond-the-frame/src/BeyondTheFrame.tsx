@@ -72,6 +72,32 @@ const Headline: React.FC<{ children: React.ReactNode; small?: boolean }> = ({
   </div>
 );
 
+
+const Caption: React.FC<{ text: string }> = ({ text }) => (
+  <div
+    style={{
+      position: "absolute",
+      left: 56,
+      right: 56,
+      bottom: 190,
+      padding: "24px 30px",
+      borderRadius: 22,
+      background: "rgba(3, 7, 17, .76)",
+      border: "1px solid rgba(244,198,106,.42)",
+      color: "#fff8e8",
+      fontFamily: "Tahoma, Arial, sans-serif",
+      fontSize: 43,
+      fontWeight: 800,
+      lineHeight: 1.5,
+      textAlign: "center",
+      direction: "rtl",
+      textShadow: "0 2px 12px #000",
+    }}
+  >
+    {text}
+  </div>
+);
+
 const DesertScene: React.FC = () => {
   const frame = useCurrentFrame();
   const glow = 0.6 + Math.sin(frame / 13) * 0.18;
