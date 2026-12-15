@@ -1,0 +1,68 @@
+name: OpenMontage setup and preflight
+
+on:
+  push:
+    branches: [beyond-the-frame]
+    paths:
+      - ".github/workflows/openmontage-preflight.yml"
+      - "beyond-the-frame/scripts/setup-openmontage.sh"
+      - "beyond-the-frame/docs/OPENMONTAGE_SETUP.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openmontage-preflight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install-and-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg make git
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+          cache: npm
+
+      - name: Clone official OpenMontage
+        run: |
+          mkdir -p vendor
+          git clone --depth 1 https://github.com/OpenMontageInc/OpenMontage.git vendor/OpenMontage
+
+      - name: Install OpenMontage
+        working-directory: vendor/OpenMontage
+        run: make setup
+
+      - name: Discover available providers (no paid generation)
+        working-directory: vendor/OpenMontage
+        run: make preflight
+
+      - name: Validate HyperFrames runtime
+        working-directory: vendor/OpenMontage
+        run: make hyperframes-doctor
+
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openmontage-preflight-report
+          path: |
+            vendor/OpenMontage/.env.example
+          if-no-files-found: ignore
+          retention-days: 7
