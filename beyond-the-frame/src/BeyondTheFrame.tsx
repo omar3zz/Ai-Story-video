@@ -1,10 +1,8 @@
 import React from "react";
 import {
   AbsoluteFill,
-  Audio,
   interpolate,
   Sequence,
-  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
@@ -77,7 +75,6 @@ const Headline: React.FC<{ children: React.ReactNode; small?: boolean }> = ({
 
 const DesertScene: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const glow = 0.6 + Math.sin(frame / 13) * 0.18;
   const compassScale = interpolate(frame, [0, 100, 220, 300], [0.55, 1, 1.08, 1.35]);
   return (
@@ -294,8 +291,7 @@ export const BeyondTheFrame: React.FC = () => {
         <Outro />
       </Sequence>
       <Grain />
-      {/* Add a licensed/owned narration file at public/audio/episode-001.mp3 to enable voiceover. */}
-      {frame >= 0 ? null : <Audio src={staticFile("audio/episode-001.mp3")} />}
+      {/* Voiceover and subtitles will be added after the storyboard timing is approved. */}
     </AbsoluteFill>
   );
 };
