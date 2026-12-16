@@ -139,7 +139,7 @@ aim(camera, target)
 camera.location = (3.8, -7.8, 2.8)
 camera.keyframe_insert(data_path="location", frame=1)
 camera.location = (2.1, -6.5, 2.25)
-camera.keyframe_insert(data_path="location", frame=120)
+camera.keyframe_insert(data_path="location", frame=48)
 aim(camera, target)
 
 def area(name, location, power, color, size, target):
