@@ -11,6 +11,7 @@ if not args:
     raise SystemExit("Usage: blender -b --python blender_ara_hero_preview.py -- <hero.glb> <output.mp4>")
 hero_path = os.path.abspath(args[0])
 output_path = os.path.abspath(args[1] if len(args) > 1 else "/content/btf_hero_preview.mp4")
+frames_dir = output_path + ".frames"
 if not os.path.isfile(hero_path):
     raise SystemExit(f"GLB not found: {hero_path}")
 
@@ -162,16 +163,12 @@ scene.render.resolution_percentage = 100
 scene.render.fps = 24
 scene.frame_start = 1
 scene.frame_end = 120
-scene.render.image_settings.file_format = "FFMPEG"
-scene.render.ffmpeg.format = "MPEG4"
-scene.render.ffmpeg.codec = "H264"
-scene.render.ffmpeg.constant_rate_factor = "MEDIUM"
-scene.render.ffmpeg.ffmpeg_preset = "GOOD"
-scene.render.filepath = output_path
+scene.render.image_settings.file_format = "PNG"
+scene.render.filepath = os.path.join(frames_dir, "frame_")
 scene.world.color = (0.008, 0.012, 0.025)
 scene.view_settings.view_transform = "AgX"
 scene.render.film_transparent = False
 scene.frame_set(1)
-os.makedirs(os.path.dirname(output_path), exist_ok=True)
+os.makedirs(frames_dir, exist_ok=True)
 bpy.ops.render.render(animation=True)
-print("PREVIEW_RENDERED", output_path, os.path.getsize(output_path))
+print("PREVIEW_FRAMES_RENDERED", frames_dir)
