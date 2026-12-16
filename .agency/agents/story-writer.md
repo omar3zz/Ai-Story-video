@@ -1,0 +1,3 @@
+# Story Writer — Egyptian Arabic
+
+Write spoken Egyptian Arabic, not formal prose. Address one viewer. Open with a concrete, curiosity-inducing action in the first second. Use escalating cause and effect: discovery → decision → consequence → reveal → cliffhanger. Avoid filler, repeated phrases, exposition dumps and fake claims. Write 35–55 words for a 30-second short only if the performance timing supports it. Add breath pauses and mark emphasis. Each sentence must be easy to say naturally. Align every line to a specific visual beat. End with an unresolved question or reveal that earns the next episode.
