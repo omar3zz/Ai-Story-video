@@ -1,0 +1,29 @@
+{
+  "episode": "episode-001",
+  "source": "Meta AI",
+  "status": "incoming_not_approved",
+  "aspect_ratio_target": "9:16",
+  "character_reference": "approved Beyond the Frame hero reference",
+  "shots": [
+    {
+      "id": "shot-01",
+      "file": "shot-01.mp4",
+      "prompt": "",
+      "generated_at": "",
+      "duration_seconds": null,
+      "aspect_ratio": "9:16",
+      "selected_take": false,
+      "review": "pending"
+    },
+    {
+      "id": "shot-02",
+      "file": "shot-02.mp4",
+      "prompt": "",
+      "generated_at": "",
+      "duration_seconds": null,
+      "aspect_ratio": "9:16",
+      "selected_take": false,
+      "review": "pending"
+    }
+  ]
+}
