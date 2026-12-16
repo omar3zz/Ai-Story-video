@@ -25,7 +25,7 @@
     "makeup": 0,
     "outfit": "none",
     "top": "techwear_jacket",
-    "jacket": "overcoat",
+    "jacket": "none",
     "bottom": "cargo_pants",
     "shoes": "combat_boots",
     "hat": "none",
@@ -36,11 +36,6 @@
     "garmentStyles": {
       "techwear_jacket": {
         "pattern": "techwear",
-        "color": "#49372B",
-        "color2": "#211B18"
-      },
-      "overcoat": {
-        "pattern": "solid",
         "color": "#49372B",
         "color2": "#211B18"
       },
