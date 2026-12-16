@@ -1,0 +1,176 @@
+{
+  "series": "ما وراء اللقطة",
+  "series_en": "Beyond the Frame",
+  "episode": 1,
+  "title": "مفتاح الزمن الضائع",
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "target_duration_seconds": 30
+  },
+  "genre": [
+    "mystic sci-fi",
+    "cinematic mystery"
+  ],
+  "language": "Egyptian Arabic",
+  "creative_status": "STORY_DRAFT_NOT_APPROVED",
+  "logline": "مسافر يعثر على بوصلة لا تشير إلى الشمال، بل تقوده إلى نسخة أخرى من نفسه سبقتْه إلى ممر خارج الزمن.",
+  "dramatic_question": "مين اللي وصل للممر قبله، وليه البوصلة بتعرفه؟",
+  "story_value": "كشف أن الرحلة ليست اكتشاف مكان جديد؛ إنها مواجهة أثر نسخة سابقة من المسافر.",
+  "continuity_bible": {
+    "traveler": "واحد مسافر بالغ، silhouette واضح، عباءة سفر داكنة متربة، نفس الملابس والهيئة في كل اللقطات؛ لا تغيّر ملامحه أو ملابسه بين المشاهد.",
+    "compass": "بوصلة نحاسية قديمة دائرية، زجاج مخدوش، إبرة مضيئة بلون cyan، نقش دائري صغير على الغطاء.",
+    "palette": "midnight navy, obsidian black, aged brass, restrained cyan glow, warm sand highlights",
+    "visual_rules": [
+      "cinematic photoreal look",
+      "motivated camera movement",
+      "one clear focal action per shot",
+      "no floating decorative geometry without story purpose",
+      "no text baked into generated image"
+    ]
+  },
+  "beats": [
+    {
+      "id": "B1",
+      "time": [
+        0,
+        3
+      ],
+      "purpose": "hook",
+      "narration": "البوصلة دي كانت مدفونة من سنين… بس أول ما لمسها، الإبرة ما دارتش للشمال.",
+      "shot": "Extreme close-up: fingers brush sand from a brass compass; the needle snaps toward the traveler, not north.",
+      "camera": "macro push-in, shallow depth of field",
+      "sound": [
+        "sand scrape",
+        "metal click",
+        "brief low pulse"
+      ]
+    },
+    {
+      "id": "B2",
+      "time": [
+        3,
+        7
+      ],
+      "purpose": "inciting discovery",
+      "narration": "دارت ناحيته هو… وبعدها الأرض تحت رجله بدأت تنوّر.",
+      "shot": "Over-shoulder medium shot: a thin cyan map-line spreads under the sand from the compass toward his boots.",
+      "camera": "slow over-shoulder arc",
+      "sound": [
+        "sub-bass swell",
+        "granular shimmer"
+      ]
+    },
+    {
+      "id": "B3",
+      "time": [
+        7,
+        11
+      ],
+      "purpose": "decision",
+      "narration": "كان المفروض يجري… لكنه قرّب إيده أكتر.",
+      "shot": "Close shot: traveler hesitates, then reaches; compass light reflects in his eye/face silhouette.",
+      "camera": "controlled push-in, hold on hesitation",
+      "sound": [
+        "heartbeat-like thump",
+        "cloth movement"
+      ]
+    },
+    {
+      "id": "B4",
+      "time": [
+        11,
+        15
+      ],
+      "purpose": "transformation",
+      "narration": "في ثانية، الرمل اتشقّ… والصحراء اختفت من حواليه.",
+      "shot": "Match cut from circular compass engraving to a circular portal; sand grains lift and become corridor dust.",
+      "camera": "match-shape transition with forward motion",
+      "sound": [
+        "rising air suck",
+        "impact into new ambience"
+      ]
+    },
+    {
+      "id": "B5",
+      "time": [
+        15,
+        20
+      ],
+      "purpose": "new world / escalation",
+      "narration": "لقى نفسه في ممر أسود… وكل كرة نور فيه كانت بتتحرك كأنها بتراقبه.",
+      "shot": "Wide tracking shot through obsidian corridor; suspended lights turn one by one toward the traveler.",
+      "camera": "low forward tracking shot",
+      "sound": [
+        "deep corridor reverb",
+        "sparse glassy tones"
+      ]
+    },
+    {
+      "id": "B6",
+      "time": [
+        20,
+        24
+      ],
+      "purpose": "reveal",
+      "narration": "بس اللي جمّده مكانه… إن التماثيل على الجانبين كانت شبهه.",
+      "shot": "Reveal of repeated statues in the traveler's exact silhouette, each holding a broken compass.",
+      "camera": "slow lateral reveal then rack focus",
+      "sound": [
+        "music drops",
+        "single metallic tick"
+      ]
+    },
+    {
+      "id": "B7",
+      "time": [
+        24,
+        28
+      ],
+      "purpose": "cliffhanger",
+      "narration": "آخر تمثال فتح عينه… وقال له: اتأخرت.",
+      "shot": "Close-up on statue eye opening; cut to traveler's reaction; eye glow matches compass needle.",
+      "camera": "fast motivated push-in then sharp reaction cut",
+      "sound": [
+        "stone crack",
+        "whisper with long reverb"
+      ]
+    },
+    {
+      "id": "B8",
+      "time": [
+        28,
+        30
+      ],
+      "purpose": "next-episode question",
+      "narration": "مين اللي وصل قبله؟",
+      "shot": "Door seam lights up behind the statue; hard cut to black before reveal.",
+      "camera": "light bridge to black",
+      "sound": [
+        "door mechanism begins",
+        "abrupt silence"
+      ]
+    }
+  ],
+  "edit_rules": {
+    "audio_is_timing_spine": true,
+    "shot_change_target_seconds": [
+      2,
+      4
+    ],
+    "transition_must_have_motivation": true,
+    "no_generic_outro": true,
+    "captions": "sentence-level timing from final audio; high contrast; mobile safe areas",
+    "mix": "voice forward; music ducked under speech; sound effects punctuate story beats"
+  },
+  "qa_gates": {
+    "story": "Every beat changes the situation or viewer understanding; no narration that merely describes an already-visible object.",
+    "voice": "Natural Egyptian spoken delivery, expressive emphasis, no clipped robotic cadence; reject if pronunciation or timing fails.",
+    "visual": "same traveler, compass, clothing and palette; every shot has a visible action/reveal.",
+    "edit": "transitions motivated by matching action, shape, light, geography or sound.",
+    "technical": "1080x1920, 30fps, 25-35 seconds, full decode, audible dialogue, synced captions.",
+    "release": "FAIL_CLOSED unless all measurable gates pass and creative review is explicitly recorded."
+  }
+}
