@@ -20,15 +20,17 @@
   "dramatic_question": "مين اللي وصل للممر قبله، وليه البوصلة بتعرفه؟",
   "story_value": "كشف أن الرحلة ليست اكتشاف مكان جديد؛ إنها مواجهة أثر نسخة سابقة من المسافر.",
   "continuity_bible": {
-    "traveler": "واحد مسافر بالغ، silhouette واضح، عباءة سفر داكنة متربة، نفس الملابس والهيئة في كل اللقطات؛ لا تغيّر ملامحه أو ملابسه بين المشاهد.",
-    "compass": "بوصلة نحاسية قديمة دائرية، زجاج مخدوش، إبرة مضيئة بلون cyan، نقش دائري صغير على الغطاء.",
-    "palette": "midnight navy, obsidian black, aged brass, restrained cyan glow, warm sand highlights",
+    "traveler": "BTF-EXPLORER-2069 (The Explorer): same adult male identity in every shot; warm medium-olive skin, dark brown eyes, dense naturally tousled black hair, subtle short stubble; weathered charcoal-brown/dark-umber travel jacket with raised soft collar, dark utility trousers, rugged dark hiking boots, compact dark expedition backpack, simple watch on left wrist. No hooded cloak, hat, sunglasses, logos or random accessories. Use the canonical approved 3D master asset; never regenerate a different face per shot.",
+    "character_lock": "beyond-the-frame/production/CHARACTER_LOCK.md",
+    "compass": "Circular aged-brass compass with glass face and star-shaped needle; same scale, finish and design in every shot. Restrained cyan reflection only when active.",
+    "palette": "charcoal and dark umber character wardrobe; warm desert amber against midnight navy/obsidian environments; restrained cyan compass accent.",
     "visual_rules": [
-      "cinematic photoreal look",
+      "cinematic stylized 3D adventure-film look",
       "motivated camera movement",
       "one clear focal action per shot",
       "no floating decorative geometry without story purpose",
-      "no text baked into generated image"
+      "no text baked into generated image",
+      "preserve BTF-EXPLORER-2069 face, hair, body proportions, costume and props across all shots"
     ]
   },
   "beats": [
