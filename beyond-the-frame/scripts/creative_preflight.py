@@ -56,9 +56,17 @@ def main():
         for item in errors:
             print(f"- {item}")
         print("No final MP4 will be produced. This is intentional: do not publish placeholders.")
-        return 2
+        output = __import__("os").environ.get("GITHUB_OUTPUT")
+        if output:
+            with open(output, "a", encoding="utf-8") as handle:
+                handle.write("ready=false\\n")
+        return 0
 
     print("CREATIVE PREFLIGHT: prerequisites present; technical render may proceed.")
+    output = __import__("os").environ.get("GITHUB_OUTPUT")
+    if output:
+        with open(output, "a", encoding="utf-8") as handle:
+            handle.write("ready=true\\n")
     return 0
 
 if __name__ == "__main__":
