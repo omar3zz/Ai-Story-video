@@ -31,10 +31,10 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Generate rigged adventurer character with free Ara 3D Gen CLI
+      - name: Generate the series hero from the versioned character identity file
         run: |
           mkdir -p artifacts
-          npx --yes ara3d export --preset "The Adventurer" --detail high --formats glb --out artifacts/hero-candidate
+          npx --yes ara3d export --params beyond-the-frame/production/hero-character.ara.json --detail high --formats glb --animations idle,walk,run,talking,look_around --out artifacts/hero-candidate
 
       - name: Verify exported GLB exists and is non-empty
         run: |
