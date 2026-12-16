@@ -1,0 +1,36 @@
+{
+  "character_id": "BTF-EXPLORER-2069",
+  "identity_version": "1.0.0-candidate",
+  "identity_lock": "beyond-the-frame/production/CHARACTER_LOCK.md",
+  "design_source": "beyond-the-frame/production/CHARACTER_IDENTITY_BIBLE.md",
+  "generator_parameters": "beyond-the-frame/production/hero-character.ara.json",
+  "asset_status": "BUILT_CANDIDATE_AWAITING_VISUAL_APPROVAL",
+  "canonical_artifact": {
+    "workflow": "Build Beyond the Frame Hero Candidate",
+    "run_id": 49908810472,
+    "artifact_id": 17051649908,
+    "artifact_name": "beyond-frame-hero-candidate-and-preview",
+    "artifact_size_bytes": 9476729,
+    "expires_at": "2026-12-30T21:59:40Z",
+    "run_url": "https://github.com/omar3zz/Ai-Story-video/actions/runs/49908810472",
+    "contents_expected": [
+      "Ara-generated rigged hero GLB",
+      "beyond-frame-hero-preview.mp4",
+      "character.schema.json"
+    ]
+  },
+  "visual_approval": {
+    "approved": false,
+    "reason": "Artifact build and technical MP4 validation succeeded, but the model and preview have not yet been visually inspected.",
+    "required_checks": [
+      "face and skin tone match the identity bible",
+      "hair and stubble match",
+      "jacket, trousers, boots and backpack match",
+      "left wristwatch and brass compass are present and consistent",
+      "front, three-quarter, profile and rear silhouette are acceptable",
+      "rig motion has no visible mesh deformation failures"
+    ]
+  },
+  "reuse_policy": "All episode shots must use this same master character asset after visual approval. Do not generate independent replacement faces or costume variants.",
+  "last_verified": "2026-12-16"
+}
