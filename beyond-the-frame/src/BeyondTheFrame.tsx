@@ -318,7 +318,7 @@ export const BeyondTheFrame: React.FC = () => {
       <Sequence from={0} durationInFrames={360}>
         <Caption text="لقى بوصلة بتفتح بوابة.. واللي حصل بعدها محدش توقعه" />
       </Sequence>
-      <Sequence from={300} durationInFrames={300}>
+      <Sequence from={1200} durationInFrames={1200}>
         <Caption text="الخطوة الأولى بدأت.. والرحلة قلبت الموازين" />
       </Sequence>
       <Grain />
