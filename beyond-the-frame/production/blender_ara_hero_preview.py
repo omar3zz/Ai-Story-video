@@ -100,8 +100,8 @@ area("Cool fill", (3.5, -2.0, height * 0.85), 650, (0.58, 0.72, 1.0), 3.5, (0, 0
 area("Back rim", (0, 2.5, height * 1.1), 1000, (1.0, 0.48, 0.22), 3.0, (0, 0, height * 0.55))
 
 scene.render.engine = "BLENDER_EEVEE"
-scene.render.resolution_x = 540
-scene.render.resolution_y = 960
+scene.render.resolution_x = 1080
+scene.render.resolution_y = 1920
 scene.render.resolution_percentage = 100
 scene.render.fps = 24
 scene.frame_start = 1
