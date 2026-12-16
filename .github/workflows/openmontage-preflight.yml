@@ -24,6 +24,9 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
+      - name: Fail closed until real cinematic assets and voice review exist
+        run: python beyond-the-frame/scripts/creative_preflight.py
+
       - name: Install FFmpeg
         run: |
           sudo apt-get update
