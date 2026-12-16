@@ -24,15 +24,20 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Install Blender and runtime dependencies
+      - name: Install pinned Blender 4.2.0 LTS runtime
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender curl unzip
+          sudo apt-get install -y curl xz-utils
+          BLENDER_VERSION="4.2.0"
+          BLENDER_ARCHIVE="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          curl -L --fail --retry 3 "https://download.blender.org/release/Blender4.2/${BLENDER_ARCHIVE}" -o "/tmp/${BLENDER_ARCHIVE}"
+          sudo tar -xJf "/tmp/${BLENDER_ARCHIVE}" -C /opt
+          sudo ln -sfn "/opt/blender-${BLENDER_VERSION}-linux-x64/blender" /usr/local/bin/blender
           blender --version | head -n 2
           python3 - <<'PY'
           import subprocess, re
           out = subprocess.check_output(["blender", "--version"], text=True)
-          m = re.search(r"Blender (\d+)\.(\d+)", out)
+          m = re.search(r"Blender (\\d+)\\.(\\d+)", out)
           assert m and tuple(map(int, m.groups())) >= (4, 2), f"Blender 4.2+ required, got: {out}"
           PY
 
