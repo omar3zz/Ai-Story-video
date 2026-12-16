@@ -5,6 +5,7 @@ on:
     branches: [beyond-the-frame]
     paths:
       - ".github/workflows/openmontage-preflight.yml"
+      - ".agency/**"
       - "beyond-the-frame/**"
   workflow_dispatch:
 
@@ -23,19 +24,27 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Install FFmpeg and offline Arabic TTS
+      - name: Install FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg espeak-ng
+          sudo apt-get install -y ffmpeg
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22.23.4"
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
       - name: Install Remotion dependencies
         working-directory: beyond-the-frame
         run: npm install --no-audit --no-fund
+
+      - name: Install free neural Arabic TTS
+        run: python -m pip install --disable-pip-version-check edge-tts
 
       - name: Type-check composition
         working-directory: beyond-the-frame
@@ -47,17 +56,17 @@ jobs:
           mkdir -p out
           npm run render:episode1
 
-      - name: Generate free Arabic narration
+      - name: Generate expressive Egyptian Arabic narration
         working-directory: beyond-the-frame
         run: |
-          espeak-ng -v ar -s 142 -p 38 -a 165 -w out/narration.wav "في قلب الصحراء، مسافر وحيد لقى بوصلة قديمة مدفونة في الرمال. أول ما لمسها، بوابة غريبة بدأت تفتح. الخطوة الأولى بدأت، والرحلة قلبت الموازين. وفي نهاية الممر، ظهر باب ضخم عليه نقوش مضيئة. الباب ده ليه مفتاح، هنشوفه في الحلقة الجاية."
-          ffprobe -v error -show_entries format=duration -of csv=p=0 out/narration.wav
+          python scripts/generate_voice.py out/narration.mp3
+          ffprobe -v error -show_entries format=duration -of csv=p=0 out/narration.mp3
 
-      - name: Mix cinematic ambience and narration
+      - name: Mix cinematic sound design and narration
         working-directory: beyond-the-frame
         run: |
-          ffmpeg -y -i out/episode-001.mp4 -i out/narration.wav \
-            -filter_complex "[1:a]highpass=f=100,lowpass=f=6500,acompressor=threshold=0.08:ratio=3:attack=15:release=220,volume=1.0[voice];sine=frequency=55:sample_rate=48000:duration=30,volume=0.035,afade=t=in:st=0:d=2,afade=t=out:st=27:d=3[drone];[voice][drone]amix=inputs=2:duration=first:dropout_transition=2,loudnorm=I=-16:TP=-1.5:LRA=11[a]" \
+          ffmpeg -y -i out/episode-001.mp4 -i out/narration.mp3 \
+            -filter_complex "[1:a]highpass=f=90,lowpass=f=8500,acompressor=threshold=0.12:ratio=2.2:attack=20:release=260:makeup=2,volume=1.35[voice];anoisesrc=color=pink:sample_rate=48000:duration=30,lowpass=f=180,volume=0.10,afade=t=in:st=0:d=2,afade=t=out:st=26:d=4[rumble];sine=frequency=48:sample_rate=48000:duration=30,volume=0.025,afade=t=in:st=0:d=3,afade=t=out:st=27:d=3[drone];[rumble][drone]amix=inputs=2:duration=longest[bed];[voice][bed]amix=inputs=2:duration=first:dropout_transition=2,loudnorm=I=-16:TP=-1.5:LRA=11[a]" \
             -map 0:v:0 -map "[a]" -c:v copy -c:a aac -b:a 192k \
             -t 30 -movflags +faststart out/episode-001-final.mp4
 
@@ -68,12 +77,12 @@ jobs:
           ffprobe -v error -show_entries format=duration -of json out/episode-001-final.mp4
           ffmpeg -v error -i out/episode-001-final.mp4 -f null -
 
-      - name: Upload finished Short
+      - name: Upload finished Short and source narration
         uses: actions/upload-artifact@v4
         with:
           name: beyond-the-frame-episode-001
           path: |
             beyond-the-frame/out/episode-001-final.mp4
-            beyond-the-frame/out/narration.wav
+            beyond-the-frame/out/narration.mp3
           if-no-files-found: error
           retention-days: 14
