@@ -23,7 +23,7 @@ const Grain: React.FC = () => (
 );
 
 const Stars: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useCurrentFrame() / 4;
   return (
     <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
       {Array.from({ length: 48 }).map((_, i) => {
@@ -99,7 +99,7 @@ const Caption: React.FC<{ text: string }> = ({ text }) => (
 );
 
 const DesertScene: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useCurrentFrame() / 4;
   const glow = 0.6 + Math.sin(frame / 13) * 0.18;
   const compassScale = interpolate(frame, [0, 100, 220, 300], [0.55, 1, 1.08, 1.35]);
   return (
@@ -171,7 +171,7 @@ const DesertScene: React.FC = () => {
 };
 
 const PortalScene: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useCurrentFrame() / 4;
   const rotate = frame * 0.35;
   return (
     <AbsoluteFill
@@ -218,7 +218,7 @@ const PortalScene: React.FC = () => {
 };
 
 const DoorScene: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useCurrentFrame() / 4;
   const light = 0.55 + Math.sin(frame / 11) * 0.25;
   return (
     <AbsoluteFill
@@ -275,7 +275,7 @@ const DoorScene: React.FC = () => {
 };
 
 const Outro: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useCurrentFrame() / 4;
   const opacity = interpolate(frame, [0, 12, 85], [0, 1, 1], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill
@@ -299,23 +299,23 @@ const Outro: React.FC = () => {
 };
 
 export const BeyondTheFrame: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useCurrentFrame() / 4;
   const fadeIn = interpolate(frame, [0, 20], [0, 1], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ backgroundColor: "#050711", opacity: fadeIn }}>
-      <Sequence from={0} durationInFrames={300}>
+      <Sequence from={0} durationInFrames={1200}>
         <DesertScene />
       </Sequence>
-      <Sequence from={300} durationInFrames={300}>
+      <Sequence from={1200} durationInFrames={1200}>
         <PortalScene />
       </Sequence>
-      <Sequence from={600} durationInFrames={210}>
+      <Sequence from={2400} durationInFrames={840}>
         <DoorScene />
       </Sequence>
-      <Sequence from={810} durationInFrames={90}>
+      <Sequence from={3240} durationInFrames={360}>
         <Outro />
       </Sequence>
-      <Sequence from={0} durationInFrames={90}>
+      <Sequence from={0} durationInFrames={360}>
         <Caption text="لقى بوصلة بتفتح بوابة.. واللي حصل بعدها محدش توقعه" />
       </Sequence>
       <Sequence from={300} durationInFrames={300}>
