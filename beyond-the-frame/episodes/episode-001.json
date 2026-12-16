@@ -7,7 +7,7 @@
     "aspect_ratio": "9:16",
     "width": 1080,
     "height": 1920,
-    "fps": 30,
+    "fps": 120,
     "target_duration_seconds": 30
   },
   "genre": [
@@ -172,7 +172,7 @@
     "voice": "Natural Egyptian spoken delivery, expressive emphasis, no clipped robotic cadence; reject if pronunciation or timing fails.",
     "visual": "same traveler, compass, clothing and palette; every shot has a visible action/reveal.",
     "edit": "transitions motivated by matching action, shape, light, geography or sound.",
-    "technical": "1080x1920, 30fps, 25-35 seconds, full decode, audible dialogue, synced captions.",
+    "technical": "1080x1920, 120fps, 25-35 seconds, full decode, audible dialogue, synced captions.",
     "release": "FAIL_CLOSED unless all measurable gates pass and creative review is explicitly recorded."
   }
 }
