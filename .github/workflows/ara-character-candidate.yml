@@ -44,7 +44,7 @@ jobs:
       - name: Install Blender and FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg python3-numpy
+          sudo apt-get install -y blender ffmpeg python3-numpy libegl1 libgl1 libgles2 libxrender1 libxi6
 
       - name: Render a real 3D hero motion preview
         run: |
