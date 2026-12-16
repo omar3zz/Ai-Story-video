@@ -1,0 +1,61 @@
+name: Beyond the Frame MPFB2 Character Pipeline Preflight
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [beyond-the-frame]
+    paths:
+      - ".github/workflows/mpfb2-character-preflight.yml"
+      - "beyond-the-frame/production/mpfb2_preflight.py"
+      - "beyond-the-frame/production/CHARACTER_PIPELINE_DECISION.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: beyond-frame-mpfb2-preflight
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Install Blender and runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender curl unzip
+          blender --version | head -n 2
+          python3 - <<'PY'
+          import subprocess, re
+          out = subprocess.check_output(["blender", "--version"], text=True)
+          m = re.search(r"Blender (\d+)\.(\d+)", out)
+          assert m and tuple(map(int, m.groups())) >= (4, 2), f"Blender 4.2+ required, got: {out}"
+          PY
+
+      - name: Install pinned MPFB2 release
+        run: |
+          mkdir -p "$HOME/.config/blender/4.2/scripts/addons"
+          curl -L --fail --retry 3 https://github.com/makehumancommunity/mpfb2/archive/refs/tags/v2.0.18.zip -o /tmp/mpfb2.zip
+          mkdir -p /tmp/mpfb2-src
+          unzip -q /tmp/mpfb2.zip -d /tmp/mpfb2-src
+          SRC="$(find /tmp/mpfb2-src -mindepth 1 -maxdepth 1 -type d -name 'mpfb2-*' | head -n 1)"
+          test -n "$SRC"
+          cp -R "$SRC/src/mpfb" "$HOME/.config/blender/4.2/scripts/addons/mpfb"
+          test -f "$HOME/.config/blender/4.2/scripts/addons/mpfb/__init__.py"
+
+      - name: Verify MPFB2 and Rigify services in headless Blender
+        run: |
+          blender -b -t 2 --python beyond-the-frame/production/mpfb2_preflight.py 2>&1 | tee mpfb2-preflight.log
+          grep -q 'BTF_MPFB_PREFLIGHT=' mpfb2-preflight.log
+
+      - name: Upload preflight report
+        uses: actions/upload-artifact@v4
+        with:
+          name: beyond-frame-mpfb2-preflight
+          path: mpfb2-preflight.log
+          if-no-files-found: error
+          retention-days: 14
