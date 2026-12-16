@@ -8,24 +8,24 @@
     "seed": 2069,
     "gender": 1,
     "ageYears": 24,
-    "muscle": 0.58,
-    "weight": 0.43,
+    "muscle": 0.56,
+    "weight": 0.46,
     "height": 0.58,
-    "proportions": 0.55,
+    "proportions": 0.52,
     "african": 0.28,
     "asian": 0.08,
     "caucasian": 0.64,
     "skin": "auto",
-    "skinTint": "#C88F70",
+    "skinTint": "#A9785D",
     "eyes": "darkbrown",
     "hair": "short02",
-    "hairColor": "#171311",
+    "hairColor": "#090807",
     "facialHair": "stubble",
-    "beardColor": "#171311",
+    "beardColor": "#090807",
     "makeup": 0,
     "outfit": "none",
-    "top": "techwear_jacket",
-    "jacket": "none",
+    "top": "fatigue_shirt",
+    "jacket": "overcoat",
     "bottom": "cargo_pants",
     "shoes": "combat_boots",
     "hat": "none",
@@ -34,8 +34,13 @@
       "watch"
     ],
     "garmentStyles": {
-      "techwear_jacket": {
-        "pattern": "techwear",
+      "fatigue_shirt": {
+        "pattern": "solid",
+        "color": "#332820",
+        "color2": "#211B18"
+      },
+      "overcoat": {
+        "pattern": "workwear",
         "color": "#49372B",
         "color2": "#211B18"
       },
