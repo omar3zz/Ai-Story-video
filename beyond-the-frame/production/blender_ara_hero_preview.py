@@ -102,7 +102,7 @@ inner.data.materials.append(cyan)
 inner.rotation_euler[1] = 0
 inner.keyframe_insert(data_path="rotation_euler", frame=1)
 inner.rotation_euler[1] = math.radians(160)
-inner.keyframe_insert(data_path="rotation_euler", frame=48)
+inner.keyframe_insert(data_path="rotation_euler", frame=72)
 
 # Foreground compass prop.
 bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.38, depth=0.09, location=(0, -1.55, 0.12))
@@ -122,7 +122,7 @@ needle.data.materials.append(gold)
 needle.rotation_euler[2] = math.radians(20)
 needle.keyframe_insert(data_path="rotation_euler", frame=1)
 needle.rotation_euler[2] = math.radians(155)
-needle.keyframe_insert(data_path="rotation_euler", frame=48)
+needle.keyframe_insert(data_path="rotation_euler", frame=72)
 
 def aim(obj, target):
     obj.rotation_euler = (Vector(target) - obj.location).to_track_quat("-Z", "Y").to_euler()
@@ -134,13 +134,16 @@ camera.name = "Hero preview camera"
 camera.data.lens = 48
 scene = bpy.context.scene
 scene.camera = camera
-target = (0, 0.35, 1.05)
+# Frame the complete character from its measured bounds rather than assuming a fixed height.
+char_height = max(1.0, max_v.z - min_v.z)
+target = (0, 0, char_height * 0.52)
+camera.data.lens = 42
+camera.location = (char_height * 0.12, -char_height * 3.25, char_height * 0.72)
 aim(camera, target)
-camera.location = (3.8, -7.8, 2.8)
 camera.keyframe_insert(data_path="location", frame=1)
-camera.location = (2.1, -6.5, 2.25)
-camera.keyframe_insert(data_path="location", frame=48)
+camera.location = (char_height * 0.32, -char_height * 3.05, char_height * 0.82)
 aim(camera, target)
+camera.keyframe_insert(data_path="location", frame=72)
 
 def area(name, location, power, color, size, target):
     bpy.ops.object.light_add(type="AREA", location=location)
@@ -157,12 +160,12 @@ area("Warm portal rim", (0, 2.2, 4), 950, (1.0, 0.34, 0.08), 3, (0, 0, 1.2))
 area("Side fill", (-4, -1, 3), 500, (0.2, 0.34, 0.7), 3, (0, 0, 1))
 
 scene.render.engine = "BLENDER_EEVEE"
-scene.render.resolution_x = 360
-scene.render.resolution_y = 640
+scene.render.resolution_x = 540
+scene.render.resolution_y = 960
 scene.render.resolution_percentage = 100
 scene.render.fps = 24
 scene.frame_start = 1
-scene.frame_end = 48
+scene.frame_end = 72
 # Keep CI previews deterministic and fast; this is a motion/continuity check.
 if hasattr(scene, "eevee"):
     scene.eevee.taa_render_samples = 8
