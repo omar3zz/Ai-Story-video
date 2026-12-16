@@ -27,7 +27,7 @@ jobs:
       - name: Install Blender 4.2.23 LTS and FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y curl xz-utils ffmpeg
+          sudo apt-get install -y curl xz-utils ffmpeg libegl1 libgl1 libxrender1 libxi6 libxkbcommon0 libsm6 libice6
           BLENDER_VERSION="4.2.23"
           ARCHIVE="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
           curl -L --fail --retry 3 "https://download.blender.org/release/Blender4.2/${ARCHIVE}" -o "/tmp/${ARCHIVE}"
