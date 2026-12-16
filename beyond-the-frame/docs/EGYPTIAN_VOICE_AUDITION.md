@@ -1,0 +1,47 @@
+# Egyptian narrator audition — Episode 01
+
+This is an optional GPU/Colab audition, not a GitHub Actions job. VoiceTut-TTS is Egyptian-Arabic fine-tuned and its upstream README documents a Python API, built-in speakers, sentence streaming, and speed/step controls. Upstream performance figures are measured on an NVIDIA T4; they are not a guarantee for CPU-only CI.
+
+## Install in a Colab GPU runtime
+
+    pip install torch --index-url https://download.pytorch.org/whl/cu121
+    pip install git+https://github.com/k2-fsa/OmniVoice.git
+    pip install voicetut-tts
+
+Use a GPU runtime when available. Do not install or run this heavyweight model in a normal GitHub-hosted CPU runner.
+
+## Run
+
+    python scripts/voice_audition.py --out-dir artifacts/voice-audition
+
+The script creates Mohammed/ and Ahmed/ folders containing sentence-sized WAV takes, plus audition_manifest.json with exact text, voice, speed and output paths.
+
+Listen to the takes and choose a voice in voice_review.json. Do not silently accept the first voice. If Colab has no compatible GPU or model download is unavailable, mark the voice stage BLOCKED; do not fall back to robotic eSpeak/gTTS.
+
+## Direction rules
+
+- Egyptian colloquial delivery, like a friend telling a strange incident—not a news bulletin or formal documentary announcer.
+- Keep clauses short. Put the reveal at the end of a sentence; do not flatten every line into the same cadence.
+- Render each beat separately so the editor can create real pauses before the reveal and trim breaths naturally.
+- Use speed 0.96–1.02 for the dramatic baseline; audition speed 1.0 first. Do not slow the whole narration to fake emotion.
+- Keep music below speech and use silence strategically before the line «اتأخرت».
+- Never add SSML or emotional tags unless the selected model/API explicitly supports them.
+
+## Episode 01 audition text
+
+1. البوصلة دي كانت مدفونة من سنين… بس أول ما لمسها، الإبرة ما دارتش للشمال.
+2. دارت ناحيته هو… وبعدها الأرض تحت رجله بدأت تنوّر.
+3. كان المفروض يجري… لكنه قرّب إيده أكتر.
+4. في ثانية، الرمل اتشقّ… والصحراء اختفت من حواليه.
+5. لقى نفسه في ممر أسود… وكل كرة نور فيه كانت بتتحرك كأنها بتراقبه.
+6. بس اللي جمّده مكانه… إن التماثيل على الجانبين كانت شبهه.
+7. آخر تمثال فتح عينه… وقال له: اتأخرت.
+8. مين اللي وصل قبله؟
+
+The narration is a draft; the writer/editor may revise it after a timing pass. Do not add generic filler or explain the visual twice.
+
+## Review file
+
+Create voice_review.json after audition with status NEEDS_REVIEW, selected_speaker null, selected_speed 1.0, and notes asking the reviewer to listen on phone speakers and headphones and reject metallic, flat, clipped or mispronounced takes.
+
+Only set status to APPROVED after the chosen voice has been auditioned end-to-end. This review is an explicit quality gate, not a fake automated score.
