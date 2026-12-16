@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: beyond-frame-hero-candidate
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-hero:
