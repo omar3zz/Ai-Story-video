@@ -3,7 +3,7 @@
 A Remotion starter for the first 30-second vertical episode, **مفتاح الزمن الضائع**.
 
 ## Current implementation
-- 1080×1920, 30 fps, 900 frames (30 seconds).
+- 1080×1920, 120 fps, 3600 frames (30 seconds).
 - Four timed sections: desert/compass (0–10s), portal transition (10–20s), mysterious door (20–27s), cliffhanger outro (27–30s).
 - Arabic title cards and procedural motion-graphic visuals.
 - No paid APIs, credentials, or external assets are required for the initial render.
