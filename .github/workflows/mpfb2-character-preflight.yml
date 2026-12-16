@@ -37,7 +37,7 @@ jobs:
           python3 - <<'PY'
           import subprocess, re
           out = subprocess.check_output(["blender", "--version"], text=True)
-          m = re.search(r"Blender (\\d+)\\.(\\d+)", out)
+          m = re.search(r"Blender (\d+)\.(\d+)", out)
           assert m and tuple(map(int, m.groups())) >= (4, 2), f"Blender 4.2+ required, got: {out}"
           PY
 
