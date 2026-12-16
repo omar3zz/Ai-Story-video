@@ -53,3 +53,5 @@ Every shot must contain meaningful character, prop, environmental or camera move
 ## First CI attempt
 
 The first hosted-runner attempt exposed a setup-node cache configuration issue because this repository has no root lockfile. The workflow was corrected to install Node without requesting npm lockfile caching. The next push will validate the actual CLI export; no character artifact is claimed until that run succeeds.
+
+The candidate CLI has now successfully downloaded the CC0 character data and generated a 39.1 MB, 131,522-triangle GLB in the hosted runner. The first run was cancelled before artifact upload because a subsequent push interrupted the workflow; the workflow now keeps the candidate build running across documentation updates. The next run must complete verification and upload before the GLB is considered delivered.
