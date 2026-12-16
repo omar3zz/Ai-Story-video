@@ -23,6 +23,9 @@ jobs:
       - name: Checkout project source
         uses: actions/checkout@v4
 
+      - name: Validate episode manifest before production
+        run: python3 beyond-the-frame/production/validate_episode.py --episode beyond-the-frame/episodes/episode-001.json
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
