@@ -32,7 +32,9 @@ jobs:
           node-version: "22"
 
       - name: Export the official Ara 3D character schema for verified customization
-        run: npx --yes ara3d schema character > artifacts/character.schema.json
+        run: |
+          mkdir -p artifacts
+          npx --yes ara3d schema character > artifacts/character.schema.json
 
       - name: Generate the series hero from the versioned character identity file
         run: |
