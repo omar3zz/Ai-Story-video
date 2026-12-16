@@ -1,0 +1,53 @@
+name: Build Beyond the Frame Dressed Hero Candidate
+on:
+  workflow_dispatch:
+  push:
+    branches: [beyond-the-frame]
+    paths:
+      - ".github/workflows/dressed-hero-candidate.yml"
+      - "beyond-the-frame/production/dress_hero_assets.py"
+permissions:
+  contents: read
+  actions: read
+jobs:
+  dress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl xz-utils ffmpeg libegl1 libgl1 libxrender1 libxi6 libxkbcommon0 libsm6 libice6
+          V=4.2.23
+          curl -L --fail --retry 3 "https://download.blender.org/release/Blender4.2/blender-${V}-linux-x64.tar.xz" -o /tmp/blender.tar.xz
+          sudo tar -xJf /tmp/blender.tar.xz -C /opt
+          sudo ln -sfn "/opt/blender-${V}-linux-x64/blender" /usr/local/bin/blender
+      - name: Download base rig from successful run 10
+        uses: actions/download-artifact@v4
+        with:
+          name: beyond-frame-mpfb2-hero-base-rig-prototype
+          repository: ${{ github.repository }}
+          run-id: 49832565742
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts/hero-mpfb2
+      - name: Build wardrobe and props
+        env:
+          BTF_OUT: ${{ github.workspace }}/artifacts/hero-mpfb2
+        run: |
+          blender -b -t 2 --python beyond-the-frame/production/dress_hero_assets.py 2>&1 | tee artifacts/dressed-build.log
+          grep -q 'BTF_DRESSED_BUILD=' artifacts/dressed-build.log
+          test -s artifacts/hero-mpfb2/BTF_Explorer_DRESSED_CANDIDATE.glb
+          for view in front three_quarter profile rear; do test -s "artifacts/hero-mpfb2/turnaround/${view}.png"; done
+      - name: Upload candidate and review images
+        uses: actions/upload-artifact@v4
+        with:
+          name: beyond-frame-dressed-hero-candidate
+          path: |
+            artifacts/hero-mpfb2/BTF_Explorer_BASE_RIG_PROTOTYPE.blend
+            artifacts/hero-mpfb2/BTF_Explorer_DRESSED_CANDIDATE.glb
+            artifacts/hero-mpfb2/turnaround/
+            artifacts/hero-mpfb2/dressed-build-report.json
+            artifacts/dressed-build.log
+          if-no-files-found: error
+          retention-days: 14
