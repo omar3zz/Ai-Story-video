@@ -9,9 +9,17 @@ import json
 import math
 import os
 from mathutils import Vector
-from mpfb.services.humanservice import HumanService
-from mpfb.services.rigservice import RigService
-from mpfb.services.systemservice import SystemService
+# MPFB2 is installed as a Blender 4.2 extension, so its import namespace
+# includes the extension repository identifier (not the legacy add-on name).
+try:
+    from bl_ext.btf_local.mpfb.services.humanservice import HumanService
+    from bl_ext.btf_local.mpfb.services.rigservice import RigService
+    from bl_ext.btf_local.mpfb.services.systemservice import SystemService
+except ImportError:
+    # Allow local development installs that expose MPFB2 as a top-level package.
+    from mpfb.services.humanservice import HumanService
+    from mpfb.services.rigservice import RigService
+    from mpfb.services.systemservice import SystemService
 
 OUT = os.environ.get("BTF_OUT", os.path.abspath("artifacts/hero-mpfb2"))  # deterministic CI output folder
 os.makedirs(OUT, exist_ok=True)
