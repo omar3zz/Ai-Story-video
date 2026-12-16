@@ -5,7 +5,36 @@
   "preset": "The Adventurer",
   "params": {
     "name": "Beyond the Frame Hero",
+    "seed": 2069,
+    "gender": 1,
     "ageYears": 24,
+    "muscle": 0.58,
+    "weight": 0.43,
+    "height": 0.58,
+    "proportions": 0.55,
+    "african": 0.12,
+    "asian": 0.08,
+    "caucasian": 0.8,
+    "skin": "young_caucasian_male",
+    "skinTint": "#C88F70",
+    "eyes": "darkbrown",
+    "hair": "short02",
+    "hairColor": "#171311",
+    "facialHair": "short_beard",
+    "beardColor": "#171311",
+    "makeup": 0,
+    "outfit": "none",
+    "top": "techwear_jacket",
+    "jacket": "overcoat",
+    "bottom": "cargo_pants",
+    "shoes": "combat_boots",
+    "hat": "none",
+    "accessories": ["belt", "watch"],
+    "garmentStyles": {
+      "techwear_jacket": {"pattern": "workwear", "color": "#49372B", "color2": "#211B18"},
+      "overcoat": {"pattern": "solid", "color": "#49372B", "color2": "#211B18"},
+      "cargo_pants": {"pattern": "solid", "color": "#252629", "color2": "#17181A"}
+    },
     "carry": "backpack"
   }
 }
