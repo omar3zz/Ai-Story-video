@@ -13,7 +13,7 @@ from mpfb.services.humanservice import HumanService
 from mpfb.services.rigservice import RigService
 from mpfb.services.systemservice import SystemService
 
-OUT = os.environ.get("BTF_OUT", os.path.abspath("artifacts/hero-mpfb2"))
+OUT = os.environ.get("BTF_OUT", os.path.abspath("artifacts/hero-mpfb2"))  # deterministic CI output folder
 os.makedirs(OUT, exist_ok=True)
 
 def look_at(obj, point):
