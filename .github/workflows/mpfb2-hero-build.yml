@@ -1,4 +1,5 @@
 name: Build Beyond the Frame MPFB2 Hero Base Rig Prototype
+# Rebuild trigger: MPFB2 extension import namespace corrected.
 
 on:
   push:
