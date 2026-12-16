@@ -32,8 +32,14 @@ def look_at(obj, point):
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete(use_global=False)
 
+# Blender 4.2 does not bundle Rigify in every binary distribution. The CI
+# workflow installs the matching 4.2 add-on source; explicitly enable it here.
+try:
+    bpy.ops.preferences.addon_enable(module="rigify")
+except Exception as exc:
+    print(f"BTF_RIGIFY_ENABLE_WARNING={exc}")
 if not SystemService.check_for_rigify():
-    raise RuntimeError("Rigify is not enabled or its operators are unavailable")
+    raise RuntimeError("Rigify is unavailable; install the Blender 4.2 Rigify add-on before building")
 
 # MPFB2 creates the editable human basemesh. Keep defaults deterministic.
 human = HumanService.create_human(
