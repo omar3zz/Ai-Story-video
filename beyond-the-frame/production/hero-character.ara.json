@@ -31,7 +31,7 @@
     "hat": "none",
     "accessories": ["belt", "watch"],
     "garmentStyles": {
-      "techwear_jacket": {"pattern": "workwear", "color": "#49372B", "color2": "#211B18"},
+      "techwear_jacket": {"pattern": "techwear", "color": "#49372B", "color2": "#211B18"},
       "overcoat": {"pattern": "solid", "color": "#49372B", "color2": "#211B18"},
       "cargo_pants": {"pattern": "solid", "color": "#252629", "color2": "#17181A"}
     },
