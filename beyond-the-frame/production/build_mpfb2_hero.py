@@ -185,3 +185,5 @@ report = {
 with open(os.path.join(OUT, "build-report.json"), "w", encoding="utf-8") as f:
     json.dump(report, f, ensure_ascii=False, indent=2)
 print("BTF_HERO_BUILD=" + json.dumps(report, ensure_ascii=False, sort_keys=True))
+
+# CI rebuild trigger: validate the corrected official Rigify installation path.
