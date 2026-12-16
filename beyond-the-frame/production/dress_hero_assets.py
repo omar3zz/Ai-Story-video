@@ -1,0 +1,59 @@
+import bpy, os, json, math
+from mathutils import Vector
+OUT=os.environ.get("BTF_OUT","artifacts/hero-mpfb2")
+bpy.ops.wm.open_mainfile(filepath=os.path.join(OUT,"BTF_Explorer_BASE_RIG_PROTOTYPE.blend"))
+human=bpy.data.objects.get("BTF_Explorer_BaseMesh"); rig=bpy.data.objects.get("BTF_Explorer_Rig")
+if not human or not rig: raise RuntimeError("Base mesh or rig missing")
+bpy.context.view_layer.update()
+bb=[human.matrix_world@Vector(c) for c in human.bound_box]
+lo=min(v.z for v in bb); hi=max(v.z for v in bb); h=hi-lo
+cx=sum(v.x for v in bb)/8; cy=sum(v.y for v in bb)/8
+w=max(max(v.x for v in bb)-min(v.x for v in bb),h*.22); d=max(max(v.y for v in bb)-min(v.y for v in bb),h*.12)
+def material(n,c,metal=0):
+ m=bpy.data.materials.new(n); m.diffuse_color=(*c,1); m.use_nodes=True
+ p=m.node_tree.nodes.get("Principled BSDF"); p.inputs["Base Color"].default_value=(*c,1); p.inputs["Metallic"].default_value=metal
+ return m
+cloth=material("BTF Weathered Charcoal Brown",(0.11,.075,.05)); trim=material("BTF Leather Seams",(.22,.14,.08))
+pants=material("BTF Utility Fabric",(.035,.045,.055)); boots=material("BTF Hiking Boots",(.025,.03,.035))
+hair=material("BTF Black Hair",(.012,.009,.008)); pack=material("BTF Expedition Pack",(.06,.045,.032))
+brass=material("BTF Aged Brass",(.48,.29,.09),.65); glass=material("BTF Compass Glass",(.06,.22,.25),.3)
+made=[]
+def cube(n,loc,scale,ma):
+ bpy.ops.mesh.primitive_cube_add(size=1,location=loc); o=bpy.context.object; o.dimensions=scale
+ bpy.ops.object.transform_apply(location=False,rotation=False,scale=True); o.name=n; o.data.materials.append(ma)
+ bevel=o.modifiers.new("Soft edges","BEVEL"); bevel.width=.025; bevel.segments=2
+ o.modifiers.new("Weighted normals","WEIGHTED_NORMAL"); o.parent=rig; made.append(n); return o
+def ball(n,loc,scale,ma):
+ bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,location=loc); o=bpy.context.object; o.scale=scale
+ bpy.ops.object.transform_apply(location=False,rotation=False,scale=True); o.name=n; o.data.materials.append(ma); o.parent=rig; made.append(n); return o
+zs=lo+h*.80; waist=lo+h*.53
+ball("BTF Hair Crown",(cx,cy,hi-h*.09),(w*.23,d*.22,h*.07),hair)
+cube("BTF Travel Jacket",(cx,cy,zs-h*.13),(w*.64,d*.55,h*.30),cloth)
+cube("BTF Raised Jacket Collar",(cx,cy,zs+h*.015),(w*.40,d*.48,h*.06),trim)
+for s in (-1,1):
+ x=cx+s*w*.23
+ cube("BTF Jacket Sleeve "+str(s),(x,cy,zs-h*.14),(w*.18,d*.43,h*.29),cloth)
+ cube("BTF Utility Trouser "+str(s),(cx+s*w*.14,cy,waist-h*.13),(w*.22,d*.40,h*.35),pants)
+ cube("BTF Hiking Boot "+str(s),(cx+s*w*.14,cy-d*.10,lo+h*.035),(w*.22,d*.58,h*.07),boots)
+ cube("BTF Backpack Strap "+str(s),(cx+s*w*.17,cy-d*.28,zs-h*.10),(w*.05,.02,h*.22),trim)
+cube("BTF Expedition Backpack",(cx,cy+d*.32,zs-h*.08),(w*.42,d*.32,h*.26),pack)
+ball("BTF Left Wristwatch",(cx-w*.23,cy-d*.25,zs-h*.25),(w*.05,d*.05,h*.018),boots)
+p=(cx+w*.10,cy-d*.30,zs-h*.08)
+ball("BTF Brass Compass Case",p,(w*.07,d*.04,h*.032),brass)
+ball("BTF Compass Glass",(p[0],p[1]-.012,p[2]),(w*.052,.008,h*.023),glass)
+cube("BTF Compass Needle",(p[0],p[1]-.02,p[2]),(w*.012,.004,h*.032),brass)
+for o in bpy.context.scene.objects:
+ if o.name.startswith("BTF ") and o.parent is None: o.parent=rig
+blend=os.path.join(OUT,"BTF_Explorer_BASE_RIG_PROTOTYPE.blend"); bpy.ops.wm.save_as_mainfile(filepath=blend)
+bpy.ops.object.select_all(action="DESELECT")
+for n in made: bpy.data.objects[n].select_set(True)
+human.select_set(True); rig.select_set(True); bpy.context.view_layer.objects.active=rig
+bpy.ops.export_scene.gltf(filepath=os.path.join(OUT,"BTF_Explorer_DRESSED_CANDIDATE.glb"),export_format="GLB",use_selection=True,export_animations=True)
+scene=bpy.context.scene; scene.render.engine="BLENDER_EEVEE_NEXT"; scene.render.resolution_x=768; scene.render.resolution_y=1024
+target=Vector((cx,cy,(lo+hi)/2)); cam=scene.camera; os.makedirs(os.path.join(OUT,"turnaround"),exist_ok=True)
+for name,a in [("front",0),("three_quarter",.61),("profile",math.pi/2),("rear",math.pi)]:
+ cam.location=(cx+math.sin(a)*h*2.6,cy-math.cos(a)*h*2.6,target.z+h*.08); cam.rotation_euler=(target-Vector(cam.location)).to_track_quat("-Z","Y").to_euler()
+ scene.render.filepath=os.path.join(OUT,"turnaround",name+".png"); bpy.ops.render.render(write_still=True)
+report={"status":"DRESSED_GEOMETRY_BLOCKOUT_CREATED","approval":"NOT_APPROVED_FOR_EPISODE_USE","objects":made,"limitations":["editable geometric blockout, not final sculpted garments","needs deformation and visual review"]}
+json.dump(report,open(os.path.join(OUT,"dressed-build-report.json"),"w"),indent=2)
+print("BTF_DRESSED_BUILD="+json.dumps(report))
