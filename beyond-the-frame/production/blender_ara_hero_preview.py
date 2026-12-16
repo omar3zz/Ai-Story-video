@@ -102,7 +102,7 @@ inner.data.materials.append(cyan)
 inner.rotation_euler[1] = 0
 inner.keyframe_insert(data_path="rotation_euler", frame=1)
 inner.rotation_euler[1] = math.radians(160)
-inner.keyframe_insert(data_path="rotation_euler", frame=120)
+inner.keyframe_insert(data_path="rotation_euler", frame=48)
 
 # Foreground compass prop.
 bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.38, depth=0.09, location=(0, -1.55, 0.12))
@@ -122,7 +122,7 @@ needle.data.materials.append(gold)
 needle.rotation_euler[2] = math.radians(20)
 needle.keyframe_insert(data_path="rotation_euler", frame=1)
 needle.rotation_euler[2] = math.radians(155)
-needle.keyframe_insert(data_path="rotation_euler", frame=120)
+needle.keyframe_insert(data_path="rotation_euler", frame=48)
 
 def aim(obj, target):
     obj.rotation_euler = (Vector(target) - obj.location).to_track_quat("-Z", "Y").to_euler()
@@ -157,12 +157,16 @@ area("Warm portal rim", (0, 2.2, 4), 950, (1.0, 0.34, 0.08), 3, (0, 0, 1.2))
 area("Side fill", (-4, -1, 3), 500, (0.2, 0.34, 0.7), 3, (0, 0, 1))
 
 scene.render.engine = "BLENDER_EEVEE"
-scene.render.resolution_x = 540
-scene.render.resolution_y = 960
+scene.render.resolution_x = 360
+scene.render.resolution_y = 640
 scene.render.resolution_percentage = 100
 scene.render.fps = 24
 scene.frame_start = 1
-scene.frame_end = 120
+scene.frame_end = 48
+# Keep CI previews deterministic and fast; this is a motion/continuity check.
+if hasattr(scene, "eevee"):
+    scene.eevee.taa_render_samples = 8
+
 scene.render.image_settings.file_format = "PNG"
 scene.render.filepath = os.path.join(frames_dir, "frame_")
 scene.world.color = (0.008, 0.012, 0.025)
