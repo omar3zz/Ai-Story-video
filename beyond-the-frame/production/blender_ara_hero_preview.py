@@ -155,7 +155,7 @@ area("Cool key", (0, -4, 6), 1150, (0.28, 0.5, 1.0), 5, (0, 0, 1))
 area("Warm portal rim", (0, 2.2, 4), 950, (1.0, 0.34, 0.08), 3, (0, 0, 1.2))
 area("Side fill", (-4, -1, 3), 500, (0.2, 0.34, 0.7), 3, (0, 0, 1))
 
-scene.render.engine = "BLENDER_EEVEE_NEXT"
+scene.render.engine = "BLENDER_EEVEE"
 scene.render.resolution_x = 540
 scene.render.resolution_y = 960
 scene.render.resolution_percentage = 100
