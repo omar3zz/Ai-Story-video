@@ -50,15 +50,15 @@ jobs:
 
       - name: Install Blender 4.2 Rigify add-on
         run: |
-          curl -L --fail --retry 3 https://github.com/blender/blender-addons/archive/refs/heads/blender-v4.2-release.zip -o /tmp/blender-addons.zip
+          curl -L --fail --retry 3 https://projects.blender.org/extensions/rigify/archive/main.zip -o /tmp/blender-addons.zip
           mkdir -p /tmp/blender-addons
           unzip -q /tmp/blender-addons.zip -d /tmp/blender-addons
           ADDONS_SRC="$(find /tmp/blender-addons -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-          BLENDER_ROOT="/opt/blender-4.2.23-linux-x64/4.2/scripts/addons"
-          test -d "$ADDONS_SRC/rigify"
-          sudo mkdir -p "$BLENDER_ROOT"
-          sudo cp -a "$ADDONS_SRC/rigify" "$BLENDER_ROOT/rigify"
-          blender -b --python-expr "import bpy; bpy.ops.preferences.addon_enable(module='rigify'); print('BTF_RIGIFY_ENABLED=', bpy.context.preferences.addons.get('rigify') is not None)"
+                    test -f "$ADDONS_SRC/blender_manifest.toml"
+          (cd "$ADDONS_SRC" && zip -qr /tmp/rigify-extension.zip .)
+          blender --command extension validate /tmp/rigify-extension.zip
+          blender --command extension install-file -r btf_local -e /tmp/rigify-extension.zip
+          blender -b --python-expr "import bpy; bpy.ops.preferences.addon_enable(module='bl_ext.btf_local.rigify'); print('BTF_RIGIFY_EXTENSION_INSTALLED=', bpy.context.preferences.addons.get('bl_ext.btf_local.rigify') is not None)"
       - name: Build MPFB2 human and generate Rigify control rig
         env:
           BTF_OUT: ${{ github.workspace }}/artifacts/hero-mpfb2
