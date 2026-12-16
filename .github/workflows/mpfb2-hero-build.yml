@@ -1,0 +1,78 @@
+name: Build Beyond the Frame MPFB2 Hero Base Rig Prototype
+
+on:
+  push:
+    branches: [beyond-the-frame]
+    paths:
+      - ".github/workflows/mpfb2-hero-build.yml"
+      - "beyond-the-frame/production/build_mpfb2_hero.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: beyond-frame-mpfb2-hero-build
+  cancel-in-progress: false
+
+jobs:
+  build-hero:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Install Blender 4.2.23 LTS and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl xz-utils ffmpeg
+          BLENDER_VERSION="4.2.23"
+          ARCHIVE="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          curl -L --fail --retry 3 "https://download.blender.org/release/Blender4.2/${ARCHIVE}" -o "/tmp/${ARCHIVE}"
+          sudo tar -xJf "/tmp/${ARCHIVE}" -C /opt
+          sudo ln -sfn "/opt/blender-${BLENDER_VERSION}-linux-x64/blender" /usr/local/bin/blender
+          blender --version | head -n 2
+
+      - name: Install MPFB2 Blender Extension
+        run: |
+          curl -L --fail --retry 3 https://github.com/makehumancommunity/mpfb2/archive/refs/tags/v2.0.18.zip -o /tmp/mpfb2-source.zip
+          mkdir -p /tmp/mpfb2-src
+          unzip -q /tmp/mpfb2-source.zip -d /tmp/mpfb2-src
+          SRC="$(find /tmp/mpfb2-src -mindepth 1 -maxdepth 1 -type d -name 'mpfb2-*' | head -n 1)"
+          test -f "$SRC/src/mpfb/blender_manifest.toml"
+          (cd "$SRC/src/mpfb" && zip -qr /tmp/mpfb2-extension.zip .)
+          blender --command extension validate /tmp/mpfb2-extension.zip
+          blender --command extension repo-add btf_local --name "Beyond The Frame CI" --directory "$HOME/.config/blender/4.2/extensions/btf_local"
+          blender --command extension install-file -r btf_local -e /tmp/mpfb2-extension.zip
+          blender --command extension list
+
+      - name: Build MPFB2 human and generate Rigify control rig
+        env:
+          BTF_OUT: ${{ github.workspace }}/artifacts/hero-mpfb2
+        run: |
+          mkdir -p "$BTF_OUT"
+          blender -b -t 2 --python beyond-the-frame/production/build_mpfb2_hero.py 2>&1 | tee artifacts/hero-build.log
+          grep -q 'BTF_HERO_BUILD=' artifacts/hero-build.log
+          test -s "$BTF_OUT/BTF_Explorer_BASE_RIG_PROTOTYPE.blend"
+          test -s "$BTF_OUT/BTF_Explorer_BASE_RIG_PROTOTYPE.glb"
+          test -s "$BTF_OUT/build-report.json"
+
+      - name: Encode turntable preview
+        run: |
+          ffmpeg -y -framerate 24 -i artifacts/hero-mpfb2/frames/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart -crf 20 artifacts/hero-mpfb2/BTF_Explorer_BASE_RIG_PREVIEW.mp4
+          ffprobe -v error -show_entries format=duration -of json artifacts/hero-mpfb2/BTF_Explorer_BASE_RIG_PREVIEW.mp4
+          ffmpeg -v error -i artifacts/hero-mpfb2/BTF_Explorer_BASE_RIG_PREVIEW.mp4 -f null -
+
+      - name: Upload base rig, GLB and visual preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: beyond-frame-mpfb2-hero-base-rig-prototype
+          path: |
+            artifacts/hero-mpfb2/BTF_Explorer_BASE_RIG_PROTOTYPE.blend
+            artifacts/hero-mpfb2/BTF_Explorer_BASE_RIG_PROTOTYPE.glb
+            artifacts/hero-mpfb2/BTF_Explorer_BASE_RIG_PREVIEW.mp4
+            artifacts/hero-mpfb2/build-report.json
+            artifacts/hero-build.log
+          if-no-files-found: error
+          retention-days: 14
