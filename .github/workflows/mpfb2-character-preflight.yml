@@ -27,7 +27,7 @@ jobs:
       - name: Install pinned Blender 4.2.0 LTS runtime
         run: |
           sudo apt-get update
-          sudo apt-get install -y curl xz-utils
+          sudo apt-get install -y curl xz-utils unzip zip
           BLENDER_VERSION="4.2.0"
           BLENDER_ARCHIVE="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
           curl -L --fail --retry 3 "https://download.blender.org/release/Blender4.2/${BLENDER_ARCHIVE}" -o "/tmp/${BLENDER_ARCHIVE}"
@@ -41,16 +41,19 @@ jobs:
           assert m and tuple(map(int, m.groups())) >= (4, 2), f"Blender 4.2+ required, got: {out}"
           PY
 
-      - name: Install pinned MPFB2 release
+      - name: Package and install MPFB2 as a Blender Extension
         run: |
-          mkdir -p "$HOME/.config/blender/4.2/scripts/addons"
-          curl -L --fail --retry 3 https://github.com/makehumancommunity/mpfb2/archive/refs/tags/v2.0.18.zip -o /tmp/mpfb2.zip
+          curl -L --fail --retry 3 https://github.com/makehumancommunity/mpfb2/archive/refs/tags/v2.0.18.zip -o /tmp/mpfb2-source.zip
           mkdir -p /tmp/mpfb2-src
-          unzip -q /tmp/mpfb2.zip -d /tmp/mpfb2-src
+          unzip -q /tmp/mpfb2-source.zip -d /tmp/mpfb2-src
           SRC="$(find /tmp/mpfb2-src -mindepth 1 -maxdepth 1 -type d -name 'mpfb2-*' | head -n 1)"
-          test -n "$SRC"
-          cp -R "$SRC/src/mpfb" "$HOME/.config/blender/4.2/scripts/addons/mpfb"
-          test -f "$HOME/.config/blender/4.2/scripts/addons/mpfb/__init__.py"
+          test -f "$SRC/src/mpfb/blender_manifest.toml"
+          test -f "$SRC/src/mpfb/__init__.py"
+          (cd "$SRC/src/mpfb" && zip -qr /tmp/mpfb2-extension.zip .)
+          blender --command extension validate /tmp/mpfb2-extension.zip
+          blender --command extension repo-add btf_local --name "Beyond The Frame CI" --directory "$HOME/.config/blender/4.2/extensions/btf_local"
+          blender --command extension install-file -r btf_local -e /tmp/mpfb2-extension.zip
+          blender --command extension list
 
       - name: Verify MPFB2 and Rigify services in headless Blender
         run: |
