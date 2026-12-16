@@ -48,6 +48,7 @@ jobs:
           HERO_GLB="$(find artifacts/hero-candidate -type f -name '*.glb' -print -quit)"
           test -n "$HERO_GLB"
           PYTHONPATH=/usr/lib/python3/dist-packages blender -b -t 2 --python beyond-the-frame/production/blender_ara_hero_preview.py -- "$HERO_GLB" "$PWD/artifacts/beyond-frame-hero-preview.mp4"
+          ffmpeg -y -framerate 24 -i artifacts/beyond-frame-hero-preview.mp4.frames/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart -crf 20 artifacts/beyond-frame-hero-preview.mp4
 
       - name: Validate rendered MP4
         run: |
