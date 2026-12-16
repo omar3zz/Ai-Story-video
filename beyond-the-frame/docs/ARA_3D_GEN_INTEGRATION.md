@@ -48,3 +48,8 @@ Every shot must contain meaningful character, prop, environmental or camera move
 - No Luma generation is dispatched while the connected credit balance is negative.
 - Replit app creation was unavailable because the connected Replit account returned `requires_active_subscription`; no Replit project was created.
 - A candidate GLB artifact is not the finished MP4. Episode completion requires a valid rendered MP4, audio/video sync check, full decode check, stable character identity and creative review.
+
+
+## First CI attempt
+
+The first hosted-runner attempt exposed a setup-node cache configuration issue because this repository has no root lockfile. The workflow was corrected to install Node without requesting npm lockfile caching. The next push will validate the actual CLI export; no character artifact is claimed until that run succeeds.
