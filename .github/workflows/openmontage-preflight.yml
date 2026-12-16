@@ -25,47 +25,57 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Fail closed until real cinematic assets and voice review exist
+        id: creative
         run: python beyond-the-frame/scripts/creative_preflight.py
 
       - name: Install FFmpeg
+        if: steps.creative.outputs.ready == 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
 
       - name: Set up Node.js
+        if: steps.creative.outputs.ready == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22.23.4"
 
       - name: Set up Python
+        if: steps.creative.outputs.ready == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
       - name: Install Remotion dependencies
+        if: steps.creative.outputs.ready == 'true'
         working-directory: beyond-the-frame
         run: npm install --no-audit --no-fund
 
       - name: Install free neural Arabic TTS
+        if: steps.creative.outputs.ready == 'true'
         run: python -m pip install --disable-pip-version-check edge-tts
 
       - name: Type-check composition
+        if: steps.creative.outputs.ready == 'true'
         working-directory: beyond-the-frame
         run: npm run check
 
       - name: Render animated vertical episode
+        if: steps.creative.outputs.ready == 'true'
         working-directory: beyond-the-frame
         run: |
           mkdir -p out
           npm run render:episode1
 
       - name: Generate expressive Egyptian Arabic narration
+        if: steps.creative.outputs.ready == 'true'
         working-directory: beyond-the-frame
         run: |
           python scripts/generate_voice.py out/narration.mp3
           ffprobe -v error -show_entries format=duration -of csv=p=0 out/narration.mp3
 
       - name: Mix cinematic sound design and narration
+        if: steps.creative.outputs.ready == 'true'
         working-directory: beyond-the-frame
         run: |
           ffmpeg -y -i out/episode-001.mp4 -i out/narration.mp3 \
@@ -74,6 +84,7 @@ jobs:
             -t 30 -movflags +faststart out/episode-001-final.mp4
 
       - name: Validate final MP4
+        if: steps.creative.outputs.ready == 'true'
         working-directory: beyond-the-frame
         run: |
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of json out/episode-001-final.mp4
@@ -81,6 +92,7 @@ jobs:
           ffmpeg -v error -i out/episode-001-final.mp4 -f null -
 
       - name: Upload finished Short and source narration
+        if: steps.creative.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: beyond-the-frame-episode-001
