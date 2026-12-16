@@ -31,6 +31,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Export the official Ara 3D character schema for verified customization
+        run: npx --yes ara3d schema character > artifacts/character.schema.json
+
       - name: Generate the series hero from the versioned character identity file
         run: |
           mkdir -p artifacts
@@ -67,5 +70,6 @@ jobs:
           path: |
             artifacts/hero-candidate/
             artifacts/beyond-frame-hero-preview.mp4
+            artifacts/character.schema.json
           if-no-files-found: error
           retention-days: 14
