@@ -60,3 +60,8 @@ The candidate CLI has now successfully downloaded the CC0 character data and gen
 ## Blender preview pipeline
 
 The workflow now takes the same exported rigged GLB, imports it into Blender, builds a simple desert/portal/compass environment, assigns an available idle/walk/look animation when present, animates a camera move, renders a vertical H.264 MP4, and runs ffprobe plus a full FFmpeg decode check. This is a technical hero-motion preview, not the final six-shot episode or approved costume. The combined GLB + preview artifact is uploaded only if all checks pass.
+
+
+## CI checkout correction
+
+The first Blender preview attempt installed Blender and successfully generated the GLB, but Blender could not find the preview script because the workflow had not checked out the repository. The workflow now explicitly checks out source before running Blender. This correction is included in the next production workflow attempt.
