@@ -31,6 +31,17 @@ jobs:
           run-id: 49832565742
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: artifacts/hero-mpfb2
+      - name: Normalize downloaded base-rig artifact layout
+        run: |
+          BASE_BLEND="$(find artifacts/hero-mpfb2 -type f -name 'BTF_Explorer_BASE_RIG_PROTOTYPE.blend' -print -quit)"
+          if [ -z "$BASE_BLEND" ]; then
+            echo "Base rig .blend file not found in downloaded artifact"
+            find artifacts/hero-mpfb2 -maxdepth 5 -type f -print
+            exit 1
+          fi
+          if [ "$BASE_BLEND" != "artifacts/hero-mpfb2/BTF_Explorer_BASE_RIG_PROTOTYPE.blend" ]; then
+            cp "$BASE_BLEND" artifacts/hero-mpfb2/BTF_Explorer_BASE_RIG_PROTOTYPE.blend
+          fi
       - name: Build wardrobe and props
         env:
           BTF_OUT: ${{ github.workspace }}/artifacts/hero-mpfb2
