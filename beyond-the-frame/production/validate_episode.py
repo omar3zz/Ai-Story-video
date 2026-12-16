@@ -23,7 +23,7 @@ def main():
             fail("missing top-level field: " + key)
     fmt = data["format"]
     if (fmt.get("width"), fmt.get("height"), fmt.get("fps"), fmt.get("aspect_ratio")) != (1080, 1920, 120, "9:16"):
-        fail("format must be vertical 1080x1920 at 30fps")
+        fail("format must be vertical 1080x1920 at 120fps")
     beats = data["beats"]
     if not isinstance(beats, list) or len(beats) < 4:
         fail("at least four story beats are required")
