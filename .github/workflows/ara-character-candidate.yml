@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build-hero:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -35,10 +35,29 @@ jobs:
           find artifacts/hero-candidate -type f -name '*.glb' -size +1M -print -quit | grep -q .
           find artifacts/hero-candidate -type f -maxdepth 3 -printf '%p %s bytes\n'
 
-      - name: Upload rigged character candidate
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+
+      - name: Render a real 3D hero motion preview
+        run: |
+          HERO_GLB="$(find artifacts/hero-candidate -type f -name '*.glb' -print -quit)"
+          test -n "$HERO_GLB"
+          blender -b -t 2 --python beyond-the-frame/production/blender_ara_hero_preview.py -- "$HERO_GLB" "$PWD/artifacts/beyond-frame-hero-preview.mp4"
+
+      - name: Validate rendered MP4
+        run: |
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -of json artifacts/beyond-frame-hero-preview.mp4
+          ffprobe -v error -show_entries format=duration -of json artifacts/beyond-frame-hero-preview.mp4
+          ffmpeg -v error -i artifacts/beyond-frame-hero-preview.mp4 -f null -
+
+      - name: Upload rigged character and rendered preview
         uses: actions/upload-artifact@v4
         with:
-          name: beyond-frame-hero-candidate
-          path: artifacts/hero-candidate/
+          name: beyond-frame-hero-candidate-and-preview
+          path: |
+            artifacts/hero-candidate/
+            artifacts/beyond-frame-hero-preview.mp4
           if-no-files-found: error
           retention-days: 14
