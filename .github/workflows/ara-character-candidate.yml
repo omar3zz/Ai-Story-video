@@ -5,6 +5,7 @@ on:
     branches: [beyond-the-frame]
     paths:
       - ".github/workflows/ara-character-candidate.yml"
+      - "beyond-the-frame/**"
   workflow_dispatch:
 
 permissions:
