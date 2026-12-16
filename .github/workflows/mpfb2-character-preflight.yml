@@ -28,7 +28,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y curl xz-utils unzip zip
-          BLENDER_VERSION="4.2.0"
+          BLENDER_VERSION="4.2.23"
           BLENDER_ARCHIVE="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
           curl -L --fail --retry 3 "https://download.blender.org/release/Blender4.2/${BLENDER_ARCHIVE}" -o "/tmp/${BLENDER_ARCHIVE}"
           sudo tar -xJf "/tmp/${BLENDER_ARCHIVE}" -C /opt
