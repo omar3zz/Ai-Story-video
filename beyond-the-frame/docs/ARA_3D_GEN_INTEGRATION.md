@@ -55,3 +55,8 @@ Every shot must contain meaningful character, prop, environmental or camera move
 The first hosted-runner attempt exposed a setup-node cache configuration issue because this repository has no root lockfile. The workflow was corrected to install Node without requesting npm lockfile caching. The next push will validate the actual CLI export; no character artifact is claimed until that run succeeds.
 
 The candidate CLI has now successfully downloaded the CC0 character data and generated a 39.1 MB, 131,522-triangle GLB in the hosted runner. The first run was cancelled before artifact upload because a subsequent push interrupted the workflow; the workflow now keeps the candidate build running across documentation updates. The next run must complete verification and upload before the GLB is considered delivered.
+
+
+## Blender preview pipeline
+
+The workflow now takes the same exported rigged GLB, imports it into Blender, builds a simple desert/portal/compass environment, assigns an available idle/walk/look animation when present, animates a camera move, renders a vertical H.264 MP4, and runs ffprobe plus a full FFmpeg decode check. This is a technical hero-motion preview, not the final six-shot episode or approved costume. The combined GLB + preview artifact is uploaded only if all checks pass.
