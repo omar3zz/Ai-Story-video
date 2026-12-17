@@ -76,7 +76,7 @@ A free hosted GPU is not guaranteed. If no free GPU session is available, prepar
 ## 9. Approval status
 
 - Identity specification: **defined in this document**.
-- Final generated master reference: **not yet created**.
-- 3D model and rig: **not yet created**.
-- Identity consistency test across three shots: **not yet run**.
+- Final generated master reference sheet: **not yet created**.
+- Base 3D character and rig: **created as a provisional candidate; wardrobe is still a geometric blockout and needs inspection**.
+- Identity consistency test across three animated shots: **not yet run**.
 - Do not mark these production deliverables complete until the corresponding files exist and have been inspected.
