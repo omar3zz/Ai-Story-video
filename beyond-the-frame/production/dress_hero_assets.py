@@ -24,19 +24,23 @@ def cube(n,loc,scale,ma):
  bevel=o.modifiers.new("Soft edges","BEVEL"); bevel.width=.025; bevel.segments=2
  o.modifiers.new("Weighted normals","WEIGHTED_NORMAL"); o.parent=rig; made.append(n); return o
 def ball(n,loc,scale,ma):
- bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=12,location=loc); o=bpy.context.object; o.scale=scale
+ bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=20,location=loc); o=bpy.context.object; o.scale=scale
  bpy.ops.object.transform_apply(location=False,rotation=False,scale=True); o.name=n; o.data.materials.append(ma); o.parent=rig; made.append(n); return o
 zs=lo+h*.80; waist=lo+h*.53
-ball("BTF Hair Crown",(cx,cy,hi-h*.09),(w*.23,d*.22,h*.07),hair)
-cube("BTF Travel Jacket",(cx,cy,zs-h*.13),(w*.64,d*.55,h*.30),cloth)
-cube("BTF Raised Jacket Collar",(cx,cy,zs+h*.015),(w*.40,d*.48,h*.06),trim)
-for s in (-1,1):
- x=cx+s*w*.23
- cube("BTF Jacket Sleeve "+str(s),(x,cy,zs-h*.14),(w*.18,d*.43,h*.29),cloth)
- cube("BTF Utility Trouser "+str(s),(cx+s*w*.14,cy,waist-h*.13),(w*.22,d*.40,h*.35),pants)
- cube("BTF Hiking Boot "+str(s),(cx+s*w*.14,cy-d*.10,lo+h*.035),(w*.22,d*.58,h*.07),boots)
- cube("BTF Backpack Strap "+str(s),(cx+s*w*.17,cy-d*.28,zs-h*.10),(w*.05,.02,h*.22),trim)
-cube("BTF Expedition Backpack",(cx,cy+d*.32,zs-h*.08),(w*.42,d*.32,h*.26),pack)
+# Soft fitted forms replace the previous hard rectangular blockout.
+ball("BTF Hair Crown",(cx,cy,hi-h*.055),(w*.205,d*.205,h*.055),hair)
+ball("BTF Tailored Travel Jacket",(cx,cy,zs-h*.16),(w*.30,d*.265,h*.175),cloth)
+ball("BTF Raised Jacket Collar",(cx,cy,zs-h*.015),(w*.205,d*.245,h*.045),trim)
+# Narrow leather front plackets read as garment construction, not box geometry.
+for side in (-1,1):
+ ball("BTF Jacket Front Seam "+str(side),(cx+side*w*.115,cy-d*.258,zs-h*.16),(w*.012,d*.009,h*.14),trim)
+for side in (-1,1):
+ x=cx+side*w*.225
+ ball("BTF Tailored Sleeve "+str(side),(x,cy,zs-h*.16),(w*.085,d*.105,h*.16),cloth)
+ ball("BTF Utility Trouser "+str(side),(cx+side*w*.135,cy,waist-h*.16),(w*.105,d*.18,h*.19),pants)
+ ball("BTF Hiking Boot "+str(side),(cx+side*w*.135,cy-d*.085,lo+h*.045),(w*.115,d*.24,h*.055),boots)
+ ball("BTF Backpack Strap "+str(side),(cx+side*w*.16,cy-d*.255,zs-h*.12),(w*.022,d*.018,h*.12),trim)
+ball("BTF Expedition Backpack",(cx,cy+d*.29,zs-h*.09),(w*.205,d*.16,h*.14),pack)
 ball("BTF Left Wristwatch",(cx-w*.23,cy-d*.25,zs-h*.25),(w*.05,d*.05,h*.018),boots)
 p=(cx+w*.10,cy-d*.30,zs-h*.08)
 ball("BTF Brass Compass Case",p,(w*.07,d*.04,h*.032),brass)
@@ -61,6 +65,6 @@ target=Vector((cx,cy,(lo+hi)/2)); cam=scene.camera; os.makedirs(os.path.join(OUT
 for name,a in [("front",0),("three_quarter",.61),("profile",math.pi/2),("rear",math.pi)]:
  cam.location=(cx+math.sin(a)*h*2.6,cy-math.cos(a)*h*2.6,target.z+h*.08); cam.rotation_euler=(target-Vector(cam.location)).to_track_quat("-Z","Y").to_euler()
  scene.render.filepath=os.path.join(OUT,"turnaround",name+".png"); bpy.ops.render.render(write_still=True)
-report={"status":"DRESSED_GEOMETRY_BLOCKOUT_CREATED","approval":"NOT_APPROVED_FOR_EPISODE_USE","objects":made,"limitations":["editable geometric blockout, not final sculpted garments","needs deformation and visual review"]}
+report={"status":"SOFT_FORM_WARDROBE_CANDIDATE_CREATED","approval":"NOT_APPROVED_FOR_EPISODE_USE","objects":made,"limitations":["procedural soft-form wardrobe candidate, not final sculpted garments","needs visual and deformation review before approval"]}
 json.dump(report,open(os.path.join(OUT,"dressed-build-report.json"),"w"),indent=2)
 print("BTF_DRESSED_BUILD="+json.dumps(report))
