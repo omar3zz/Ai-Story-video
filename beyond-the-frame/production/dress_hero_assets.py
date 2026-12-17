@@ -49,7 +49,14 @@ bpy.ops.object.select_all(action="DESELECT")
 for n in made: bpy.data.objects[n].select_set(True)
 human.select_set(True); rig.select_set(True); bpy.context.view_layer.objects.active=rig
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT,"BTF_Explorer_DRESSED_CANDIDATE.glb"),export_format="GLB",use_selection=True,export_animations=True)
-scene=bpy.context.scene; scene.render.engine="BLENDER_EEVEE_NEXT"; scene.render.resolution_x=768; scene.render.resolution_y=1024
+scene=bpy.context.scene
+available_engines=set(bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys())
+scene.render.engine=next((engine for engine in ("BLENDER_EEVEE_NEXT","BLENDER_EEVEE","BLENDER_WORKBENCH") if engine in available_engines),"BLENDER_WORKBENCH")
+scene.render.resolution_x=512; scene.render.resolution_y=682
+scene.render.resolution_percentage=100
+scene.render.image_settings.file_format="PNG"
+scene.render.resolution_percentage=100
+scene.render.film_transparent=False
 target=Vector((cx,cy,(lo+hi)/2)); cam=scene.camera; os.makedirs(os.path.join(OUT,"turnaround"),exist_ok=True)
 for name,a in [("front",0),("three_quarter",.61),("profile",math.pi/2),("rear",math.pi)]:
  cam.location=(cx+math.sin(a)*h*2.6,cy-math.cos(a)*h*2.6,target.z+h*.08); cam.rotation_euler=(target-Vector(cam.location)).to_track_quat("-Z","Y").to_euler()
