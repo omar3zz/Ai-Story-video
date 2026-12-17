@@ -1,41 +1,32 @@
 # Beyond the Frame — ما وراء اللقطة
 
-A Remotion starter for the first 30-second vertical episode, **مفتاح الزمن الضائع**.
+A Remotion production project for the first vertical episode, **مفتاح الزمن الضائع**.
 
-## Current implementation
-- 1080×1920, 120 fps, 3600 frames (30 seconds).
-- Four timed sections: desert/compass (0–10s), portal transition (10–20s), mysterious door (20–27s), cliffhanger outro (27–30s).
-- Arabic title cards and procedural motion-graphic visuals.
-- No paid APIs, credentials, or external assets are required for the initial render.
+## Production target
+- 1080×1920, 30 fps, 30 seconds (900 frames).
+- Egyptian Arabic narration, sentence-timed captions, cinematic sound design.
+- Final footage must be real animated character/environment shots, not a slideshow or procedural motion-graphic substitute.
 
-> The visuals are a procedural storyboard/prototype, not generated photorealistic footage. Replace or augment them with original/licensed image or video assets before publishing for a more cinematic result.
-
-## Requirements
-- Node.js 18.18+ (Node 20 LTS recommended)
-- npm
-- FFmpeg installed and available on PATH (Remotion bundles its own encoder workflow, but FFmpeg is useful for audio mastering and post-processing).
+## Current state
+- Story and shot timing are standardized in `episodes/episode-001.json` and `episodes/EP001_LOST_TIME_KEY_STORYBOARD.md`.
+- The Remotion composition is an animatic / timing prototype only. It is not the final film.
+- The reusable hero identity is specified in `production/CHARACTER_IDENTITY_BIBLE.md`; the 3D master still requires a successful build, visual inspection, rig test and approval.
+- Voice audition is separate from CPU-based GitHub Actions. Do not accept a synthetic voice without listening to the full Egyptian Arabic performance.
+- The final render gate remains closed until the character, scene assets, voice, captions, audio mix and full MP4 decode all pass.
 
 ## Run locally
 ```bash
-cd beyond-the-frame
 npm install
 npm run dev
 ```
 
-## Render
+## Render the animatic
 ```bash
 npm run render:episode1
 ```
-Output: `out/episode-001.mp4`
+Output: `out/episode-001.mp4`.
 
-## Optional audio
-Put your own narration/music assets in `public/audio/` and integrate them into the composition. Only use audio you own or are licensed to use. Do not commit API keys or private credentials.
+This command renders the current animatic only. It must not be labeled or published as the finished animated episode.
 
-## Next production steps
-1. Replace the procedural storyboard layers with generated/owned cinematic scene assets.
-2. Record or generate Arabic narration and add timed subtitles.
-3. Add sound design and mix to platform-safe loudness.
-4. Render and inspect the MP4 on mobile before publishing.
-
-## License
-Project source: MIT. Remotion itself is distributed under its own license and terms; review those terms for your intended use before commercial deployment.
+## License and assets
+Project source is MIT. Remotion and all external models, fonts, audio, character assets and plugins retain their own licenses. Review each asset's license before commercial use. Never commit API keys or private credentials.
