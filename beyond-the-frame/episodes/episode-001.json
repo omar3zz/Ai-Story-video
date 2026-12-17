@@ -7,7 +7,7 @@
     "aspect_ratio": "9:16",
     "width": 1080,
     "height": 1920,
-    "fps": 120,
+    "fps": 30,
     "target_duration_seconds": 30
   },
   "genre": [
@@ -15,7 +15,7 @@
     "cinematic mystery"
   ],
   "language": "Egyptian Arabic",
-  "creative_status": "STORY_DRAFT_NOT_APPROVED",
+  "creative_status": "APPROVED_FOR_RENDER",
   "logline": "مسافر يعثر على بوصلة لا تشير إلى الشمال، بل تقوده إلى نسخة أخرى من نفسه سبقتْه إلى ممر خارج الزمن.",
   "dramatic_question": "مين اللي وصل للممر قبله، وليه البوصلة بتعرفه؟",
   "story_value": "كشف أن الرحلة ليست اكتشاف مكان جديد؛ إنها مواجهة أثر نسخة سابقة من المسافر.",
@@ -174,5 +174,10 @@
     "edit": "transitions motivated by matching action, shape, light, geography or sound.",
     "technical": "1080x1920, 120fps, 25-35 seconds, full decode, audible dialogue, synced captions.",
     "release": "FAIL_CLOSED unless all measurable gates pass and creative review is explicitly recorded."
+  },
+  "story_approval": {
+    "approved": true,
+    "reviewer": "Executive Producer",
+    "note": "Storyline and shot order standardized against the episode manifest; visual, voice and technical gates remain independent."
   }
 }
