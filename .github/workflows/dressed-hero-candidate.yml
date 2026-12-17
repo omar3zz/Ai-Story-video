@@ -15,14 +15,13 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-      - name: Install Blender and FFmpeg
+      - name: Install runner-provided Blender and FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y curl xz-utils ffmpeg libegl1 libgl1 libxrender1 libxi6 libxkbcommon0 libsm6 libice6
-          V=4.2.23
-          curl -L --fail --retry 3 "https://download.blender.org/release/Blender4.2/blender-${V}-linux-x64.tar.xz" -o /tmp/blender.tar.xz
-          sudo tar -xJf /tmp/blender.tar.xz -C /opt
-          sudo ln -sfn "/opt/blender-${V}-linux-x64/blender" /usr/local/bin/blender
+          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxrender1 libxi6 libxkbcommon0 libsm6 libice6
+          blender --version | head -n 2
+          ffmpeg -version | head -n 1
+
       - name: Download base rig from successful run 10
         uses: actions/download-artifact@v4
         with:
