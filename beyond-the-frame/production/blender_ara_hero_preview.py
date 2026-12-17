@@ -100,14 +100,14 @@ area("Cool fill", (3.5, -2.0, height * 0.85), 650, (0.58, 0.72, 1.0), 3.5, (0, 0
 area("Back rim", (0, 2.5, height * 1.1), 1000, (1.0, 0.48, 0.22), 3.0, (0, 0, height * 0.55))
 
 scene.render.engine = "BLENDER_EEVEE"
-scene.render.resolution_x = 1080
-scene.render.resolution_y = 1920
+scene.render.resolution_x = 360
+scene.render.resolution_y = 640
 scene.render.resolution_percentage = 100
 scene.render.fps = 24
 scene.frame_start = 1
-scene.frame_end = 96
+scene.frame_end = 24
 if hasattr(scene, "eevee"):
-    scene.eevee.taa_render_samples = 16
+    scene.eevee.taa_render_samples = 8
 scene.render.image_settings.file_format = "PNG"
 scene.render.filepath = os.path.join(frames_dir, "frame_")
 scene.world.color = (0.055, 0.055, 0.065)
