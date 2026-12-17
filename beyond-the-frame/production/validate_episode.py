@@ -22,8 +22,8 @@ def main():
         if key not in data:
             fail("missing top-level field: " + key)
     fmt = data["format"]
-    if (fmt.get("width"), fmt.get("height"), fmt.get("fps"), fmt.get("aspect_ratio")) != (1080, 1920, 120, "9:16"):
-        fail("format must be vertical 1080x1920 at 120fps")
+    if (fmt.get("width"), fmt.get("height"), fmt.get("fps"), fmt.get("aspect_ratio")) != (1080, 1920, 30, "9:16"):
+        fail("format must be vertical 1080x1920 at 30fps")
     beats = data["beats"]
     if not isinstance(beats, list) or len(beats) < 4:
         fail("at least four story beats are required")
@@ -68,8 +68,8 @@ def main():
             fail("wrong video dimensions")
         num, den = video.get("avg_frame_rate", "0/1").split("/")
         rate = float(num) / max(float(den), 1.0)
-        if abs(rate - 120) > 0.05:
-            fail("expected 120fps, got %.2f" % rate)
+        if abs(rate - 30) > 0.05:
+            fail("expected 30fps, got %.2f" % rate)
         duration = float(meta.get("format", {}).get("duration", 0))
         if not args.min_duration <= duration <= args.max_duration:
             fail("duration %.2fs outside configured range" % duration)
