@@ -67,3 +67,24 @@ Technical success is not creative approval. The final approval still requires vi
 - Do not claim a finished episode from a character preview, storyboard, still-image sequence or skipped render job.
 - Do not trigger paid generation services or use a negative-credit account.
 - Preserve the current Ara workflow as a separate experiment until the MPFB2 pipeline produces a better, inspected master asset.
+
+
+## 7. Updated clothing implementation research (2026-12-19)
+
+The first dressed candidate was rejected because it used ellipsoid/cube wardrobe blockouts and nearest-vertex weight transfer. The next candidate now extracts garment shells from the MPFB2 surface and binds them to the same Rigify deform rig. This is an improvement in topology and deformation continuity, **not final garment approval**.
+
+The official MPFB2 ClothesService documentation describes a stronger long-term asset workflow:
+- Fit a clothing mesh using an MHCLO mapping (three base-mesh vertices, barycentric weights and offsets).
+- Interpolate Rigify bone weights from the basemesh to the garment through that mapping.
+- Use delete groups / masks to hide covered body faces and avoid body poke-through.
+- Author reusable clothing assets through MakeClothes and validate meshes before generating MHCLO data.
+
+References:
+- MPFB2 ClothesService API: https://github.com/makehumancommunity/mpfb2/blob/master/docs/services/clothesservice.md
+- MPFB2 MakeClothes workflow: https://github.com/makehumancommunity/mpfb2/blob/master/docs/ui/create_assets/makeclothes.md
+- MPFB2 MakeClothes asset workflow: https://github.com/makehumancommunity/mpfb2/blob/master/docs/ui/create_assets/index.md
+
+The open-source OpenSew 2 project offers pattern drafting, garment sewing, cloth simulation and weight transfer, but its current README targets Blender 5.2. Do not add it to the pinned Blender 4.2 CI until compatibility is verified:
+- https://github.com/MarcelloMorettoni/opensew-2
+
+Immediate implementation remains Blender/MPFB2-native to avoid a new dependency. The fitted-shell candidate must be inspected for silhouette, body poke-through, material quality and deformation. The next production-quality iteration should replace the shell-derived garments with reusable MHCLO clothing assets and explicit delete masks.
