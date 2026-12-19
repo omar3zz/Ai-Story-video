@@ -89,7 +89,7 @@ def main():
                     raise SystemExit("Expected stereo 48kHz WAV for "+scene["id"])
             if duration>float(scene["duration_seconds"])+0.25:
                 raise SystemExit(f"{scene['id']} voice is {duration:.2f}s but its slot is {scene['duration_seconds']}s")
-            manifest["scenes"].append({"id":scene["id"],"duration_seconds":scene["duration_seconds"],"actual_duration_seconds":round(duration,3),"wav":str(normalized),"bytes":normalized.stat().st_size,"lines":line_manifest})
+            manifest["scenes"].append({"id":scene["id"],"duration_seconds":scene["duration_seconds"],"actual_duration_seconds":round(duration,3),"wav":str(normalized.relative_to(ROOT)),"bytes":normalized.stat().st_size,"lines":line_manifest})
     (VOICE_ROOT/"audition_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     review={
         "status":"NEEDS_REVIEW","selected_speaker":"TinyVoca_Male","reviewer":"",
