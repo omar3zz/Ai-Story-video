@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Assemble seven independently reviewed Egyptian-Arabic main-episode scene takes."""
 from __future__ import annotations
-import argparse, json, os, shutil, subprocess, tempfile, wave
+import argparse, hashlib, json, os, shutil, subprocess, tempfile, wave
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -18,19 +18,24 @@ def inspect_inputs():
     if not REVIEW.is_file(): return ["main episode voice_review.json is missing"]
     try: review=json.loads(REVIEW.read_text(encoding="utf-8"))
     except Exception as exc: return ["voice review JSON is invalid: "+str(exc)]
-    if review.get("status")!="APPROVED" or not str(review.get("reviewer","")).strip():
-        errors.append("main episode voice requires named human approval")
+    if review.get("status")!="APPROVED" or not str(review.get("reviewer","")).strip() or not str(review.get("reviewed_at","")).strip():
+        errors.append("main episode voice requires named human approval and review date")
     rights=review.get("usage_rights",{})
     if rights.get("commercial_use_cleared") is not True or not str(rights.get("evidence","")).strip():
         errors.append("main episode voice commercial-use rights lack evidence")
     speaker=review.get("selected_speaker")
     if not isinstance(speaker,str) or not speaker.strip(): errors.append("selected_speaker is missing")
+    approved_takes=review.get("approved_takes",{})
     episode=json.loads(EPISODE.read_text(encoding="utf-8"))
     for scene in episode["scenes"]:
         p=VOICE/(speaker or "UNSELECTED")/(scene["id"]+".wav")
         if not p.is_file() or p.stat().st_size<10000:
             errors.append(f"missing reviewed take: {p.relative_to(ROOT)}")
             continue
+        actual_hash=hashlib.sha256(p.read_bytes()).hexdigest()
+        approved_hash=approved_takes.get(scene["id"],{}).get("sha256")
+        if not approved_hash or approved_hash!=actual_hash:
+            errors.append(f"{scene['id']}: exact WAV SHA-256 has not been approved by the reviewer")
         try:
             with wave.open(str(p),"rb") as audio:
                 duration=audio.getnframes()/audio.getframerate()
