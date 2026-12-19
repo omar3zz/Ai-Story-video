@@ -16,13 +16,13 @@ permissions:
 
 concurrency:
   group: beyond-frame-main-voice-audition
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   audition:
     name: Generate audition-only WAV scenes
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
@@ -35,8 +35,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
       - name: Install Edge TTS audition dependency
-        run: python -m pip install --disable-pip-version-check edge-tts
+        run: python -m pip install --disable-pip-version-check edge-tts==7.4.1
       - name: Generate seven scene audition WAVs
+        timeout-minutes: 12
         working-directory: beyond-the-frame
         run: python scripts/main_episode_voice_audition.py
       - name: Validate audition package and keep approval closed
