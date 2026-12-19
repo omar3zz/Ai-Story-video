@@ -21,10 +21,6 @@ on:
       - "beyond-the-frame/src/Root.tsx"
       - "beyond-the-frame/package.json"
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Beyond the Frame — Tiny-Voca Egyptian Voice Audition"]
-    types: [completed]
-    branches: [beyond-the-frame]
 
 permissions:
   contents: read
@@ -41,14 +37,19 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - name: Import the completed Tiny-Voca audition package from its source run
-        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
-        uses: actions/download-artifact@v4
-        with:
-          name: beyond-the-frame-tiny-voca-egyptian-audition
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: beyond-the-frame
+      - name: Import the latest successful Tiny-Voca audition package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id="$(gh run list --workflow main-voice-tiny-voca.yml --branch beyond-the-frame --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+          if [ -z "$run_id" ]; then
+            echo "No successful Tiny-Voca audition run found; voice gate will remain blocked."
+            exit 0
+          fi
+          echo "Importing audition artifact from run $run_id (not an approval)."
+          gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name beyond-the-frame-tiny-voca-egyptian-audition --dir beyond-the-frame || { echo "Audition artifact unavailable; voice gate will remain blocked."; exit 0; }
+          test -s beyond-the-frame/production/voice/episode-001-main/voice_review.json
+          test -s beyond-the-frame/production/voice/episode-001-main/audition_manifest.json
       - name: Install FFmpeg media validators
         run: |
           sudo apt-get update
