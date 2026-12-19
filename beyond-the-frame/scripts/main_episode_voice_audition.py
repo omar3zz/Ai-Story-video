@@ -12,7 +12,11 @@ SPEAKER="Shakir"
 
 async def synthesize(text,target,rate,pitch):
     import edge_tts
-    await edge_tts.Communicate(text=text,voice=VOICE,rate=rate,pitch=pitch).save(str(target))
+    communicate=edge_tts.Communicate(
+        text=text,voice=VOICE,rate=rate,pitch=pitch,
+        connect_timeout=10,receive_timeout=30,max_retries=1,retry_delay=1,
+    )
+    await communicate.save(str(target))
 
 def run(command):
     subprocess.run(command,check=True)
@@ -32,8 +36,10 @@ def main():
     with tempfile.TemporaryDirectory(prefix="btf-voice-audition-") as tmp:
         tmp=Path(tmp)
         for scene in spec["scenes"]:
+            print(f"Generating {scene['id']} ({len(scene['lines'])} dialogue lines)...",flush=True)
             parts=[]; line_manifest=[]
             for index,line in enumerate(scene["lines"],1):
+                print(f"  {scene['id']} line {index}/{len(scene['lines'])}: {line['role']}",flush=True)
                 mp3=tmp/f"{scene['id']}-{index:02d}.mp3"
                 wav=tmp/f"{scene['id']}-{index:02d}.wav"
                 asyncio.run(synthesize(line["text"],mp3,line["rate"],line["pitch"]))
