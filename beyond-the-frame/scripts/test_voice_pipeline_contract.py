@@ -51,7 +51,11 @@ def main():
     assert main_episode["release_gate"]["require_approved_character"]
     assert main_episode["release_gate"]["require_all_scene_footage"]
     assert main_episode["release_gate"]["require_approved_voice"]
-    print("VOICE PIPELINE + SHORT + MAIN EPISODE CONTRACT: PASS")
+    builder = (ROOT / "scripts" / "build_shot_manifests.py").read_text(encoding="utf-8")
+    assert "STILL_REVIEWED" in builder and "CLIP_REVIEWED" in builder
+    assert "missing_checks_fail_closed" in builder
+    assert "max_generation_attempts" in builder
+    print("VOICE PIPELINE + SHORT + MAIN EPISODE + STILL-FIRST SHOT CONTRACT: PASS")
 
 if __name__ == "__main__":
     main()
