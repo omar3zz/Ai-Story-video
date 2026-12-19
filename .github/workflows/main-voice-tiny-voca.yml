@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/main-voice-tiny-voca.yml"
       - "beyond-the-frame/scripts/tiny_voca_main_episode_audition.py"
+      - "beyond-the-frame/scripts/build_episode_subtitles.py"
       - "beyond-the-frame/episodes/episode-001-main-voice-script.json"
   workflow_dispatch:
 
@@ -65,7 +66,10 @@ jobs:
         timeout-minutes: 12
         working-directory: beyond-the-frame
         run: python scripts/tiny_voca_main_episode_audition.py
-      - name: Validate WAVs and keep commercial approval closed
+      - name: Generate line-timed Arabic and English dialogue subtitles
+        working-directory: beyond-the-frame
+        run: python scripts/build_episode_subtitles.py
+      - name: Validate WAVs, dialogue subtitles and closed commercial approval
         working-directory: beyond-the-frame
         run: |
           python - <<'PY'
@@ -79,6 +83,9 @@ jobs:
           assert review["status"] == "NEEDS_REVIEW"
           assert review["usage_rights"]["commercial_use_cleared"] is False
           assert len(manifest["scenes"]) == 7
+          subtitles=json.loads((Path("production/subtitles/episode-001-main")/"subtitle_manifest.json").read_text(encoding="utf-8"))
+          assert subtitles["source"] == "dialogue"
+          assert subtitles["tracks"]["ar"]["cues"] == 30 and subtitles["tracks"]["en"]["cues"] == 30
           for scene in manifest["scenes"]:
               path=Path(scene["wav"])
               assert path.is_file() and path.stat().st_size > 10000
@@ -90,6 +97,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: beyond-the-frame-tiny-voca-egyptian-audition
-          path: beyond-the-frame/production/voice/episode-001-main/
+          path: |
+            beyond-the-frame/production/voice/episode-001-main/
+            beyond-the-frame/public/episode-001-main/subtitles.ar.srt
+            beyond-the-frame/public/episode-001-main/subtitles.en.srt
+            beyond-the-frame/production/subtitles/episode-001-main/
+            beyond-the-frame/episodes/episode-001-main-subtitles.json
           if-no-files-found: error
           retention-days: 30
