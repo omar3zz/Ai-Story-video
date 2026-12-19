@@ -122,6 +122,12 @@ def main():
             approved=subtitle_review.get("tracks",{}).get(lang,{})
             if approved.get("sha256")!=actual_hash:
                 errors.append(f"{lang} subtitle review does not approve this exact SRT version")
+        remotion=subtitle_manifest.get("remotion_json",{})
+        remotion_path=ROOT/remotion.get("path","")
+        if not remotion_path.is_file():
+            errors.append("Remotion subtitle cue JSON is missing")
+        elif not remotion.get("sha256") or hashlib.sha256(remotion_path.read_bytes()).hexdigest()!=remotion["sha256"]:
+            errors.append("Remotion subtitle cue JSON SHA-256 does not match its manifest")
     if errors:
         print("MAIN EPISODE PREFLIGHT: BLOCKED")
         for error in errors: print("- "+error)
