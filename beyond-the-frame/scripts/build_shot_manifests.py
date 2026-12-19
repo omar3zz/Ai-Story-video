@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build and validate fail-closed, still-first shot manifests for both episode formats."""
 from __future__ import annotations
-import argparse, json, sys
+import argparse, hashlib, json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,10 +24,15 @@ def build():
     version = hero.get("identity_version", "UNVERSIONED")
     canonical = hero.get("canonical_artifact") or {}
     canonical_sha256 = canonical.get("sha256")
+    canonical_path = ROOT / canonical.get("path","")
+    canonical_file_valid = (
+        bool(canonical.get("path")) and bool(canonical_sha256) and canonical_path.is_file()
+        and hashlib.sha256(canonical_path.read_bytes()).hexdigest() == canonical_sha256
+    )
     hero_approved = (
         hero.get("asset_status") == "APPROVED_FOR_EPISODE_USE"
         and hero.get("visual_approval", {}).get("approved") is True
-        and bool(canonical_sha256)
+        and canonical_file_valid
     )
     character_status = "APPROVED_FOR_EPISODE_USE" if hero_approved else "CANDIDATE_NOT_APPROVED"
     reference_sha256 = canonical_sha256 if hero_approved else None
