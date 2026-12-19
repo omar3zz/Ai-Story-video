@@ -44,5 +44,32 @@
     "Free quotas and hosted runtimes are not guaranteed; persist checkpoints and retry later.",
     "Do not silently substitute candidate assets for approved assets.",
     "Do not bypass release gates."
-  ]
+  ],
+  "autonomous_approval": {
+    "enabled": true,
+    "delegated_by_user": true,
+    "approver": "ChatGPT project operator",
+    "scope": [
+      "canonical_character_visual_asset",
+      "egyptian_arabic_voice_asset",
+      "scene_asset_quality"
+    ],
+    "approval_method": "criteria_based_validation_with_recorded_evidence",
+    "character_acceptance": [
+      "same_face_across_front_side_three_quarter_and_full_body_views",
+      "wardrobe_and_compass_match_locked_identity_spec",
+      "no_forbidden_items_or_identity_drift",
+      "usable_reference_images_and_sha256_manifest"
+    ],
+    "voice_acceptance": [
+      "natural_conversational_ar_EG_delivery",
+      "intelligibility_and_consistent_pronunciation",
+      "no_clipping_or_unacceptable_artifacts",
+      "voice_and_model_dataset_output_rights_reviewed_for_intended_use",
+      "sample_and_review_report_archived"
+    ],
+    "reject_and_retry_if_failed": true,
+    "never_mark_approved_without_asset_and_evidence": true,
+    "never_use_paid_tools_or_credits": true
+  }
 }
