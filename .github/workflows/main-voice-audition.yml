@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: beyond-frame-main-voice-audition
+  group: beyond-frame-main-voice-audition-v2
   cancel-in-progress: true
 
 jobs:
