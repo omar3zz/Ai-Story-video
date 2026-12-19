@@ -65,6 +65,6 @@ target=Vector((cx,cy,(lo+hi)/2)); cam=scene.camera; os.makedirs(os.path.join(OUT
 for name,a in [("front",0),("three_quarter",.61),("profile",math.pi/2),("rear",math.pi)]:
  cam.location=(cx+math.sin(a)*h*2.6,cy-math.cos(a)*h*2.6,target.z+h*.08); cam.rotation_euler=(target-Vector(cam.location)).to_track_quat("-Z","Y").to_euler()
  scene.render.filepath=os.path.join(OUT,"turnaround",name+".png"); bpy.ops.render.render(write_still=True)
-report={"status":"PROPORTION_REFINED_WARDROBE_CANDIDATE_CREATED","approval":"NOT_APPROVED_FOR_EPISODE_USE","objects":made,"limitations":["proportion-refined procedural wardrobe candidate; not final sculpted garments","needs visual and deformation review before approval"]}
+report={"status":"WARDROBE_BLOCKOUT_CREATED_NOT_SKINNED","approval":"NOT_APPROVED_FOR_EPISODE_USE","objects":made,"limitations":["proportion-refined procedural wardrobe candidate; not final sculpted garments","wardrobe and props are parented to the rig but do not yet have deformation weights", "needs weight transfer, deformation tests, visual review and approval"]}
 json.dump(report,open(os.path.join(OUT,"dressed-build-report.json"),"w"),indent=2)
 print("BTF_DRESSED_BUILD="+json.dumps(report))
