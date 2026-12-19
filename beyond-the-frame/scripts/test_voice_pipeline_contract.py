@@ -67,7 +67,11 @@ def main():
     voice_spec = json.loads((ROOT / "episodes" / "episode-001-main-voice-script.json").read_text(encoding="utf-8"))
     assert len(voice_spec["scenes"]) == 7
     assert all(scene["lines"] for scene in voice_spec["scenes"])
+    assert all(line.get("english_text") for scene in voice_spec["scenes"] for line in scene["lines"])
     assert "NEEDS_REVIEW" in main_audition and "commercial_use_cleared" in main_audition
+    tiny_voca_audition = (ROOT / "scripts" / "tiny_voca_main_episode_audition.py").read_text(encoding="utf-8")
+    assert '"english_text":line["english_text"]' in tiny_voca_audition
+    assert '"start_seconds":round(line_cursor,3)' in tiny_voca_audition
     assert "ar-EG-ShakirNeural" in main_audition
     main_notebook = json.loads((ROOT / "colab" / "main_episode_egyptian_voice_lab.ipynb").read_text(encoding="utf-8"))
     main_notebook_text = "\\n".join("".join(cell.get("source", [])) for cell in main_notebook.get("cells", []))
@@ -87,7 +91,10 @@ def main():
     main_preflight = (ROOT / "scripts" / "main_episode_preflight.py").read_text(encoding="utf-8")
     assert 'subtitle_review.get("status")!="APPROVED"' in main_preflight
     assert "subtitle review does not approve this exact SRT version" in main_preflight
+    assert "Remotion subtitle cue JSON SHA-256 does not match its manifest" in main_preflight
     assert "build_episode_subtitles.py" in main_workflow
+    main_composition = (ROOT / "src" / "BeyondTheFrameMain.tsx").read_text(encoding="utf-8")
+    assert "SubtitleLayer" in main_composition and "episode-001-main-subtitles.json" in main_composition
     assert "No placeholder footage is staged or rendered" in main_workflow
     assert "green workflow means the gate evaluation completed" in main_workflow
     assert "not a render" in main_workflow
