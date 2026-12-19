@@ -76,6 +76,13 @@ def main():
     main_workflow = (ROOT.parent / ".github" / "workflows" / "main-episode.yml").read_text(encoding="utf-8")
     assert "BeyondTheFrameMain" not in main_workflow or "render:episode1:main" in main_workflow
     assert "render:episode1:main" in main_workflow
+    subtitle_builder = (ROOT / "scripts" / "build_episode_subtitles.py").read_text(encoding="utf-8")
+    assert "subtitles.ar.srt" in subtitle_builder and "subtitles.en.srt" in subtitle_builder
+    assert "NEEDS_REVIEW" in subtitle_builder and "sha256" in subtitle_builder
+    main_preflight = (ROOT / "scripts" / "main_episode_preflight.py").read_text(encoding="utf-8")
+    assert 'subtitle_review.get("status")!="APPROVED"' in main_preflight
+    assert "subtitle review does not approve this exact SRT version" in main_preflight
+    assert "build_episode_subtitles.py" in main_workflow
     assert "No placeholder footage is staged or rendered" in main_workflow
     assert "green workflow means the gate evaluation completed" in main_workflow
     assert "not a render" in main_workflow
