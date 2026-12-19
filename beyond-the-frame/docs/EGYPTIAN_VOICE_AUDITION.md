@@ -1,52 +1,54 @@
-# Egyptian narrator audition — Episode 01
+# Egyptian voice audition — Beyond the Frame
 
-## Default Colab route: no Hugging Face login
+## Preferred free CPU candidate: Tiny-Voca Egyptian male voice
 
-The previous Cairo-TTS notebook used a model identifier that returned HTTP 404. The current default audition path is Microsoft Edge Neural TTS through the community `edge-tts` client. It uses the Egyptian Arabic voice `ar-EG-ShakirNeural`, requires internet access, and does not require a Hugging Face account or token.
+The project now has a CPU-friendly Egyptian Arabic model route:
+
+- Model: `oddadmix/tiny-voca-neural-egyptian-code-switching`
+- Voice: `arzcs_male`
+- Model card declares Apache-2.0 for weights and Python code.
+- Bundled Cairene `espeak-ng` fork is GPL-3.0; retain its notices and source when redistributing the software bundle.
+- Small model (~23MB) and designed to run on CPU.
 
 Open the Colab lab:
 
-https://colab.research.google.com/github/omar3zz/Ai-Story-video/blob/beyond-the-frame/beyond-the-frame/colab/egyptian_voice_lab.ipynb
+https://colab.research.google.com/github/omar3zz/Ai-Story-video/blob/beyond-the-frame/beyond-the-frame/colab/tiny_voca_egyptian_voice_lab.ipynb
 
-The notebook installs `edge-tts` and FFmpeg, generates eight WAV takes from `episodes/episode-001.json`, plays them in Colab, and exports a ZIP. The generated `voice_review.json` remains `NEEDS_REVIEW`.
+The notebook builds the included Cairene phonemizer, pins the model revision at download time, creates seven 48kHz stereo scene WAVs, plays them in Colab and exports a ZIP. It also creates line-timed Arabic and English dialogue subtitle files.
 
-## Important usage and rights boundary
+The automated GitHub audition workflow is here:
 
-Edge TTS is an online service accessed through a community client. Free generation does not itself grant commercial-use rights or guarantee service availability. Do not treat Shakir Neural as cleared for monetized publication without checking the applicable Microsoft service terms. For a monetized release, use an original recording you own or a voice/model with explicit commercial rights.
+https://github.com/omar3zz/Ai-Story-video/actions/workflows/main-voice-tiny-voca.yml
 
-VoiceTut-TTS is a newer Egyptian Arabic model with built-in voices, but its model card lists Apache-2.0 for the fine-tune while the base OmniVoice weights and audio tokenizer have separate terms. The current GGUF model card states the base OmniVoice weights are CC-BY-NC and the tokenizer has a separate community license. Do not use that stack for monetized production unless the complete dependency chain is separately cleared.
+It uploads an audition artifact only. It never approves the voice or commercial rights.
 
-## Run locally
+## Rights and release boundary
 
-```bash
-pip install edge-tts
-python scripts/edge_egyptian_audition.py --out-dir production/voice/episode-001 --rate +0%
-```
+The Tiny-Voca model card declares Apache-2.0 for weights/code, but the project still records commercial-use approval as false until the exact model revision, dataset provenance, Apache notice, GPL-3.0 phonemizer obligations and generated-output terms are reviewed. Do not change `commercial_use_cleared` to true without actual evidence.
 
-## Human review
+## Quick audition-only comparator: Edge TTS
 
-1. Listen to all eight WAV takes on phone speakers and headphones.
-2. Reject flat, metallic, clipped, rushed, or mispronounced delivery.
-3. Confirm that each line fits its edit slot.
-4. Keep `voice_review.json` at `NEEDS_REVIEW` until the reviewer has listened to every take.
-5. Record the reviewer and usage-rights decision honestly. Never auto-approve generated audio.
+The main episode also has an Edge-TTS Shakir Neural audition route:
 
-## VoiceTut-TTS optional research route
+https://colab.research.google.com/github/omar3zz/Ai-Story-video/blob/beyond-the-frame/beyond-the-frame/colab/main_episode_egyptian_voice_lab.ipynb
 
-VoiceTut-TTS can be evaluated separately for internal/non-commercial testing using its official README and model card. Do not paste Hugging Face tokens into this project notebook for the default Edge TTS route.
+Edge TTS is an unofficial client for Microsoft's online Read Aloud service. The open-source client license does not grant commercial rights to Microsoft's service or output. Use it for private audition/comparison only; do not publish or monetize its generated audio without written permission.
+
+## VoiceTut-TTS research note
+
+VoiceTut-TTS is Egyptian-first and advertises multiple built-in male voices. Its model card declares Apache-2.0, but it is fine-tuned from OmniVoice; the upstream OmniVoice pretrained checkpoint is stated to be CC-BY-NC, and the audio tokenizer has separate terms. Do not assume the fine-tune is commercially cleared without explicit confirmation from the model author.
 
 Official references:
 - https://github.com/MohammedAly22/VoiceTuT-TTS
 - https://huggingface.co/mohammedaly22/VoiceTut-TTS
-- https://huggingface.co/mohammedaly22/VoiceTut-TTS-GGUF
+- https://huggingface.co/k2-fsa/OmniVoice
 
-## Main episode route — seven scenes, full Egyptian dialogue
+## Human review before production
 
-The main episode has its own separate audition lab and voice script; it is not the 30-second teaser notebook.
+1. Listen to all seven WAV scene takes on phone speakers and headphones.
+2. Reject robotic pacing, clipped syllables, metallic artifacts or mispronunciation.
+3. Confirm every line fits its scene slot and matches the script.
+4. Review all 30 Arabic and English subtitle cues against the WAVs.
+5. Keep `voice_review.json` at `NEEDS_REVIEW` until the complete audition and rights evidence are reviewed by a named human reviewer.
 
-Open the main-episode Colab lab:
-https://colab.research.google.com/github/omar3zz/Ai-Story-video/blob/beyond-the-frame/beyond-the-frame/colab/main_episode_egyptian_voice_lab.ipynb
-
-It generates seven scene WAV files from `episodes/episode-001-main-voice-script.json`. Narrator, Explorer, statue and whisper cues use one Egyptian male voice with restrained rate/pitch variation for audition. The result is intentionally marked `AUDITION_ONLY`; `voice_review.json` remains `NEEDS_REVIEW` and commercial-use rights remain false until independently evidenced.
-
-The main episode assembler expects the seven reviewed scene WAVs under `production/voice/episode-001-main/Shakir/`, plus a named reviewer and evidence of rights clearance. It checks each scene's duration against its edit slot and verifies stereo 48kHz WAV format before assembly.
+The production assembler accepts only seven reviewed WAVs under `production/voice/episode-001-main/TinyVoca_Male/` (or another selected speaker folder), a named reviewer, and evidence of commercial-use clearance. It normalizes the final mix and checks each take against its scene duration.
