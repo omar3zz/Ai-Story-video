@@ -1,0 +1,441 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "episode-001-short",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "character_id": "BTF-EXPLORER-2069",
+  "source_status": "PREPRODUCTION",
+  "release_status": "BLOCKED",
+  "state_machine": [
+    "PLANNED",
+    "STILL_GENERATED",
+    "STILL_REVIEWED",
+    "CLIP_GENERATED",
+    "CLIP_REVIEWED",
+    "APPROVED"
+  ],
+  "policy": {
+    "require_canonical_character_approval": true,
+    "require_still_human_review": true,
+    "require_clip_human_review": true,
+    "require_media_probe": true,
+    "require_sha256": true,
+    "missing_checks_fail_closed": true,
+    "max_generation_attempts": 2
+  },
+  "duration_seconds": 30,
+  "shots": [
+    {
+      "id": "shot-01",
+      "kind": "teaser",
+      "duration_seconds": 3,
+      "source_direction": "Extreme close-up: fingers brush sand from a brass compass; the needle snaps toward the traveler, not north.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "Same single adult male stylized 3D cinematic explorer, warm medium-olive skin, dark brown eyes, tousled black hair, subtle short stubble, charcoal-brown raised-collar travel jacket, dark utility trousers, rugged boots, compact dark expedition backpack, simple left-wrist watch. Same aged-brass circular glass-faced compass with star needle. Exact same face, hair, body proportions, costume and props across all eight clips. No hood, hat, sunglasses, logos, face drift, costume changes, extra limbs, text or watermark. Extreme macro hook: wind sweeps fine desert sand off an aged brass compass half-buried in the ground. The explorer's hand enters frame and brushes the glass; the star-shaped needle snaps toward him instead of north. Macro push-in, shallow depth of field, tactile sand and brass, one clear action.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    },
+    {
+      "id": "shot-02",
+      "kind": "teaser",
+      "duration_seconds": 4,
+      "source_direction": "Over-shoulder medium shot: a thin cyan map-line spreads under the sand from the compass toward his boots.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "Same single adult male stylized 3D cinematic explorer, warm medium-olive skin, dark brown eyes, tousled black hair, subtle short stubble, charcoal-brown raised-collar travel jacket, dark utility trousers, rugged boots, compact dark expedition backpack, simple left-wrist watch. Same aged-brass circular glass-faced compass with star needle. Exact same face, hair, body proportions, costume and props across all eight clips. No hood, hat, sunglasses, logos, face drift, costume changes, extra limbs, text or watermark. Over-the-shoulder medium shot of the same explorer holding the same compass. A thin restrained cyan map-line races under the sand from the compass toward his boots; he notices it and shifts his weight back. Slow motivated camera arc, keep the face and costume consistent.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    },
+    {
+      "id": "shot-03",
+      "kind": "teaser",
+      "duration_seconds": 4,
+      "source_direction": "Close shot: traveler hesitates, then reaches; compass light reflects in his eye/face silhouette.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "Same single adult male stylized 3D cinematic explorer, warm medium-olive skin, dark brown eyes, tousled black hair, subtle short stubble, charcoal-brown raised-collar travel jacket, dark utility trousers, rugged boots, compact dark expedition backpack, simple left-wrist watch. Same aged-brass circular glass-faced compass with star needle. Exact same face, hair, body proportions, costume and props across all eight clips. No hood, hat, sunglasses, logos, face drift, costume changes, extra limbs, text or watermark. Close three-quarter shot of the same explorer hesitating. He glances toward the empty dark dunes, then deliberately reaches closer to the glowing compass. Cyan reflection catches in his dark-brown eye; controlled push-in, readable hand action, restrained fear.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    },
+    {
+      "id": "shot-04",
+      "kind": "teaser",
+      "duration_seconds": 4,
+      "source_direction": "Match cut from circular compass engraving to a circular portal; sand grains lift and become corridor dust.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "Same single adult male stylized 3D cinematic explorer, warm medium-olive skin, dark brown eyes, tousled black hair, subtle short stubble, charcoal-brown raised-collar travel jacket, dark utility trousers, rugged boots, compact dark expedition backpack, simple left-wrist watch. Same aged-brass circular glass-faced compass with star needle. Exact same face, hair, body proportions, costume and props across all eight clips. No hood, hat, sunglasses, logos, face drift, costume changes, extra limbs, text or watermark. The circular engraving on the same brass compass match-cuts into a circular portal in the sand. Sand cracks open and lifts into the air as the desert transforms into dust inside a black-stone corridor. Dynamic forward camera move, clear continuous transformation, no random geometry.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    },
+    {
+      "id": "shot-05",
+      "kind": "teaser",
+      "duration_seconds": 5,
+      "source_direction": "Wide tracking shot through obsidian corridor; suspended lights turn one by one toward the traveler.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "Same single adult male stylized 3D cinematic explorer, warm medium-olive skin, dark brown eyes, tousled black hair, subtle short stubble, charcoal-brown raised-collar travel jacket, dark utility trousers, rugged boots, compact dark expedition backpack, simple left-wrist watch. Same aged-brass circular glass-faced compass with star needle. Exact same face, hair, body proportions, costume and props across all eight clips. No hood, hat, sunglasses, logos, face drift, costume changes, extra limbs, text or watermark. Wide low tracking shot: the same explorer enters a long obsidian corridor, still wearing the exact same jacket, backpack and watch and carrying the same compass. Suspended small lights turn toward him one after another; he stops and the lights stop. Cinematic depth and deliberate movement.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    },
+    {
+      "id": "shot-06",
+      "kind": "teaser",
+      "duration_seconds": 4,
+      "source_direction": "Reveal of repeated statues in the traveler's exact silhouette, each holding a broken compass.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "Same single adult male stylized 3D cinematic explorer, warm medium-olive skin, dark brown eyes, tousled black hair, subtle short stubble, charcoal-brown raised-collar travel jacket, dark utility trousers, rugged boots, compact dark expedition backpack, simple left-wrist watch. Same aged-brass circular glass-faced compass with star needle. Exact same face, hair, body proportions, costume and props across all eight clips. No hood, hat, sunglasses, logos, face drift, costume changes, extra limbs, text or watermark. Slow lateral reveal along the obsidian corridor wall: several stone statues have the exact silhouette and recognizable face profile of the same explorer, each holding a broken version of the same brass compass. The living explorer freezes in foreground; rack focus from him to the statues.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    },
+    {
+      "id": "shot-07",
+      "kind": "teaser",
+      "duration_seconds": 4,
+      "source_direction": "Close-up on statue eye opening; cut to traveler's reaction; eye glow matches compass needle.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "Same single adult male stylized 3D cinematic explorer, warm medium-olive skin, dark brown eyes, tousled black hair, subtle short stubble, charcoal-brown raised-collar travel jacket, dark utility trousers, rugged boots, compact dark expedition backpack, simple left-wrist watch. Same aged-brass circular glass-faced compass with star needle. Exact same face, hair, body proportions, costume and props across all eight clips. No hood, hat, sunglasses, logos, face drift, costume changes, extra limbs, text or watermark. Intense close-up of the final stone statue's eye. Its stone eyelid opens with a restrained cyan glow matching the compass needle. Cut to the same explorer's frozen reaction, preserving his face and wardrobe. Fast motivated push-in, no face morphing.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    },
+    {
+      "id": "shot-08",
+      "kind": "teaser",
+      "duration_seconds": 2,
+      "source_direction": "Door seam lights up behind the statue; hard cut to black before reveal.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "Same single adult male stylized 3D cinematic explorer, warm medium-olive skin, dark brown eyes, tousled black hair, subtle short stubble, charcoal-brown raised-collar travel jacket, dark utility trousers, rugged boots, compact dark expedition backpack, simple left-wrist watch. Same aged-brass circular glass-faced compass with star needle. Exact same face, hair, body proportions, costume and props across all eight clips. No hood, hat, sunglasses, logos, face drift, costume changes, extra limbs, text or watermark. Behind the final statue, a sealed ancient door seam lights up with a thin cyan line. The same explorer turns toward it; cut to black just before the door opens. Strong cliffhanger, no title text or logo baked into the video.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    }
+  ]
+}
