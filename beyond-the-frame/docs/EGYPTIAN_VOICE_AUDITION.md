@@ -64,3 +64,23 @@ python scripts/edge_egyptian_audition.py --out-dir artifacts/edge-egyptian-audit
 ```
 
 The script writes MP3 and normalized WAV takes plus a manifest and a `NEEDS_REVIEW` file. Try `--rate=+0%` if -4% feels too slow. This is an online convenience path and may stop working if the upstream service changes; it is not a guaranteed free commercial API. Listen to all eight takes before approval. To use the takes, copy the eight WAV files into `production/voice/episode-001/Shakir/`, copy `voice_review.json` into `production/voice/episode-001/`, and set `status` to `APPROVED` only after listening and fill in the reviewer. The episode build still fails closed until that review is complete.
+
+## New CPU-first alternative — Cairo-TTS
+
+Cairo-TTS 0.2.0 is an Egyptian-Arabic TTS package with a smaller Pocket-TTS-derived model, CPU inference, 20 preset voices, Egyptian text normalization and optional zero-shot cloning. It is the first candidate to test when a Colab GPU is unavailable. Its reported speed/quality figures are upstream measurements, not a guarantee for this episode.
+
+Install in Colab or a local Python 3.10–3.14 environment:
+
+    pip install "cairo-tts==0.2.0"
+
+Generate eight separate WAV audition takes (CPU by default):
+
+    python scripts/cairo_tts_audition.py --voice ahmed --device cpu
+
+Try other male presets such as `mohamed`, `omar`, `tarek` or `ali` by changing `--voice`. First model download can be large and requires internet access. Optional int8 CPU mode:
+
+    python scripts/cairo_tts_audition.py --voice ahmed --device cpu --quantize
+
+The script writes `CairoTTS_<voice>/beat-01.wav` through `beat-08.wav`, an audition manifest and a `NEEDS_REVIEW` file. Copy only the chosen takes into `production/voice/episode-001/CairoTTS_<voice>/` and the review file into `production/voice/episode-001/voice_review.json`. Change status to APPROVED and identify the human reviewer only after listening to every take. Never mark approval automatically.
+
+The model's package code is described as MIT, but its model weights inherit the upstream Pocket-TTS terms; check the model card, NOTICE and applicable terms before monetized/public use. Label synthetic narration where required. Cairo-TTS is beta and must be auditioned against VoiceTut-TTS rather than assumed better.
