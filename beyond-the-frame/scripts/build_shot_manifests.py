@@ -22,6 +22,15 @@ def read(path):
 def build():
     short, intake, main, hero = map(read, (SHORT, SHORT_INTAKE, MAIN, HERO))
     version = hero.get("identity_version", "UNVERSIONED")
+    canonical = hero.get("canonical_artifact") or {}
+    canonical_sha256 = canonical.get("sha256")
+    hero_approved = (
+        hero.get("asset_status") == "APPROVED_FOR_EPISODE_USE"
+        and hero.get("visual_approval", {}).get("approved") is True
+        and bool(canonical_sha256)
+    )
+    character_status = "APPROVED_FOR_EPISODE_USE" if hero_approved else "CANDIDATE_NOT_APPROVED"
+    reference_sha256 = canonical_sha256 if hero_approved else None
     definitions = {
         "episode-001-short": ({"width":1080,"height":1920,"fps":30,"aspect_ratio":"9:16"}, 30, [
             (f"shot-{i:02d}", "teaser", beat.get("shot",""), intake.get("shots", [])[i-1].get("prompt", beat.get("shot","")) if i <= len(intake.get("shots", [])) else beat.get("shot",""), beat["time"][1]-beat["time"][0])
@@ -39,7 +48,7 @@ def build():
             shots.append({
                 "id":shot_id,"kind":kind,"duration_seconds":seconds,"source_direction":direction,
                 "character_id":CHARACTER_ID,"character_asset_version":version,
-                "character_asset_status":"CANDIDATE_NOT_APPROVED","reference_asset_sha256":None,
+                "character_asset_status":character_status,"reference_asset_sha256":reference_sha256,
                 "prompt":prompt,
                 "generation":{"provider":None,"model":None,"workflow_version":None,"seed":None,"generated_at":None,"attempts":0,"max_attempts":2},
                 "still":{"path":f"production/stills/{episode_id}/{shot_id}.png","sha256":None,"status":"PLANNED","reviewer":None,"reviewed_at":None,"decision":"PENDING","checks":{"identity":"UNCHECKED","wardrobe":"UNCHECKED","props":"UNCHECKED","composition":"UNCHECKED","anatomy":"UNCHECKED"}},
@@ -63,7 +72,7 @@ def structural_errors(current, expected):
     for sid, template in expected_shots.items():
         shot=current_shots.get(sid)
         if not shot: continue
-        for field in ("kind","duration_seconds","source_direction","character_id","character_asset_version","prompt"):
+        for field in ("kind","duration_seconds","source_direction","character_id","character_asset_version","character_asset_status","reference_asset_sha256","prompt"):
             if shot.get(field) != template.get(field):
                 errors.append(f"{sid}: source-controlled field {field} differs from screenplay/template")
         for section in ("still","clip"):
