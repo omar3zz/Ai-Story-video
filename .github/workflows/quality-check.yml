@@ -46,6 +46,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Compile every Python production script
+        run: python -m py_compile beyond-the-frame/production/*.py beyond-the-frame/scripts/*.py
+
       - name: Validate episode JSON
         run: python -m json.tool beyond-the-frame/episodes/episode-001.json > /dev/null
 
