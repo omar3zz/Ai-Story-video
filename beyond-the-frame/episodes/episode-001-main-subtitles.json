@@ -1,0 +1,63 @@
+{
+  "episode_id": "episode-001-main",
+  "source": "scene_summary",
+  "fps": 30,
+  "cues": [
+    {
+      "start_seconds": 13.5,
+      "end_seconds": 21.5,
+      "arabic_text": "البوصلة دي كانت مدفونة هنا من سنين… لكن إبرتها ما أشارتش للشمال.",
+      "english_text": "This compass had been buried for years… but its needle didn't point north.",
+      "scene_id": "scene-01",
+      "role": "scene_summary"
+    },
+    {
+      "start_seconds": 46,
+      "end_seconds": 54,
+      "arabic_text": "خط نور ظهر تحت الرمل… كأن خريطة بتترسم من تحته.",
+      "english_text": "A line of light appeared beneath the sand, as if a map were drawing itself.",
+      "scene_id": "scene-02",
+      "role": "scene_summary"
+    },
+    {
+      "start_seconds": 78.5,
+      "end_seconds": 86.5,
+      "arabic_text": "تلات دقات جُم من تحت الأرض… وبعدها الرمل بدأ يطلع لفوق.",
+      "english_text": "Three knocks came from underground. Then the sand began to rise.",
+      "scene_id": "scene-03",
+      "role": "scene_summary"
+    },
+    {
+      "start_seconds": 113.5,
+      "end_seconds": 121.5,
+      "arabic_text": "الممر ملوش أول ولا آخر… والبوصلة لأول مرة بتقوله يرجع.",
+      "english_text": "The corridor had no beginning or end. For the first time, the compass told him to turn back.",
+      "scene_id": "scene-04",
+      "role": "scene_summary"
+    },
+    {
+      "start_seconds": 151,
+      "end_seconds": 159,
+      "arabic_text": "كل تمثال كان نسخة منه… نفس الجاكيت والحقيبة والساعة.",
+      "english_text": "Every statue was a copy of him: the same jacket, backpack, and watch.",
+      "scene_id": "scene-05",
+      "role": "scene_summary"
+    },
+    {
+      "start_seconds": 188.5,
+      "end_seconds": 196.5,
+      "arabic_text": "أنا اللي رجعت… بعد ما فتحت الباب. متفتحوش.",
+      "english_text": "I'm the one who came back after opening the door. Don't open it.",
+      "scene_id": "scene-06",
+      "role": "scene_summary"
+    },
+    {
+      "start_seconds": 218.5,
+      "end_seconds": 226.5,
+      "arabic_text": "مين فيهم النسخة؟",
+      "english_text": "Which one of them is the copy?",
+      "scene_id": "scene-07",
+      "role": "scene_summary"
+    }
+  ]
+}
