@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate a royalty-free procedural ambience bed and mix it under the approved narration."""
 from __future__ import annotations
-import json, shutil, subprocess, tempfile
+import argparse, json, shutil, subprocess, tempfile
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -27,7 +27,9 @@ def run(command):
 def main():
     ffmpeg=shutil.which("ffmpeg"); ffprobe=shutil.which("ffprobe")
     if not ffmpeg or not ffprobe: raise SystemExit("FFmpeg and FFprobe are required")
-    if not NARRATION.is_file(): raise SystemExit("Reviewed narration-mix.mp3 is missing")
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--ambience-only",action="store_true",help="generate and validate the ambience bed without narration")
+    args=ap.parse_args()
     episode=json.loads(EPISODE.read_text(encoding="utf-8"))
     scenes=episode["scenes"]
     expected=sum(float(scene["duration_seconds"]) for scene in scenes)
@@ -54,6 +56,13 @@ def main():
         listing=temp/"ambience-concat.txt"
         listing.write_text("".join("file '"+str(p)+"'\n" for p in parts),encoding="utf-8")
         run([ffmpeg,"-y","-f","concat","-safe","0","-i",str(listing),"-ar",str(SAMPLE_RATE),"-ac","2","-c:a","pcm_s16le",str(AMBIENCE)])
+    ambience_duration=float(subprocess.check_output([ffprobe,"-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(AMBIENCE)],text=True).strip())
+    if abs(ambience_duration-expected)>0.75:
+        raise SystemExit(f"Ambience bed is {ambience_duration:.2f}s; expected {expected:.2f}s")
+    if args.ambience_only:
+        print(f"AMBIENCE BED READY: {AMBIENCE.relative_to(ROOT)} duration={ambience_duration:.2f}s.")
+        return
+    if not NARRATION.is_file(): raise SystemExit("Reviewed narration-mix.mp3 is missing")
     # Ambience stays deliberately quiet under dialogue; no external or copyrighted samples are used.
     run([ffmpeg,"-y","-i",str(NARRATION),"-i",str(AMBIENCE),
          "-filter_complex","[1:a]volume=0.16[amb];[0:a][amb]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[mix]",
