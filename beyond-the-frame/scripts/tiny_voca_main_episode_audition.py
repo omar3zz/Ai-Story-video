@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create an Egyptian Arabic Tiny-Voca audition; never approve voice or commercial rights."""
 from __future__ import annotations
-import json, os, shutil, subprocess, sys, tempfile, wave
+import hashlib, json, os, shutil, subprocess, sys, tempfile, wave
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -89,10 +89,10 @@ def main():
                     raise SystemExit("Expected stereo 48kHz WAV for "+scene["id"])
             if duration>float(scene["duration_seconds"])+0.25:
                 raise SystemExit(f"{scene['id']} voice is {duration:.2f}s but its slot is {scene['duration_seconds']}s")
-            manifest["scenes"].append({"id":scene["id"],"duration_seconds":scene["duration_seconds"],"actual_duration_seconds":round(duration,3),"wav":str(normalized.relative_to(ROOT)),"bytes":normalized.stat().st_size,"lines":line_manifest})
+            manifest["scenes"].append({"id":scene["id"],"duration_seconds":scene["duration_seconds"],"actual_duration_seconds":round(duration,3),"wav":str(normalized.relative_to(ROOT)),"bytes":normalized.stat().st_size,"sha256":hashlib.sha256(normalized.read_bytes()).hexdigest(),"lines":line_manifest})
     (VOICE_ROOT/"audition_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     review={
-        "status":"NEEDS_REVIEW","selected_speaker":"TinyVoca_Male","reviewer":"",
+        "status":"NEEDS_REVIEW","selected_speaker":"TinyVoca_Male","reviewer":"","reviewed_at":"","approved_takes":{},
         "usage_rights":{"commercial_use_cleared":False,"evidence":""},
         "license_review":{"weights_and_python_code":"Apache-2.0","cairene_espeak_fork":"GPL-3.0","status":"NEEDS_REVIEW"},
         "notes":"Listen to all seven scene WAVs. This audition is not approved for publication. Verify exact model revision, dataset provenance, Apache/GPL notices and commercial-output position before changing any rights field."
