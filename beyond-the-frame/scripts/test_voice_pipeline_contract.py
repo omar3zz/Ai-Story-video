@@ -85,7 +85,9 @@ def main():
     assert "BeyondTheFrameMain" not in main_workflow or "render:episode1:main" in main_workflow
     assert "render:episode1:main" in main_workflow
     subtitle_builder = (ROOT / "scripts" / "build_episode_subtitles.py").read_text(encoding="utf-8")
-    assert '("ar","arabic_caption")' in subtitle_builder and '("en","english_caption")' in subtitle_builder
+    assert 'scene["arabic_caption"]' in subtitle_builder and 'scene["english_caption"]' in subtitle_builder
+    assert "def dialogue_cues(" in subtitle_builder and "voice_manifest_used" in subtitle_builder
+    assert 'line.get("english_text")' in subtitle_builder and "old_hashes!=new_hashes" in subtitle_builder
     assert 'f"subtitles.{lang}.srt"' in subtitle_builder
     assert "NEEDS_REVIEW" in subtitle_builder and "sha256" in subtitle_builder
     main_preflight = (ROOT / "scripts" / "main_episode_preflight.py").read_text(encoding="utf-8")
