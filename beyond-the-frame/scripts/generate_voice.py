@@ -30,6 +30,9 @@ def main():
     review = json.loads(REVIEW.read_text(encoding="utf-8"))
     if review.get("status") != "APPROVED" or not str(review.get("reviewer", "")).strip():
         raise SystemExit("Voice review is not explicitly approved by a named human reviewer.")
+    rights = review.get("usage_rights", {})
+    if rights.get("commercial_use_cleared") is not True or not str(rights.get("evidence", "")).strip():
+        raise SystemExit("Commercial-use rights are not explicitly cleared with evidence. Use an owned recording or verify the complete voice-service/model terms before release.")
     speaker = review.get("selected_speaker")
     if speaker not in ("Mohammed", "Ahmed", "Shakir", "CairoTTS_mohamed", "CairoTTS_ahmed", "CairoTTS_ali", "CairoTTS_omar", "CairoTTS_youssef", "CairoTTS_mostafa", "CairoTTS_karim", "CairoTTS_hassan", "CairoTTS_tarek", "CairoTTS_yehia"):
         raise SystemExit("Select a reviewed VoiceTut, Shakir, or Cairo-TTS speaker.")
