@@ -31,7 +31,7 @@ def dialogue_cues(episode_scenes, voice_manifest):
         for line in lines:
             start=float(line["start_seconds"]); end=float(line["end_seconds"])
             if start<0 or end<=start or end>float(scene["duration_seconds"])+0.25:
-                return None
+                raise SystemExit(f"{scene['id']} line {line.get('line')}: invalid dialogue subtitle timing {start:.3f}-{end:.3f}s")
             cues.append({
                 "start_seconds":round(scene_offset+start,3),
                 "end_seconds":round(scene_offset+end,3),
@@ -76,8 +76,8 @@ def main():
     cues=dialogue_cues(scenes,voice_manifest)
     source="dialogue" if cues else "scene_summary"
     if cues is None: cues=summary_cues(scenes)
-    if abs(float(cues[-1]["end_seconds"])-expected)>expected:
-        raise SystemExit("Invalid subtitle cue timeline")
+    if any(cue["start_seconds"]<0 or cue["end_seconds"]>expected+0.25 or cue["end_seconds"]<=cue["start_seconds"] for cue in cues):
+        raise SystemExit("Subtitle cue falls outside the 235-second episode timeline")
     tracks={}
     for lang,key in (("ar","arabic_text"),("en","english_text")):
         content=srt_track(cues,key)
@@ -93,6 +93,7 @@ def main():
         "fps":episode["fps"],"cues":cues
     }
     REMOTION_JSON.write_text(json.dumps(remotion_payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    remotion_sha256=hashlib.sha256(REMOTION_JSON.read_bytes()).hexdigest()
     review_path=REVIEW_DIR/"review.json"
     if not review_path.exists():
         notes=("Review every spoken line, Arabic RTL rendering, English wording, line breaks and timing against the audition WAVs."
@@ -104,7 +105,8 @@ def main():
         "episode_id":episode["episode_id"],"runtime_seconds":expected,
         "status":"GENERATED_NEEDS_HUMAN_REVIEW","source":source,
         "voice_manifest_used":str(VOICE_MANIFEST.relative_to(ROOT)) if source=="dialogue" else None,
-        "tracks":tracks
+        "tracks":tracks,
+        "remotion_json":{"path":str(REMOTION_JSON.relative_to(ROOT)),"sha256":remotion_sha256,"cues":len(cues)}
     }
     (REVIEW_DIR/"subtitle_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"SUBTITLES_GENERATED: {source} tracks; human review remains pending.")
