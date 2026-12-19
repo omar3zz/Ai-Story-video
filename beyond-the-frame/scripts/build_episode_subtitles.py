@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 EPISODE=ROOT/"episodes"/"episode-001-main.json"
 VOICE_MANIFEST=ROOT/"production"/"voice"/"episode-001-main"/"audition_manifest.json"
+VOICE_SPEC=ROOT/"episodes"/"episode-001-main-voice-script.json"
 OUT=ROOT/"public"/"episode-001-main"
 REVIEW_DIR=ROOT/"production"/"subtitles"/"episode-001-main"
 REMOTION_JSON=ROOT/"episodes"/"episode-001-main-subtitles.json"
@@ -20,13 +21,15 @@ def stamp(seconds: float) -> str:
 
 def dialogue_cues(episode_scenes, voice_manifest):
     voice_scenes={scene.get("id"):scene for scene in voice_manifest.get("scenes",[])}
+    voice_spec=json.loads(VOICE_SPEC.read_text(encoding="utf-8"))
+    expected_lines={scene["id"]:len(scene["lines"]) for scene in voice_spec["scenes"]}
     if set(voice_scenes)!=set(scene["id"] for scene in episode_scenes):
         return None
     cues=[]; scene_offset=0.0
     for scene in episode_scenes:
         voice_scene=voice_scenes[scene["id"]]
         lines=voice_scene.get("lines",[])
-        if not lines or any(not line.get("english_text") or line.get("start_seconds") is None or line.get("end_seconds") is None for line in lines):
+        if len(lines)!=expected_lines.get(scene["id"]) or any(not line.get("english_text") or line.get("start_seconds") is None or line.get("end_seconds") is None for line in lines):
             return None
         for line in lines:
             start=float(line["start_seconds"]); end=float(line["end_seconds"])
