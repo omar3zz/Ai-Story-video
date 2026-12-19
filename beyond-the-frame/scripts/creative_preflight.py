@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fail-closed preflight for reviewed footage and an approved Egyptian voice."""
+import argparse
 import json
 import os
 import shutil
@@ -28,6 +29,9 @@ def probe(path):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--report-only', action='store_true', help='Report blocked production gates without failing the CI health-check job.')
+    args = parser.parse_args()
     errors = []
     data = json.loads(EPISODE.read_text(encoding="utf-8"))
     beats = data.get("beats", [])
@@ -149,7 +153,7 @@ def main():
         if output:
             with open(output, "a", encoding="utf-8") as handle:
                 handle.write("ready=false\n")
-        return 1
+        return 0 if args.report_only else 1
 
     print("CREATIVE PREFLIGHT: all eight reviewed shots and approved voice are present.")
     if output:
