@@ -27,7 +27,7 @@ jobs:
         with:
           name: beyond-frame-mpfb2-hero-base-rig-prototype
           repository: ${{ github.repository }}
-          run-id: 49980784334
+          run-id: 49832565742
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: artifacts/hero-mpfb2
       - name: Normalize downloaded base-rig artifact layout
