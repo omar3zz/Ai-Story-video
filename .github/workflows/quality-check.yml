@@ -52,5 +52,8 @@ jobs:
       - name: Validate episode JSON
         run: python -m json.tool beyond-the-frame/episodes/episode-001.json > /dev/null
 
+      - name: Test Egyptian voice pipeline handoff
+        run: python beyond-the-frame/scripts/test_voice_pipeline_contract.py
+
       - name: Validate story timing and technical format
         run: python beyond-the-frame/production/validate_episode.py --episode beyond-the-frame/episodes/episode-001.json
