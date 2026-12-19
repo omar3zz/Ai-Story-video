@@ -8,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 EPISODE=ROOT/"episodes"/"episode-001-main.json"
 SHOTS=ROOT/"production"/"shots"/"episode-001-main.json"
 HERO=ROOT/"production"/"HERO_ASSET_MANIFEST.json"
+SERIES_PROFILE=ROOT/"production"/"SERIES_IDENTITY_PROFILE.json"
 VOICE_REVIEW=ROOT/"production"/"voice"/"episode-001-main"/"voice_review.json"
 
 def read(path):
@@ -19,6 +20,21 @@ def main():
     args=ap.parse_args()
     errors=[]
     episode=read(EPISODE)
+    profile={}
+    if not SERIES_PROFILE.is_file():
+        errors.append("series character/voice identity profile is missing")
+    else:
+        profile=read(SERIES_PROFILE)
+        character=profile.get("character",{})
+        voice=profile.get("voice",{})
+        if profile.get("series",{}).get("id")!="BEYOND-THE-FRAME":
+            errors.append("series identity profile has the wrong series ID")
+        if character.get("id")!="BTF-EXPLORER-2069":
+            errors.append("series identity profile has the wrong Explorer character ID")
+        if voice.get("profile_id")!="BTF-EG-VOICE-001" or voice.get("language")!="ar-EG":
+            errors.append("series identity profile has a missing or mismatched Egyptian voice profile")
+        if character.get("approval",{}).get("approved") is not True:
+            errors.append("series Explorer visual identity has not been approved")
     hero={}
     if not HERO.is_file(): errors.append("Explorer master asset manifest is missing")
     else:
@@ -92,6 +108,8 @@ def main():
     if not VOICE_REVIEW.is_file(): errors.append("voice_review.json is missing")
     else:
         review=read(VOICE_REVIEW)
+        if profile.get("voice",{}).get("status")!="APPROVED" or profile.get("voice",{}).get("approval",{}).get("approved") is not True:
+            errors.append("series-wide Egyptian voice profile is not approved")
         if review.get("status")!="APPROVED" or not review.get("reviewer"):
             errors.append("Egyptian voice has not passed named human audition review")
         rights=review.get("usage_rights",{})
