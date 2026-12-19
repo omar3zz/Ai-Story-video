@@ -1,4 +1,5 @@
 name: Build Beyond the Frame — Main Episode 01
+run-name: Main episode readiness check (not a render)
 on:
   push:
     branches: [beyond-the-frame]
@@ -27,6 +28,7 @@ concurrency:
 
 jobs:
   render-main:
+    name: Evaluate release gate (render only when READY)
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -106,4 +108,6 @@ jobs:
               echo "- Status: FAILED — inspect the render or validation logs."
             fi
             echo "- No placeholder footage is staged or rendered."
+            echo "- A green workflow means the gate evaluation completed; it does NOT mean an MP4 was rendered."
+            echo "- A final MP4 exists only if the validated artifact was uploaded in this run."
           } >> "$GITHUB_STEP_SUMMARY"
