@@ -43,3 +43,12 @@ Latest production-guidance commit: `236f54465bc2ec2258800455a2bd6786e39c0800` (q
 - Main episode rendering is conditional on all character, scene, voice, rights and subtitle gates passing.
 - Never mark a placeholder, candidate or unreviewed asset as approved.
 - Human approvals must identify the reviewer and bind to the exact asset hashes.
+
+## Automation update — 2026-12-19
+
+- Code and manifest quality: **PASSED** on commit `b48fc53e` — [run 50534728621](https://github.com/omar3zz/Ai-Story-video/actions/runs/50534728621). The job completed dependency installation, Remotion type-check, Python compilation, episode JSON validation, voice handoff contract tests, and story timing/format validation.
+- Episode preflight: workflow **PASSED** on commit `b48fc53e` — [run 50534728634](https://github.com/omar3zz/Ai-Story-video/actions/runs/50534728634). Both teaser and main manifests and both readiness checks completed. The teaser render-related steps (Remotion install, type-check, footage staging, voice assembly, render, media validation and artifact publication) were **SKIPPED** because the teaser readiness gate was false. This run did not render or publish an MP4.
+- Automation operating plan: `AUTOMATION_OPERATING_PLAN.md` documents the GitHub Actions-first architecture and the fail-closed release policy.
+- A weekly production review automation has been configured separately in ChatGPT; it is a review/reporting task, not a substitute for GitHub Actions or a continuously running production server.
+
+The blockers above remain unchanged: no approved canonical character, approved scene media, cleared and reviewed voice, approved dialogue subtitles, final mix, or validated main-episode MP4.
