@@ -3,7 +3,7 @@
 This replaces primitive body-shaped wardrobe blobs with extracted garment shells.
 It is still a candidate and must pass visual + pose review before episode use.
 """
-import bpy, os, json, math
+import bpy, os, json, math, hashlib
 from mathutils import Vector
 from mathutils.kdtree import KDTree
 
@@ -181,6 +181,14 @@ for obj in [human,rig,jacket,trousers,hair_cap]:
 bpy.context.view_layer.objects.active=rig
 glb=os.path.join(OUT,"BTF_Explorer_DRESSED_CANDIDATE.glb")
 bpy.ops.export_scene.gltf(filepath=glb,export_format="GLB",use_selection=True,export_animations=True)
-report={"status":"FITTED_GARMENT_SHELL_CANDIDATE_NOT_APPROVED","approval":"NOT_APPROVED_FOR_EPISODE_USE","identity":"BTF-EXPLORER-2069","garments":{"jacket_faces":len(jacket.data.polygons),"trouser_faces":len(trousers.data.polygons),"hair_cap_faces":len(hair_cap.data.polygons)},"required_review":["front/three-quarter/profile/rear visual continuity","face and hair match identity bible","jacket and trousers silhouette/material quality","backpack/watch/compass positioning","shoulder/elbow/hip/knee deformation poses","no clipping or exposed base mesh"]}
+def sha256(path):
+    digest=hashlib.sha256()
+    with open(path,"rb") as stream:
+        for chunk in iter(lambda:stream.read(1024*1024),b""): digest.update(chunk)
+    return digest.hexdigest()
+
+view_files={name:os.path.join(turn,name+".png") for name in ("front","three_quarter","profile","rear")}
+files=[blend,glb]+list(view_files.values())
+report={"status":"FITTED_GARMENT_SHELL_CANDIDATE_NOT_APPROVED","approval":"NOT_APPROVED_FOR_EPISODE_USE","identity":"BTF-EXPLORER-2069","geometry":{"body_vertices":len(human.data.vertices),"jacket_faces":len(jacket.data.polygons),"trouser_faces":len(trousers.data.polygons),"hair_cap_faces":len(hair_cap.data.polygons)},"required_review":["front/three-quarter/profile/rear visual continuity","face and hair match identity bible","jacket and trousers silhouette/material quality","backpack/watch/compass positioning","shoulder/elbow/hip/knee deformation poses","no clipping or exposed base mesh"],"artifacts":{os.path.relpath(path,OUT):{"bytes":os.path.getsize(path),"sha256":sha256(path)} for path in files}}
 with open(os.path.join(OUT,"dressed-build-report.json"),"w",encoding="utf-8") as f: json.dump(report,f,indent=2)
 print("BTF_DRESSED_BUILD="+json.dumps(report))
