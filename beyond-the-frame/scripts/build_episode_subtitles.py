@@ -98,12 +98,20 @@ def main():
     REMOTION_JSON.write_text(json.dumps(remotion_payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     remotion_sha256=hashlib.sha256(REMOTION_JSON.read_bytes()).hexdigest()
     review_path=REVIEW_DIR/"review.json"
-    if not review_path.exists():
-        notes=("Review every spoken line, Arabic RTL rendering, English wording, line breaks and timing against the audition WAVs."
-               if source=="dialogue" else
-               "Dialogue timing is not available yet. These are temporary scene-summary captions, not verbatim dialogue subtitles. Replace them after timed voice takes are generated.")
+    notes=("Review every spoken line, Arabic RTL rendering, English wording, line breaks and timing against the audition WAVs."
+           if source=="dialogue" else
+           "Dialogue timing is not available yet. These are temporary scene-summary captions, not verbatim dialogue subtitles. Replace them after timed voice takes are generated.")
+    if review_path.exists():
+        review=json.loads(review_path.read_text(encoding="utf-8"))
+        old_hashes={lang:review.get("tracks",{}).get(lang,{}).get("sha256") for lang in ("ar","en")}
+        new_hashes={lang:tracks[lang]["sha256"] for lang in ("ar","en")}
+        if old_hashes!=new_hashes:
+            review.update({"status":"NEEDS_REVIEW","reviewer":"","reviewed_at":"","tracks":{},"notes":notes})
+        else:
+            review["notes"]=notes
+    else:
         review={"status":"NEEDS_REVIEW","reviewer":"","reviewed_at":"","tracks":{},"notes":notes}
-        review_path.write_text(json.dumps(review,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    review_path.write_text(json.dumps(review,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
     manifest={
         "episode_id":episode["episode_id"],"runtime_seconds":expected,
         "status":"GENERATED_NEEDS_HUMAN_REVIEW","source":source,
