@@ -31,7 +31,7 @@ def main():
     assert "cairo_tts_audition.py" not in notebook_text
     assert "voice_review.json" in script
     assert "commercial_use_cleared" in script
-    assert "commercial-use rights" in assembler
+    assert "Commercial-use rights" in assembler
     assert "commercial-use rights" in preflight
     assert "Shakir" in assembler and "Shakir" in preflight
     assert 'review.get("status") != "APPROVED"' in preflight
