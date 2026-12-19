@@ -43,7 +43,7 @@ def wav_info(path: Path) -> tuple[float, int]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out-dir", default="artifacts/cairo-tts-audition")
+    parser.add_argument("--out-dir", default="production/voice/episode-001")
     parser.add_argument("--voice", choices=VOICE_IDS, default="ahmed")
     parser.add_argument("--device", choices=("cpu", "cuda", "auto"), default="cpu")
     parser.add_argument("--quantize", action="store_true",
