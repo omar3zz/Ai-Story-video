@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail-closed readiness gate for the 235-second landscape main episode."""
 from __future__ import annotations
-import argparse, json, os, shutil, subprocess, sys
+import argparse, hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -44,6 +44,12 @@ def main():
             if not clip or not clip.is_file() or clip.stat().st_size<100_000:
                 errors.append(f"{scene_id}: approved clip file is missing")
                 continue
+            if not item.get("clip",{}).get("sha256") or hashlib.sha256(clip.read_bytes()).hexdigest()!=item["clip"]["sha256"]:
+                errors.append(f"{scene_id}: clip SHA-256 is missing or does not match")
+            still_value=item.get("still",{}).get("path")
+            still=ROOT/still_value if still_value else None
+            if not still or not still.is_file() or not item.get("still",{}).get("sha256") or hashlib.sha256(still.read_bytes()).hexdigest()!=item["still"]["sha256"]:
+                errors.append(f"{scene_id}: reviewed still image or SHA-256 is missing")
             ffprobe=shutil.which("ffprobe")
             if not ffprobe:
                 errors.append("ffprobe is required to validate main episode footage")
@@ -54,11 +60,21 @@ def main():
                 continue
             meta=json.loads(probe.stdout)
             video=next((x for x in meta.get("streams",[]) if x.get("codec_type")=="video"),None)
-            if not video or int(video.get("width",0))<=0 or int(video.get("height",0))<=0:
+            if not video:
                 errors.append(f"{scene_id}: no valid video stream")
+            else:
+                if (int(video.get("width",0)),int(video.get("height",0)))!=(1920,1080):
+                    errors.append(f"{scene_id}: expected 1920x1080 footage")
+                num,den=video.get("avg_frame_rate","0/1").split("/")
+                rate=float(num)/max(float(den),1.0)
+                if abs(rate-30)>0.05: errors.append(f"{scene_id}: expected 30fps, got {rate:.2f}")
             duration=float(meta.get("format",{}).get("duration",0))
             if duration+0.1<float(scene["duration_seconds"]):
                 errors.append(f"{scene_id}: clip is shorter than its {scene['duration_seconds']}s scene slot")
+            ffmpeg=shutil.which("ffmpeg")
+            if ffmpeg:
+                decode=subprocess.run([ffmpeg,"-v","error","-i",str(clip),"-f","null","-"],capture_output=True,text=True)
+                if decode.returncode: errors.append(f"{scene_id}: full decode failed: {decode.stderr[-500:]}")
     if not VOICE_REVIEW.is_file(): errors.append("voice_review.json is missing")
     else:
         review=read(VOICE_REVIEW)
