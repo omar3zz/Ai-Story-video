@@ -20,6 +20,9 @@ on:
       - "beyond-the-frame/src/BeyondTheFrameMain.tsx"
       - "beyond-the-frame/src/Root.tsx"
       - "beyond-the-frame/package.json"
+  schedule:
+    # Daily readiness re-check; this does not publish or bypass release gates.
+    - cron: "15 6 * * *"
   workflow_dispatch:
 
 permissions:
