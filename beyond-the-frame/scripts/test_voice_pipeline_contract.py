@@ -81,6 +81,8 @@ def main():
     tiny_voca_audition = (ROOT / "scripts" / "tiny_voca_main_episode_audition.py").read_text(encoding="utf-8")
     assert '"english_text":line["english_text"]' in tiny_voca_audition
     assert '"start_seconds":round(line_cursor,3)' in tiny_voca_audition
+    assert '"sha256":hashlib.sha256(normalized.read_bytes()).hexdigest()' in tiny_voca_audition
+    assert '"approved_takes":{}' in tiny_voca_audition
     assert "ar-EG-ShakirNeural" in main_audition
     main_notebook = json.loads((ROOT / "colab" / "main_episode_egyptian_voice_lab.ipynb").read_text(encoding="utf-8"))
     main_notebook_text = "\\n".join("".join(cell.get("source", [])) for cell in main_notebook.get("cells", []))
@@ -89,9 +91,14 @@ def main():
     main_voice = (ROOT / "scripts" / "assemble_main_voice.py").read_text(encoding="utf-8")
     assert 'episode-001-main' in main_voice
     assert "commercial_use_cleared" in main_voice and 'review.get("status")!="APPROVED"' in main_voice
+    assert "approved_takes=review.get(\"approved_takes\",{})" in main_voice
+    assert "exact WAV SHA-256 has not been approved by the reviewer" in main_voice
+    assert 'review.get("reviewed_at","")' in main_voice
     assert 'scene["id"]+".wav"' in main_voice
     main_workflow = (ROOT.parent / ".github" / "workflows" / "main-episode.yml").read_text(encoding="utf-8")
     assert "build_main_soundscape.py --ambience-only" in main_workflow
+    assert "existing review approvals are preserved" in main_workflow
+    assert "approved_takes" in main_workflow or "voice_review.json" in main_workflow
     assert "BeyondTheFrameMain" not in main_workflow or "render:episode1:main" in main_workflow
     assert "render:episode1:main" in main_workflow
     subtitle_builder = (ROOT / "scripts" / "build_episode_subtitles.py").read_text(encoding="utf-8")
