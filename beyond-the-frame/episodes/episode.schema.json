@@ -2,21 +2,60 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Beyond the Frame Episode",
   "type": "object",
-  "required": ["series", "episode", "title", "format", "creative_status", "beats", "continuity_bible", "qa_gates"],
+  "required": [
+    "series",
+    "episode",
+    "title",
+    "format",
+    "creative_status",
+    "beats",
+    "continuity_bible",
+    "qa_gates"
+  ],
   "properties": {
-    "series": {"type": "string"},
-    "episode": {"type": "integer", "minimum": 1},
-    "title": {"type": "string"},
-    "creative_status": {"enum": ["STORY_DRAFT_NOT_APPROVED", "APPROVED_FOR_RENDER"]},
+    "series": {
+      "type": "string"
+    },
+    "episode": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "creative_status": {
+      "enum": [
+        "STORY_DRAFT_NOT_APPROVED",
+        "APPROVED_FOR_RENDER"
+      ]
+    },
     "format": {
       "type": "object",
-      "required": ["aspect_ratio", "width", "height", "fps", "target_duration_seconds"],
+      "required": [
+        "aspect_ratio",
+        "width",
+        "height",
+        "fps",
+        "target_duration_seconds"
+      ],
       "properties": {
-        "aspect_ratio": {"const": "9:16"},
-        "width": {"const": 1080},
-        "height": {"const": 1920},
-        "fps": {"const": 30},
-        "target_duration_seconds": {"type": "number", "minimum": 5, "maximum": 60}
+        "aspect_ratio": {
+          "const": "9:16"
+        },
+        "width": {
+          "const": 1080
+        },
+        "height": {
+          "const": 1920
+        },
+        "fps": {
+          "const": 30
+        },
+        "target_duration_seconds": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 60
+        }
       }
     },
     "beats": {
@@ -24,15 +63,57 @@
       "minItems": 5,
       "items": {
         "type": "object",
-        "required": ["id", "time", "purpose", "narration", "shot", "camera", "sound"],
+        "required": [
+          "id",
+          "time",
+          "purpose",
+          "narration",
+          "shot",
+          "camera",
+          "sound",
+          "narration_en"
+        ],
         "properties": {
-          "id": {"type": "string"},
-          "time": {"type": "array", "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2},
-          "purpose": {"type": "string"},
-          "narration": {"type": "string", "minLength": 1},
-          "shot": {"type": "string", "minLength": 1},
-          "camera": {"type": "string"},
-          "sound": {"type": "array", "items": {"type": "string"}}
+          "id": {
+            "type": "string"
+          },
+          "time": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shot": {
+            "type": "string",
+            "minLength": 1
+          },
+          "camera": {
+            "type": "string"
+          },
+          "sound": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "narration_en": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     }
