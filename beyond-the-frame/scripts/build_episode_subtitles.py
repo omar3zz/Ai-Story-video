@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Build separate Arabic and English SRT scene-summary caption tracks."""
+"""Build bilingual dialogue SRTs when timed voice takes exist; otherwise scene-summary captions."""
 from __future__ import annotations
 import hashlib, json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 EPISODE=ROOT/"episodes"/"episode-001-main.json"
+VOICE_MANIFEST=ROOT/"production"/"voice"/"episode-001-main"/"audition_manifest.json"
 OUT=ROOT/"public"/"episode-001-main"
 REVIEW_DIR=ROOT/"production"/"subtitles"/"episode-001-main"
+REMOTION_JSON=ROOT/"episodes"/"episode-001-main-subtitles.json"
 
 def stamp(seconds: float) -> str:
     millis=round(seconds*1000)
@@ -16,18 +18,52 @@ def stamp(seconds: float) -> str:
     secs,millis=divmod(millis,1000)
     return f"{hours:02d}:{minutes:02d}:{secs:02d},{millis:03d}"
 
-def make_track(scenes, key):
-    cues=[]
-    cursor=0.0
-    for index,scene in enumerate(scenes,1):
+def dialogue_cues(episode_scenes, voice_manifest):
+    voice_scenes={scene.get("id"):scene for scene in voice_manifest.get("scenes",[])}
+    if set(voice_scenes)!=set(scene["id"] for scene in episode_scenes):
+        return None
+    cues=[]; scene_offset=0.0
+    for scene in episode_scenes:
+        voice_scene=voice_scenes[scene["id"]]
+        lines=voice_scene.get("lines",[])
+        if not lines or any(not line.get("english_text") or line.get("start_seconds") is None or line.get("end_seconds") is None for line in lines):
+            return None
+        for line in lines:
+            start=float(line["start_seconds"]); end=float(line["end_seconds"])
+            if start<0 or end<=start or end>float(scene["duration_seconds"])+0.25:
+                return None
+            cues.append({
+                "start_seconds":round(scene_offset+start,3),
+                "end_seconds":round(scene_offset+end,3),
+                "arabic_text":str(line["text"]).strip(),
+                "english_text":str(line["english_text"]).strip(),
+                "scene_id":scene["id"],"role":line.get("role","")
+            })
+        scene_offset+=float(scene["duration_seconds"])
+    return cues
+
+def summary_cues(scenes):
+    cues=[]; cursor=0.0
+    for scene in scenes:
         duration=float(scene["duration_seconds"])
-        text=str(scene[key]).strip()
-        if not text: raise ValueError(f"{scene['id']} has empty {key}")
         cue_duration=min(8.0,duration)
-        cue_start=cursor+(duration-cue_duration)/2
-        cues.extend([str(index),f"{stamp(cue_start)} --> {stamp(cue_start+cue_duration)}",text,""])
+        start=cursor+(duration-cue_duration)/2
+        cues.append({
+            "start_seconds":round(start,3),"end_seconds":round(start+cue_duration,3),
+            "arabic_text":str(scene["arabic_caption"]).strip(),
+            "english_text":str(scene["english_caption"]).strip(),
+            "scene_id":scene["id"],"role":"scene_summary"
+        })
         cursor+=duration
-    return "\n".join(cues),cursor
+    return cues
+
+def srt_track(cues,key):
+    output=[]
+    for index,cue in enumerate(cues,1):
+        text=str(cue[key]).strip()
+        if not text: raise ValueError(f"Subtitle cue {index} has empty {key}")
+        output.extend([str(index),f"{stamp(cue['start_seconds'])} --> {stamp(cue['end_seconds'])}",text,""])
+    return "\n".join(output)+"\n"
 
 def main():
     episode=json.loads(EPISODE.read_text(encoding="utf-8"))
@@ -36,19 +72,41 @@ def main():
     expected=float(episode["runtime_seconds"])
     OUT.mkdir(parents=True,exist_ok=True)
     REVIEW_DIR.mkdir(parents=True,exist_ok=True)
+    voice_manifest=json.loads(VOICE_MANIFEST.read_text(encoding="utf-8")) if VOICE_MANIFEST.is_file() else {}
+    cues=dialogue_cues(scenes,voice_manifest)
+    source="dialogue" if cues else "scene_summary"
+    if cues is None: cues=summary_cues(scenes)
+    if abs(float(cues[-1]["end_seconds"])-expected)>expected:
+        raise SystemExit("Invalid subtitle cue timeline")
     tracks={}
-    for lang,key in (("ar","arabic_caption"),("en","english_caption")):
-        content,total=make_track(scenes,key)
-        if abs(total-expected)>0.05: raise SystemExit(f"{lang} subtitle coverage {total}s != runtime {expected}s")
+    for lang,key in (("ar","arabic_text"),("en","english_text")):
+        content=srt_track(cues,key)
         path=OUT/f"subtitles.{lang}.srt"
-        path.write_text(content+"\n",encoding="utf-8")
-        tracks[lang]={"path":str(path.relative_to(ROOT)),"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"cues":len(scenes)}
+        path.write_text(content,encoding="utf-8")
+        tracks[lang]={
+            "path":str(path.relative_to(ROOT)),
+            "sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
+            "cues":len(cues),"source":source
+        }
+    remotion_payload={
+        "episode_id":episode["episode_id"],"source":source,
+        "fps":episode["fps"],"cues":cues
+    }
+    REMOTION_JSON.write_text(json.dumps(remotion_payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     review_path=REVIEW_DIR/"review.json"
     if not review_path.exists():
-        review={"status":"NEEDS_REVIEW","reviewer":"","reviewed_at":"","tracks":{},"notes":"Review Arabic RTL rendering, English wording, line breaks, readability and placement against scene cuts. These are scene-summary captions, not verbatim dialogue subtitles."}
+        notes=("Review every spoken line, Arabic RTL rendering, English wording, line breaks and timing against the audition WAVs."
+               if source=="dialogue" else
+               "Dialogue timing is not available yet. These are temporary scene-summary captions, not verbatim dialogue subtitles. Replace them after timed voice takes are generated.")
+        review={"status":"NEEDS_REVIEW","reviewer":"","reviewed_at":"","tracks":{},"notes":notes}
         review_path.write_text(json.dumps(review,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    manifest={"episode_id":episode["episode_id"],"runtime_seconds":expected,"status":"GENERATED_NEEDS_HUMAN_REVIEW","tracks":tracks}
+    manifest={
+        "episode_id":episode["episode_id"],"runtime_seconds":expected,
+        "status":"GENERATED_NEEDS_HUMAN_REVIEW","source":source,
+        "voice_manifest_used":str(VOICE_MANIFEST.relative_to(ROOT)) if source=="dialogue" else None,
+        "tracks":tracks
+    }
     (REVIEW_DIR/"subtitle_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("SUBTITLES_GENERATED: Arabic and English scene-summary SRT tracks; review remains pending.")
-    for lang,item in tracks.items(): print(f"{lang}: {item['path']} sha256={item['sha256']}")
+    print(f"SUBTITLES_GENERATED: {source} tracks; human review remains pending.")
+    for lang,item in tracks.items(): print(f"{lang}: {item['path']} cues={item['cues']} sha256={item['sha256']}")
 if __name__=="__main__": main()
