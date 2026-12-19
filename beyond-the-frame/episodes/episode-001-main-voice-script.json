@@ -15,19 +15,22 @@
           "role": "narrator",
           "rate": "+0%",
           "pitch": "+0Hz",
-          "text": "في حاجات بنلاقيها بالصدفة… وحاجات بتكون مستنيانا من قبل ما نوصل. البوصلة دي كانت مدفونة هنا من سنين. الغريب إنها أول ما لمستها… الإبرة ما دارتش للشمال."
+          "text": "في حاجات بنلاقيها بالصدفة… وحاجات بتكون مستنيانا من قبل ما نوصل. البوصلة دي كانت مدفونة هنا من سنين. الغريب إنها أول ما لمستها… الإبرة ما دارتش للشمال.",
+          "english_text": "Some things are found by accident... and some have been waiting for us long before we arrive. This compass had been buried here for years. The strange thing was, the moment he touched it... the needle didn't turn north."
         },
         {
           "role": "explorer",
           "rate": "-2%",
           "pitch": "-1Hz",
-          "text": "إيه ده؟"
+          "text": "إيه ده؟",
+          "english_text": "What is this?"
         },
         {
           "role": "narrator",
           "rate": "+0%",
           "pitch": "+0Hz",
-          "text": "كانت بتشاور عليه هو."
+          "text": "كانت بتشاور عليه هو.",
+          "english_text": "It was pointing at him."
         }
       ]
     },
@@ -39,19 +42,22 @@
           "role": "explorer",
           "rate": "-1%",
           "pitch": "-1Hz",
-          "text": "هو أنا واقف فوق إيه؟"
+          "text": "هو أنا واقف فوق إيه؟",
+          "english_text": "What am I standing on?"
         },
         {
           "role": "narrator",
           "rate": "+1%",
           "pitch": "+0Hz",
-          "text": "الأرض بدأت تنوّر تحت رجله، كأن في خريطة بتترسم من تحته. رجع خطوة… الخط اختفى. قرّب تاني… رجع ينور."
+          "text": "الأرض بدأت تنوّر تحت رجله، كأن في خريطة بتترسم من تحته. رجع خطوة… الخط اختفى. قرّب تاني… رجع ينور.",
+          "english_text": "The ground began to glow beneath his feet, as if a map were drawing itself underneath him. He stepped back... the line vanished. He moved closer again... and it lit up."
         },
         {
           "role": "narrator",
           "rate": "-2%",
           "pitch": "+0Hz",
-          "text": "ساعتها فهم إن البوصلة مش بتدلّه على مكان… دي بتفتح له طريق."
+          "text": "ساعتها فهم إن البوصلة مش بتدلّه على مكان… دي بتفتح له طريق.",
+          "english_text": "Then he understood the compass wasn't pointing to a place... it was opening a path for him."
         }
       ]
     },
@@ -63,25 +69,29 @@
           "role": "explorer",
           "rate": "-2%",
           "pitch": "-1Hz",
-          "text": "معقول تكون دي خريطة؟"
+          "text": "معقول تكون دي خريطة؟",
+          "english_text": "Could this be a map?"
         },
         {
           "role": "narrator",
           "rate": "-3%",
           "pitch": "+0Hz",
-          "text": "قبل ما يلمس آخر علامة، سمع صوت جاي من تحت الأرض… تلات دقات. وبعدها سكون."
+          "text": "قبل ما يلمس آخر علامة، سمع صوت جاي من تحت الأرض… تلات دقات. وبعدها سكون.",
+          "english_text": "Before he could touch the final mark, he heard a sound from beneath the ground... three knocks. Then silence."
         },
         {
           "role": "explorer",
           "rate": "-8%",
           "pitch": "-2Hz",
-          "text": "لا… لا، استنى!"
+          "text": "لا… لا، استنى!",
+          "english_text": "No... no, wait!"
         },
         {
           "role": "narrator",
           "rate": "-2%",
           "pitch": "+0Hz",
-          "text": "كان يقدر يمشي. كان يقدر يرمي البوصلة ويجري. بس الفضول ساعات بيكون أقوى من الخوف."
+          "text": "كان يقدر يمشي. كان يقدر يرمي البوصلة ويجري. بس الفضول ساعات بيكون أقوى من الخوف.",
+          "english_text": "He could have walked away. He could have thrown the compass and run. But sometimes curiosity is stronger than fear."
         }
       ]
     },
@@ -93,25 +103,29 @@
           "role": "explorer",
           "rate": "-2%",
           "pitch": "-1Hz",
-          "text": "أنا فين؟"
+          "text": "أنا فين؟",
+          "english_text": "Where am I?"
         },
         {
           "role": "narrator",
           "rate": "-2%",
           "pitch": "+0Hz",
-          "text": "المكان كان شبه ممر… بس مفيش له أول ولا آخر. كرات نور صغيرة معلقة في الهوا، وكل ما يعدّي جنب واحدة، تلف ناحيته."
+          "text": "المكان كان شبه ممر… بس مفيش له أول ولا آخر. كرات نور صغيرة معلقة في الهوا، وكل ما يعدّي جنب واحدة، تلف ناحيته.",
+          "english_text": "The place looked like a corridor... but it had no beginning and no end. Small balls of light hung in the air, and every time he passed one, it turned toward him."
         },
         {
           "role": "explorer",
           "rate": "-8%",
           "pitch": "-2Hz",
-          "text": "إنتِ عايزاني أرجع؟"
+          "text": "إنتِ عايزاني أرجع؟",
+          "english_text": "Do you want me to go back?"
         },
         {
           "role": "narrator",
           "rate": "-4%",
           "pitch": "+0Hz",
-          "text": "لأول مرة، البوصلة كانت بتطلب منه يرجع… بعد ما وصلت بيه للمكان اللي كانت عايزاه."
+          "text": "لأول مرة، البوصلة كانت بتطلب منه يرجع… بعد ما وصلت بيه للمكان اللي كانت عايزاه.",
+          "english_text": "For the first time, the compass was asking him to turn back... after leading him to the very place it wanted him to find."
         }
       ]
     },
@@ -123,31 +137,36 @@
           "role": "explorer",
           "rate": "-5%",
           "pitch": "-1Hz",
-          "text": "دول… شبهي؟"
+          "text": "دول… شبهي؟",
+          "english_text": "Are those... like me?"
         },
         {
           "role": "narrator",
           "rate": "-3%",
           "pitch": "+0Hz",
-          "text": "كل تمثال كان نسخة منه. نفس الجاكيت… نفس الحقيبة… وحتى الساعة في إيده الشمال. لكن كل واحد كان واقف بطريقة مختلفة، كأنه مات وهو بيحاول يعمل حاجة."
+          "text": "كل تمثال كان نسخة منه. نفس الجاكيت… نفس الحقيبة… وحتى الساعة في إيده الشمال. لكن كل واحد كان واقف بطريقة مختلفة، كأنه مات وهو بيحاول يعمل حاجة.",
+          "english_text": "Every statue was a copy of him. The same jacket... the same backpack... even the watch on his left wrist. But each one stood differently, as if it had died while trying to do something."
         },
         {
           "role": "explorer",
           "rate": "-4%",
           "pitch": "-1Hz",
-          "text": "إنتوا مين؟"
+          "text": "إنتوا مين؟",
+          "english_text": "Who are you?"
         },
         {
           "role": "narrator",
           "rate": "-5%",
           "pitch": "+0Hz",
-          "text": "مد إيده ناحية أقرب تمثال. قبل ما يلمسه، سمع صوت حجر بيتحرك وراه."
+          "text": "مد إيده ناحية أقرب تمثال. قبل ما يلمسه، سمع صوت حجر بيتحرك وراه.",
+          "english_text": "He reached toward the nearest statue. Before he could touch it, he heard stone moving behind him."
         },
         {
           "role": "statue",
           "rate": "-12%",
           "pitch": "-7Hz",
-          "text": "اتأخرت."
+          "text": "اتأخرت.",
+          "english_text": "You're late."
         }
       ]
     },
@@ -159,43 +178,50 @@
           "role": "explorer",
           "rate": "-5%",
           "pitch": "-1Hz",
-          "text": "إنت مين؟ وإزاي صوتك زي صوتي؟"
+          "text": "إنت مين؟ وإزاي صوتك زي صوتي؟",
+          "english_text": "Who are you? And why do you sound like me?"
         },
         {
           "role": "statue",
           "rate": "-10%",
           "pitch": "-6Hz",
-          "text": "أنا اللي رجعت… بعد ما فتحت الباب."
+          "text": "أنا اللي رجعت… بعد ما فتحت الباب.",
+          "english_text": "I'm the one who came back... after I opened the door."
         },
         {
           "role": "explorer",
           "rate": "-3%",
           "pitch": "-1Hz",
-          "text": "أنهي باب؟"
+          "text": "أنهي باب؟",
+          "english_text": "Which door?"
         },
         {
           "role": "statue",
           "rate": "-12%",
           "pitch": "-7Hz",
-          "text": "الباب اللي وراك. متفتحوش."
+          "text": "الباب اللي وراك. متفتحوش.",
+          "english_text": "The door behind you. Don't open it."
         },
         {
           "role": "narrator",
           "rate": "-4%",
           "pitch": "+0Hz",
-          "text": "كل حاجة جواه كانت بتقوله يهرب. لكن البوصلة كانت بتقوله إن الإجابة الوحيدة ورا الباب."
+          "text": "كل حاجة جواه كانت بتقوله يهرب. لكن البوصلة كانت بتقوله إن الإجابة الوحيدة ورا الباب.",
+          "english_text": "Everything inside him told him to run. But the compass told him the only answer was behind the door."
         },
         {
           "role": "explorer",
           "rate": "-5%",
           "pitch": "-1Hz",
-          "text": "طب إنت ليه هنا؟"
+          "text": "طب إنت ليه هنا؟",
+          "english_text": "Then why are you here?"
         },
         {
           "role": "statue",
           "rate": "-14%",
           "pitch": "-7Hz",
-          "text": "عشان أنا فتحتُه."
+          "text": "عشان أنا فتحتُه.",
+          "english_text": "Because I opened it."
         }
       ]
     },
@@ -207,25 +233,29 @@
           "role": "explorer",
           "rate": "-8%",
           "pitch": "-2Hz",
-          "text": "استنى… ده أنا؟"
+          "text": "استنى… ده أنا؟",
+          "english_text": "Wait... is that me?"
         },
         {
           "role": "whisper",
           "rate": "-14%",
           "pitch": "-8Hz",
-          "text": "لو سمعت صوتي… متصدقنيش."
+          "text": "لو سمعت صوتي… متصدقنيش.",
+          "english_text": "If you hear my voice... don't believe me."
         },
         {
           "role": "narrator",
           "rate": "-6%",
           "pitch": "+0Hz",
-          "text": "هو دخل الممر يدور على إجابة… لكنه اكتشف إن السؤال الحقيقي: مين فيهم النسخة؟"
+          "text": "هو دخل الممر يدور على إجابة… لكنه اكتشف إن السؤال الحقيقي: مين فيهم النسخة؟",
+          "english_text": "He entered the corridor looking for an answer... but discovered the real question: which one of them is the copy?"
         },
         {
           "role": "narrator",
           "rate": "+0%",
           "pitch": "+0Hz",
-          "text": "لو قابلت نسخة منك… هتثق فيها؟"
+          "text": "لو قابلت نسخة منك… هتثق فيها؟",
+          "english_text": "If you met a copy of yourself... would you trust it?"
         }
       ]
     }
