@@ -81,6 +81,7 @@ jobs:
         run: npm run render:episode1
 
       - name: Validate dimensions, frame rate, duration, audio and full decode
+        id: validation
         if: steps.creative.outputs.ready == 'true'
         working-directory: beyond-the-frame
         run: |
@@ -92,7 +93,7 @@ jobs:
         with:
           name: beyond-the-frame-episode-001-final
           path: |
-            beyond-the-frame/out/episode-001.mp4
+            beyond-the-frame/out/episode-001-short.mp4
             beyond-the-frame/out/narration-mix.mp3
           if-no-files-found: error
           retention-days: 30
@@ -106,6 +107,6 @@ jobs:
             echo "- Composition uses approved source footage, not the old motion-graphic animatic."
             echo "- Voice is assembled only from explicitly approved Egyptian Arabic audition takes."
             echo "- Release requires all eight shot reviews and a named voice reviewer."
-            if [ "${{ steps.creative.outputs.ready }}" = "true" ]; then echo "- Status: READY — render and validation steps completed."; else echo "- Status: BLOCKED — no render was attempted because approved footage, character, and voice inputs are not all present."; fi
+            if [ "${{ steps.creative.outputs.ready }}" != "true" ]; then echo "- Status: BLOCKED — no render was attempted because approved footage, character, and voice inputs are not all present."; elif [ "${{ steps.validation.outcome }}" = "success" ]; then echo "- Status: READY — render and media validation completed."; else echo "- Status: RENDER_OR_VALIDATION_FAILED — inspect the failed step logs."; fi
             echo "- See the job logs for the exact validation result."
           } >> "$GITHUB_STEP_SUMMARY"
