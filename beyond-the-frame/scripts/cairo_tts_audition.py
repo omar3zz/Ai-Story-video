@@ -124,7 +124,7 @@ def main() -> None:
         json.dumps(review, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(f"Created {len(manifest['takes'])} Cairo-TTS Egyptian Arabic audition WAVs in {speaker_dir}")
-    print("AUDITION ONLY: human review is required before copying into production/voice/episode-001.")
+    print("AUDITION ONLY: files are in the production voice folder but remain blocked until a human reviewer approves them.")
 
 
 if __name__ == "__main__":
