@@ -44,8 +44,11 @@ jobs:
       - name: Validate still-first manifests for teaser and main episode
         run: python beyond-the-frame/scripts/build_shot_manifests.py --check
 
-      - name: Validate canonical bilingual episode manifest
+      - name: Validate canonical bilingual teaser manifest
         run: python beyond-the-frame/production/validate_episode.py --episode beyond-the-frame/episodes/episode-001.json
+
+      - name: Validate 235-second landscape main episode manifest
+        run: python beyond-the-frame/production/validate_episode.py --episode beyond-the-frame/episodes/episode-001-main.json
 
       - name: Fail closed until every real shot and voice take is approved
         id: creative
