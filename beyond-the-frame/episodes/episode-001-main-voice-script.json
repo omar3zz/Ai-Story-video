@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "episode-001-main",
+  "language": "ar-EG",
+  "voice_provider": "Microsoft Edge Neural TTS via edge-tts community client",
+  "default_voice": "ar-EG-ShakirNeural",
+  "status": "AUDITION_ONLY",
+  "notes": "The same actor voice is used for narrator, Explorer and statue with subtle rate/pitch variation. Human direction and rights review are required. This manifest does not imply commercial-use clearance.",
+  "scenes": [
+    {
+      "id": "scene-01",
+      "duration_seconds": 35,
+      "lines": [
+        {
+          "role": "narrator",
+          "rate": "+0%",
+          "pitch": "+0Hz",
+          "text": "في حاجات بنلاقيها بالصدفة… وحاجات بتكون مستنيانا من قبل ما نوصل. البوصلة دي كانت مدفونة هنا من سنين. الغريب إنها أول ما لمستها… الإبرة ما دارتش للشمال."
+        },
+        {
+          "role": "explorer",
+          "rate": "-2%",
+          "pitch": "-1Hz",
+          "text": "إيه ده؟"
+        },
+        {
+          "role": "narrator",
+          "rate": "+0%",
+          "pitch": "+0Hz",
+          "text": "كانت بتشاور عليه هو."
+        }
+      ]
+    },
+    {
+      "id": "scene-02",
+      "duration_seconds": 30,
+      "lines": [
+        {
+          "role": "explorer",
+          "rate": "-1%",
+          "pitch": "-1Hz",
+          "text": "هو أنا واقف فوق إيه؟"
+        },
+        {
+          "role": "narrator",
+          "rate": "+1%",
+          "pitch": "+0Hz",
+          "text": "الأرض بدأت تنوّر تحت رجله، كأن في خريطة بتترسم من تحته. رجع خطوة… الخط اختفى. قرّب تاني… رجع ينور."
+        },
+        {
+          "role": "narrator",
+          "rate": "-2%",
+          "pitch": "+0Hz",
+          "text": "ساعتها فهم إن البوصلة مش بتدلّه على مكان… دي بتفتح له طريق."
+        }
+      ]
+    },
+    {
+      "id": "scene-03",
+      "duration_seconds": 35,
+      "lines": [
+        {
+          "role": "explorer",
+          "rate": "-2%",
+          "pitch": "-1Hz",
+          "text": "معقول تكون دي خريطة؟"
+        },
+        {
+          "role": "narrator",
+          "rate": "-3%",
+          "pitch": "+0Hz",
+          "text": "قبل ما يلمس آخر علامة، سمع صوت جاي من تحت الأرض… تلات دقات. وبعدها سكون."
+        },
+        {
+          "role": "explorer",
+          "rate": "-8%",
+          "pitch": "-2Hz",
+          "text": "لا… لا، استنى!"
+        },
+        {
+          "role": "narrator",
+          "rate": "-2%",
+          "pitch": "+0Hz",
+          "text": "كان يقدر يمشي. كان يقدر يرمي البوصلة ويجري. بس الفضول ساعات بيكون أقوى من الخوف."
+        }
+      ]
+    },
+    {
+      "id": "scene-04",
+      "duration_seconds": 35,
+      "lines": [
+        {
+          "role": "explorer",
+          "rate": "-2%",
+          "pitch": "-1Hz",
+          "text": "أنا فين؟"
+        },
+        {
+          "role": "narrator",
+          "rate": "-2%",
+          "pitch": "+0Hz",
+          "text": "المكان كان شبه ممر… بس مفيش له أول ولا آخر. كرات نور صغيرة معلقة في الهوا، وكل ما يعدّي جنب واحدة، تلف ناحيته."
+        },
+        {
+          "role": "explorer",
+          "rate": "-8%",
+          "pitch": "-2Hz",
+          "text": "إنتِ عايزاني أرجع؟"
+        },
+        {
+          "role": "narrator",
+          "rate": "-4%",
+          "pitch": "+0Hz",
+          "text": "لأول مرة، البوصلة كانت بتطلب منه يرجع… بعد ما وصلت بيه للمكان اللي كانت عايزاه."
+        }
+      ]
+    },
+    {
+      "id": "scene-05",
+      "duration_seconds": 40,
+      "lines": [
+        {
+          "role": "explorer",
+          "rate": "-5%",
+          "pitch": "-1Hz",
+          "text": "دول… شبهي؟"
+        },
+        {
+          "role": "narrator",
+          "rate": "-3%",
+          "pitch": "+0Hz",
+          "text": "كل تمثال كان نسخة منه. نفس الجاكيت… نفس الحقيبة… وحتى الساعة في إيده الشمال. لكن كل واحد كان واقف بطريقة مختلفة، كأنه مات وهو بيحاول يعمل حاجة."
+        },
+        {
+          "role": "explorer",
+          "rate": "-4%",
+          "pitch": "-1Hz",
+          "text": "إنتوا مين؟"
+        },
+        {
+          "role": "narrator",
+          "rate": "-5%",
+          "pitch": "+0Hz",
+          "text": "مد إيده ناحية أقرب تمثال. قبل ما يلمسه، سمع صوت حجر بيتحرك وراه."
+        },
+        {
+          "role": "statue",
+          "rate": "-12%",
+          "pitch": "-7Hz",
+          "text": "اتأخرت."
+        }
+      ]
+    },
+    {
+      "id": "scene-06",
+      "duration_seconds": 35,
+      "lines": [
+        {
+          "role": "explorer",
+          "rate": "-5%",
+          "pitch": "-1Hz",
+          "text": "إنت مين؟ وإزاي صوتك زي صوتي؟"
+        },
+        {
+          "role": "statue",
+          "rate": "-10%",
+          "pitch": "-6Hz",
+          "text": "أنا اللي رجعت… بعد ما فتحت الباب."
+        },
+        {
+          "role": "explorer",
+          "rate": "-3%",
+          "pitch": "-1Hz",
+          "text": "أنهي باب؟"
+        },
+        {
+          "role": "statue",
+          "rate": "-12%",
+          "pitch": "-7Hz",
+          "text": "الباب اللي وراك. متفتحوش."
+        },
+        {
+          "role": "narrator",
+          "rate": "-4%",
+          "pitch": "+0Hz",
+          "text": "كل حاجة جواه كانت بتقوله يهرب. لكن البوصلة كانت بتقوله إن الإجابة الوحيدة ورا الباب."
+        },
+        {
+          "role": "explorer",
+          "rate": "-5%",
+          "pitch": "-1Hz",
+          "text": "طب إنت ليه هنا؟"
+        },
+        {
+          "role": "statue",
+          "rate": "-14%",
+          "pitch": "-7Hz",
+          "text": "عشان أنا فتحتُه."
+        }
+      ]
+    },
+    {
+      "id": "scene-07",
+      "duration_seconds": 25,
+      "lines": [
+        {
+          "role": "explorer",
+          "rate": "-8%",
+          "pitch": "-2Hz",
+          "text": "استنى… ده أنا؟"
+        },
+        {
+          "role": "whisper",
+          "rate": "-14%",
+          "pitch": "-8Hz",
+          "text": "لو سمعت صوتي… متصدقنيش."
+        },
+        {
+          "role": "narrator",
+          "rate": "-6%",
+          "pitch": "+0Hz",
+          "text": "هو دخل الممر يدور على إجابة… لكنه اكتشف إن السؤال الحقيقي: مين فيهم النسخة؟"
+        },
+        {
+          "role": "narrator",
+          "rate": "+0%",
+          "pitch": "+0Hz",
+          "text": "لو قابلت نسخة منك… هتثق فيها؟"
+        }
+      ]
+    }
+  ]
+}
