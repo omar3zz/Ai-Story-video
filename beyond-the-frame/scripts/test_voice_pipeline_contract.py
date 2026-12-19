@@ -60,7 +60,6 @@ def main():
     soundscape = (ROOT / "scripts" / "build_main_soundscape.py").read_text(encoding="utf-8")
     assert "SCENE_TONES" in soundscape and "final-mix.mp3" in soundscape
     assert "--ambience-only" in soundscape
-    assert "build_main_soundscape.py --ambience-only" in main_workflow
     assert "Final sound design mix is" in soundscape or "FINAL SOUND DESIGN MIX READY" in soundscape
     assert main_episode["audio_file"] == "episode-001-main/final-mix.mp3"
     main_preflight = (ROOT / "scripts" / "main_episode_preflight.py").read_text(encoding="utf-8")
@@ -92,6 +91,7 @@ def main():
     assert "commercial_use_cleared" in main_voice and 'review.get("status")!="APPROVED"' in main_voice
     assert 'scene["id"]+".wav"' in main_voice
     main_workflow = (ROOT.parent / ".github" / "workflows" / "main-episode.yml").read_text(encoding="utf-8")
+    assert "build_main_soundscape.py --ambience-only" in main_workflow
     assert "BeyondTheFrameMain" not in main_workflow or "render:episode1:main" in main_workflow
     assert "render:episode1:main" in main_workflow
     subtitle_builder = (ROOT / "scripts" / "build_episode_subtitles.py").read_text(encoding="utf-8")
