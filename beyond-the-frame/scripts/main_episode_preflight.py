@@ -19,14 +19,24 @@ def main():
     args=ap.parse_args()
     errors=[]
     episode=read(EPISODE)
+    hero={}
     if not HERO.is_file(): errors.append("Explorer master asset manifest is missing")
     else:
         hero=read(HERO); approval=hero.get("visual_approval",{})
         if hero.get("asset_status")!="APPROVED_FOR_EPISODE_USE" or approval.get("approved") is not True or not approval.get("reviewer"):
             errors.append("canonical Explorer asset has not passed named visual and deformation review")
+        canonical=hero.get("canonical_artifact") or {}
+        canonical_path=ROOT/canonical.get("path","")
+        canonical_sha=canonical.get("sha256")
+        if not canonical.get("path") or not canonical_sha or not canonical_path.is_file():
+            errors.append("approved canonical Explorer asset file/path/SHA-256 is missing")
+        elif hashlib.sha256(canonical_path.read_bytes()).hexdigest()!=canonical_sha:
+            errors.append("canonical Explorer asset SHA-256 does not match HERO_ASSET_MANIFEST.json")
     if not SHOTS.is_file(): errors.append("main episode per-scene production manifest is missing")
     else:
         manifest=read(SHOTS)
+        canonical=hero.get("canonical_artifact") or {}
+        canonical_sha=canonical.get("sha256")
         if manifest.get("release_status")!="APPROVED": errors.append("main episode shot manifest is not APPROVED")
         scenes={s["id"]:s for s in episode.get("scenes",[])}
         items={s.get("id"):s for s in manifest.get("shots",[])}
@@ -35,6 +45,10 @@ def main():
             item=items.get(scene_id)
             if not item: continue
             if item.get("production_status")!="APPROVED": errors.append(f"{scene_id}: shot is not approved")
+            if item.get("character_asset_version")!=hero.get("identity_version"):
+                errors.append(f"{scene_id}: shot does not use the current canonical Explorer version")
+            if item.get("character_asset_status")!="APPROVED_FOR_EPISODE_USE" or not canonical_sha or item.get("reference_asset_sha256")!=canonical_sha:
+                errors.append(f"{scene_id}: shot is not bound to the exact approved canonical Explorer asset SHA-256")
             if item.get("still",{}).get("status")!="APPROVED" or item.get("still",{}).get("decision")!="APPROVED" or not item.get("still",{}).get("reviewer"):
                 errors.append(f"{scene_id}: still image has not passed named human review")
             if item.get("clip",{}).get("status")!="APPROVED" or not item.get("review",{}).get("reviewer") or item.get("review",{}).get("status")!="APPROVED":
