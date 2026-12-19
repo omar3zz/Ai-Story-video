@@ -10,6 +10,7 @@ SHOTS=ROOT/"production"/"shots"/"episode-001-main.json"
 HERO=ROOT/"production"/"HERO_ASSET_MANIFEST.json"
 SERIES_PROFILE=ROOT/"production"/"SERIES_IDENTITY_PROFILE.json"
 VOICE_REVIEW=ROOT/"production"/"voice"/"episode-001-main"/"voice_review.json"
+VOICE_SCRIPT=ROOT/"episodes"/"episode-001-main-voice-script.json"
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -39,6 +40,10 @@ def main():
     if not HERO.is_file(): errors.append("Explorer master asset manifest is missing")
     else:
         hero=read(HERO); approval=hero.get("visual_approval",{})
+        if profile.get("character",{}).get("id")!=hero.get("character_id"):
+            errors.append("series identity profile and hero manifest character IDs do not match")
+        if profile.get("character",{}).get("identity_version")!=hero.get("identity_version"):
+            errors.append("series identity profile and hero manifest identity versions do not match")
         if hero.get("asset_status")!="APPROVED_FOR_EPISODE_USE" or approval.get("approved") is not True or not approval.get("reviewer"):
             errors.append("canonical Explorer asset has not passed named visual and deformation review")
         canonical=hero.get("canonical_artifact") or {}
@@ -105,6 +110,15 @@ def main():
             if ffmpeg:
                 decode=subprocess.run([ffmpeg,"-v","error","-i",str(clip),"-f","null","-"],capture_output=True,text=True)
                 if decode.returncode: errors.append(f"{scene_id}: full decode failed: {decode.stderr[-500:]}")
+    if not VOICE_SCRIPT.is_file():
+        errors.append("main episode voice script is missing")
+    else:
+        voice_script=read(VOICE_SCRIPT)
+        voice_profile=profile.get("voice",{})
+        if voice_script.get("default_voice")!=voice_profile.get("voice_id"):
+            errors.append("voice script default voice does not match the series-wide voice profile")
+        if voice_script.get("language")!=voice_profile.get("language"):
+            errors.append("voice script language does not match the series-wide voice profile")
     if not VOICE_REVIEW.is_file(): errors.append("voice_review.json is missing")
     else:
         review=read(VOICE_REVIEW)
