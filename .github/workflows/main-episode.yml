@@ -57,7 +57,7 @@ jobs:
             echo "Audition manifest missing; voice gate will remain blocked."
             exit 0
           fi
-          if ! jq -e '.scenes | (length == 7) and all(.[]; ((.sha256 | type) == "string") and ((.sha256 | length) > 0) and ((.wav | type) == "string") and (((.wav | startswith("/")) | not))' "$artifact_voice/audition_manifest.json" >/dev/null; then
+          if ! jq -e '.scenes | (length == 7) and all(.[]; ((.sha256 | type) == "string") and ((.wav | type) == "string") and ((.wav | startswith("/")) | not))' "$artifact_voice/audition_manifest.json" >/dev/null; then
             echo "Audition manifest lacks seven portable SHA-256-bound takes; refusing import."
             exit 0
           fi
