@@ -107,6 +107,6 @@ target=Vector((cx,cy,(lo+hi)/2)); cam=scene.camera; os.makedirs(os.path.join(OUT
 for name,a in [("front",0),("three_quarter",.61),("profile",math.pi/2),("rear",math.pi)]:
  cam.location=(cx+math.sin(a)*h*2.6,cy-math.cos(a)*h*2.6,target.z+h*.08); cam.rotation_euler=(target-Vector(cam.location)).to_track_quat("-Z","Y").to_euler()
  scene.render.filepath=os.path.join(OUT,"turnaround",name+".png"); bpy.ops.render.render(write_still=True)
-report={"status":"WARDROBE_BLOCKOUT_CREATED_NOT_SKINNED","approval":"NOT_APPROVED_FOR_EPISODE_USE","objects":made,"skin_weight_transfer":weight_report,"limitations":["proportion-refined procedural wardrobe candidate; not final sculpted garments","nearest-surface weight transfer is a first-pass bind and must pass pose/deformation review","props still require correct bone attachment and hand interaction","needs visual review and approval"]}
+report={"status":"WEIGHT_TRANSFERRED_WARDROBE_BLOCKOUT_NOT_APPROVED","approval":"NOT_APPROVED_FOR_EPISODE_USE","objects":made,"skin_weight_transfer":weight_report,"limitations":["proportion-refined procedural wardrobe candidate; not final sculpted garments","nearest-surface weight transfer is a first-pass bind and must pass pose/deformation review","props still require correct bone attachment and hand interaction","needs visual review and approval"]}
 json.dump(report,open(os.path.join(OUT,"dressed-build-report.json"),"w"),indent=2)
 print("BTF_DRESSED_BUILD="+json.dumps(report))
