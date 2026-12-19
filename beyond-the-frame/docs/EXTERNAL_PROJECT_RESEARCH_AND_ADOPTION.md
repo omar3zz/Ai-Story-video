@@ -118,3 +118,32 @@ A successful code/manifest CI run alone does not mean the episode video has been
 The latest MPFB2 dressed candidate artifact was downloaded from workflow run [50424222987](https://github.com/omar3zz/Ai-Story-video/actions/runs/50424222987), and all four turnaround images (front, three-quarter, profile, rear) were inspected. The artifact is **rejected as the final Explorer character**: it remains a pale base human mesh with rough procedural wardrobe blockout, protruding backpack/strap geometry, a cap-like hair mass rather than the locked tousled hairstyle, and unfinished materials. The rigging prototype may be retained for technical experiments only. No motion/deformation test was approved.
 
 A dedicated rebuild issue was opened: [#3 — Rebuild Explorer master character](https://github.com/omar3zz/Ai-Story-video/issues/3). The character manifest records the failed visual inspection and keeps the release gate closed. This is an evidence-based rejection, not a change to the character's approved design bible.
+
+
+## New research pass — practical character and video route (2026-12-19)
+
+### What the current upstream projects actually support
+
+1. **MPFB2 remains useful for a rigged 3D base, not an automatic finished hero.** The official Blender Extensions listing records MPFB 2.0.18 (2026-10-10) and documents parametric body controls, automatic rigging/Rigify, procedural skin/eyes and an asset library. The current project's rejected turnaround confirms that a base mesh plus rough procedural clothes is not enough. Rebuild must explicitly use the asset packs, fitted garments, hair/face detailing, material pass, and deformation tests; no more "dressed" status from blockout geometry alone.
+   - https://extensions.blender.org/add-ons/mpfb/
+   - https://github.com/makehumancommunity/mpfb2/
+   - https://static.makehumancommunity.org/mpfb/getting_started.html
+
+2. **For the first low-cost motion experiment, test ComfyUI Wan 2.2 TI2V-5B before the 14B models.** Official ComfyUI documentation says the 5B hybrid workflow can fit an 8GB VRAM GPU with native offloading. This is a candidate for short image-to-video tests from an already approved still, not a promise that Colab or a phone will provide a compatible GPU. If the GPU is unavailable, retain still-first production and do not fabricate a video.
+   - https://github.com/Comfy-Org/docs/blob/main/tutorials/video/wan/wan2_2.mdx
+
+3. **For stable motion and facial performance, keep Wan2.2 Animate as a later controlled test.** The official workflow supports reference-image character replacement (Mix) and motion transfer from a performer video (Move), with skeleton-aligned body motion and expression transfer. It requires ComfyUI plus custom nodes and a capable GPU; do not assume free hosted inference.
+   - https://github.com/Comfy-Org/docs/blob/main/tutorials/video/wan/wan2-2-animate.mdx
+   - https://github.com/Comfy-Org/workflow_templates/
+
+4. **Use explicit first/last keyframes for scene continuity where the shot needs a designed ending.** ComfyUI's official Wan 2.2 FLF2V workflow accepts start and end images. This is preferable to asking a text prompt alone to preserve the Explorer's face, clothing, compass and screen direction across a transition.
+   - https://github.com/Comfy-Org/docs/blob/main/tutorials/video/wan/wan2_2.mdx
+
+### Adoption decision
+
+- Keep MPFB2 only as a 3D base/rig route. The current candidate remains rejected.
+- Make one canonical approved still plate the identity source before generating any motion.
+- First experiment: one 3–5 second shot using Wan 2.2 TI2V-5B at a small test resolution on a verified GPU; compare the first, middle and last frames against the identity/wardrobe checklist.
+- Second experiment only if the first passes: Wan2.2 Animate with a controlled motion reference.
+- No 14B model, paid hosted GPU, Krea credits, or paid API is authorized by this plan.
+- Keep GitHub Actions for validation and packaging; do not run large video diffusion models in standard GitHub-hosted runners.
