@@ -1,73 +1,121 @@
 #!/usr/bin/env python3
-"""Fail-closed creative/technical preflight for Beyond the Frame episodes.
-
-This does not pretend to judge acting or story quality automatically. It checks
-objective prerequisites and marks the render blocked until real scene assets and
-a voice audition decision are present.
-"""
+"""Fail-closed preflight for reviewed footage and an approved Egyptian voice."""
 import json
+import os
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EPISODE = ROOT / "episodes" / "episode-001.json"
-ASSET_ROOT = ROOT / "public" / "episode-001"
-REQUIRED_ASSETS = ("traveler_reference.png", "compass_reference.png",
-                   "shot-01.mp4", "shot-02.mp4")
+INCOMING = ROOT / "production" / "incoming" / "meta-ai" / "episode-001"
+SHOT_DURATIONS = (3, 4, 4, 4, 5, 4, 4, 2)
+VOICE_ROOT = ROOT / "production" / "voice" / "episode-001"
 
-def fail(message):
-    print(f"BLOCKED: {message}")
-    return False
+
+def probe(path):
+    ffprobe = shutil.which("ffprobe")
+    if not ffprobe:
+        raise RuntimeError("ffprobe is required for media validation")
+    result = subprocess.run(
+        [ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)],
+        capture_output=True, text=True,
+    )
+    if result.returncode:
+        raise RuntimeError("ffprobe could not read " + path.name + ": " + result.stderr[-500:])
+    return json.loads(result.stdout)
+
 
 def main():
-    data = json.loads(EPISODE.read_text(encoding="utf-8"))
     errors = []
+    data = json.loads(EPISODE.read_text(encoding="utf-8"))
+    beats = data.get("beats", [])
+    if len(beats) != 8:
+        errors.append("episode manifest must contain exactly eight approved shot beats")
+    if data.get("creative_status") != "APPROVED_FOR_RENDER":
+        errors.append("story creative_status is not APPROVED_FOR_RENDER")
     if data.get("format", {}).get("aspect_ratio") != "9:16":
         errors.append("episode must be vertical 9:16")
-    beats = data.get("beats", [])
-    if len(beats) < 5:
-        errors.append("at least five causal story beats are required")
-    previous_end = 0
-    for beat in beats:
-        start, end = beat.get("time", [None, None])
-        if not isinstance(start, (int, float)) or not isinstance(end, (int, float)):
-            errors.append(f"{beat.get('id', 'unknown')}: missing numeric time range")
-            continue
-        if start < previous_end or end <= start:
-            errors.append(f"{beat.get('id', 'unknown')}: overlapping or invalid timing")
-        previous_end = end
-        if not beat.get("narration", "").strip():
-            errors.append(f"{beat.get('id', 'unknown')}: narration is empty")
-        if not beat.get("shot", "").strip():
-            errors.append(f"{beat.get('id', 'unknown')}: shot action is empty")
-    if previous_end > data.get("format", {}).get("target_duration_seconds", 0):
-        errors.append("beat timings exceed target runtime")
+    if (data.get("format", {}).get("width"), data.get("format", {}).get("height")) != (1080, 1920):
+        errors.append("episode target must be 1080x1920")
 
-    missing = [name for name in REQUIRED_ASSETS if not (ASSET_ROOT / name).is_file()]
-    if missing:
-        errors.append("cinematic assets missing: " + ", ".join(missing))
-    if data.get("creative_status") != "APPROVED_FOR_RENDER":
-        errors.append("story has not passed creative review (creative_status != APPROVED_FOR_RENDER)")
-    if not data.get("voice_review", {}).get("approved", False):
-        errors.append("voice audition has not been approved by a reviewer")
+    intake_path = INCOMING / "manifest.json"
+    intake = {}
+    if not intake_path.is_file():
+        errors.append("incoming shot manifest is missing")
+    else:
+        intake = json.loads(intake_path.read_text(encoding="utf-8"))
+        if intake.get("status") != "approved_for_production":
+            errors.append("incoming manifest must be explicitly approved_for_production")
+        shots = {shot.get("id"): shot for shot in intake.get("shots", [])}
+        for index, seconds in enumerate(SHOT_DURATIONS, start=1):
+            shot_id = f"shot-{index:02d}"
+            item = shots.get(shot_id)
+            if not item:
+                errors.append(f"{shot_id}: missing manifest entry")
+                continue
+            if item.get("file") != f"{shot_id}.mp4":
+                errors.append(f"{shot_id}: filename must be {shot_id}.mp4")
+            if item.get("selected_take") is not True or item.get("review") != "approved":
+                errors.append(f"{shot_id}: selected take has not passed human visual review")
+            if not str(item.get("prompt", "")).strip() or not str(item.get("generated_at", "")).strip():
+                errors.append(f"{shot_id}: prompt or generation timestamp is missing")
+            clip = INCOMING / f"{shot_id}.mp4"
+            if not clip.is_file() or clip.stat().st_size < 100_000:
+                errors.append(f"{shot_id}: video file is missing or implausibly small")
+                continue
+            try:
+                media = probe(clip)
+                video = next((s for s in media.get("streams", []) if s.get("codec_type") == "video"), None)
+                if not video:
+                    errors.append(f"{shot_id}: no video stream")
+                    continue
+                width, height = int(video.get("width", 0)), int(video.get("height", 0))
+                if width <= 0 or height <= 0 or abs((width / height) - (9 / 16)) > 0.015:
+                    errors.append(f"{shot_id}: expected portrait 9:16 footage, got {width}x{height}")
+                duration = float(media.get("format", {}).get("duration", 0))
+                if duration + 0.05 < seconds:
+                    errors.append(f"{shot_id}: {duration:.2f}s is shorter than its {seconds}s edit slot")
+            except Exception as exc:
+                errors.append(str(exc))
 
+    review_path = VOICE_ROOT / "voice_review.json"
+    review = {}
+    if not review_path.is_file():
+        errors.append("voice_review.json is missing; the Egyptian voice has not been approved")
+    else:
+        review = json.loads(review_path.read_text(encoding="utf-8"))
+        if review.get("status") != "APPROVED":
+            errors.append("voice review status must be APPROVED after listening to the full audition")
+        if not str(review.get("reviewer", "")).strip():
+            errors.append("voice review must identify the human reviewer")
+        speaker = review.get("selected_speaker")
+        if speaker not in ("Mohammed", "Ahmed"):
+            errors.append("voice review must select Mohammed or Ahmed")
+        else:
+            for index in range(1, 9):
+                take = VOICE_ROOT / speaker / f"beat-{index:02d}.wav"
+                if not take.is_file() or take.stat().st_size < 10_000:
+                    errors.append(f"approved voice take is missing: {take.relative_to(ROOT)}")
+
+    output = os.environ.get("GITHUB_OUTPUT")
     if errors:
         print("CREATIVE PREFLIGHT: BLOCKED")
         for item in errors:
-            print(f"- {item}")
-        print("No final MP4 will be produced. This is intentional: do not publish placeholders.")
-        output = __import__("os").environ.get("GITHUB_OUTPUT")
+            print("- " + item)
+        print("No episode render was attempted. Resolve every listed gate; do not approve placeholders.")
         if output:
             with open(output, "a", encoding="utf-8") as handle:
                 handle.write("ready=false\n")
-        return 0
+        return 1
 
-    print("CREATIVE PREFLIGHT: prerequisites present; technical render may proceed.")
-    output = __import__("os").environ.get("GITHUB_OUTPUT")
+    print("CREATIVE PREFLIGHT: all eight reviewed shots and approved voice are present.")
     if output:
         with open(output, "a", encoding="utf-8") as handle:
             handle.write("ready=true\n")
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())
