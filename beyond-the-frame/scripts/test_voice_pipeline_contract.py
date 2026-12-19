@@ -66,6 +66,10 @@ def main():
     main_preflight = (ROOT / "scripts" / "main_episode_preflight.py").read_text(encoding="utf-8")
     assert 'episode-001-main' in main_preflight and 'voice_review.json' in main_preflight
     assert "main episode shot manifest is not APPROVED" in main_preflight
+    assert 'POLICY=ROOT/"production"/"FREE_ONLY_PROVIDER_POLICY.json"' in main_preflight
+    assert "user-delegated criteria-based approval is not enabled" in main_preflight
+    assert "delegated approval requires real assets and recorded evidence" in main_preflight
+    assert "delegated approval must prohibit paid tools and credits" in main_preflight
     assert "commercial-use rights are not evidenced" in main_preflight
     assert "still image has not passed named human review" in main_preflight
     assert "canonical Explorer asset SHA-256 does not match" in main_preflight
