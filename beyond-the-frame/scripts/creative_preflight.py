@@ -77,6 +77,14 @@ def main():
                 duration = float(media.get("format", {}).get("duration", 0))
                 if duration + 0.05 < seconds:
                     errors.append(f"{shot_id}: {duration:.2f}s is shorter than its {seconds}s edit slot")
+                ffmpeg = shutil.which("ffmpeg")
+                if ffmpeg:
+                    decode = subprocess.run(
+                        [ffmpeg, "-v", "error", "-i", str(clip), "-f", "null", "-"],
+                        capture_output=True, text=True,
+                    )
+                    if decode.returncode:
+                        errors.append(f"{shot_id}: full video decode failed: {decode.stderr[-300:]}")
             except Exception as exc:
                 errors.append(str(exc))
 
@@ -94,10 +102,30 @@ def main():
         if speaker not in ("Mohammed", "Ahmed"):
             errors.append("voice review must select Mohammed or Ahmed")
         else:
+            total_voice_seconds = 0.0
             for index in range(1, 9):
                 take = VOICE_ROOT / speaker / f"beat-{index:02d}.wav"
                 if not take.is_file() or take.stat().st_size < 10_000:
                     errors.append(f"approved voice take is missing: {take.relative_to(ROOT)}")
+                    continue
+                try:
+                    take_media = probe(take)
+                    take_duration = float(take_media.get("format", {}).get("duration", 0))
+                    if take_duration <= 0.25:
+                        errors.append(f"beat-{index:02d}: approved voice take is empty or too short")
+                    if take_duration > SHOT_DURATIONS[index - 1]:
+                        errors.append(
+                            f"beat-{index:02d}: voice take is {take_duration:.2f}s, "
+                            f"longer than its {SHOT_DURATIONS[index - 1]}s caption slot"
+                        )
+                    total_voice_seconds += take_duration
+                except Exception as exc:
+                    errors.append(f"beat-{index:02d}: cannot validate voice take: {exc}")
+            if total_voice_seconds + 7 * 0.28 > 29.8:
+                errors.append(
+                    f"approved voice takes plus pauses total {total_voice_seconds + 7 * 0.28:.2f}s; "
+                    "the 30-second episode would clip the narration"
+                )
 
     output = os.environ.get("GITHUB_OUTPUT")
     if errors:
