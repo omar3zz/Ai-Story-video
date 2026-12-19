@@ -8,6 +8,7 @@ import {
   staticFile,
   useCurrentFrame,
 } from "remotion";
+import episode from "../episodes/episode-001.json";
 
 type Shot = {
   file: string;
@@ -16,56 +17,12 @@ type Shot = {
   en: string;
 };
 
-const shots: Shot[] = [
-  {
-    file: "shot-01.mp4",
-    duration: 3,
-    ar: "البوصلة دي كانت مدفونة من سنين… بس أول ما لمسها، الإبرة ما دارتش للشمال.",
-    en: "The compass had been buried for years… but its needle didn't point north.",
-  },
-  {
-    file: "shot-02.mp4",
-    duration: 4,
-    ar: "دارت ناحيته هو… وبعدها الأرض تحت رجله بدأت تنوّر.",
-    en: "It pointed straight at him. Then the ground beneath his feet began to glow.",
-  },
-  {
-    file: "shot-03.mp4",
-    duration: 4,
-    ar: "كان المفروض يجري… لكنه قرّب إيده أكتر.",
-    en: "He should have run… instead, he reached closer.",
-  },
-  {
-    file: "shot-04.mp4",
-    duration: 4,
-    ar: "في ثانية، الرمل اتشقّ… والصحراء اختفت من حواليه.",
-    en: "In a second, the sand split open… and the desert vanished.",
-  },
-  {
-    file: "shot-05.mp4",
-    duration: 5,
-    ar: "لقى نفسه في ممر أسود… وكل كرة نور فيه كانت بتتحرك كأنها بتراقبه.",
-    en: "He found himself in a dark corridor, its lights turning to watch him.",
-  },
-  {
-    file: "shot-06.mp4",
-    duration: 4,
-    ar: "بس اللي جمّده مكانه… إن التماثيل على الجانبين كانت شبهه.",
-    en: "But the statues lining the walls looked exactly like him.",
-  },
-  {
-    file: "shot-07.mp4",
-    duration: 4,
-    ar: "آخر تمثال فتح عينه… وقال له: اتأخرت.",
-    en: "The last statue opened its eye… and whispered: You're late.",
-  },
-  {
-    file: "shot-08.mp4",
-    duration: 2,
-    ar: "مين اللي وصل قبله؟",
-    en: "Who got here before him?",
-  },
-];
+const shots: Shot[] = episode.beats.map((beat) => ({
+  file: `shot-${String(beat.id).slice(1).padStart(2, "0")}.mp4`,
+  duration: beat.time[1] - beat.time[0],
+  ar: beat.narration,
+  en: beat.narration_en,
+}));
 
 const Caption: React.FC<{ ar: string; en: string; durationFrames: number }> = ({ ar, en, durationFrames }) => {
   const frame = useCurrentFrame();
