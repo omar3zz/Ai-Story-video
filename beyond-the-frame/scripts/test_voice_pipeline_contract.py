@@ -53,6 +53,10 @@ def main():
     assert main_episode["release_gate"]["require_approved_character"]
     assert main_episode["release_gate"]["require_all_scene_footage"]
     assert main_episode["release_gate"]["require_approved_voice"]
+    main_assembler = (ROOT / "scripts" / "assemble_main_voice.py").read_text(encoding="utf-8")
+    assert "gap_seconds=max(0.0,slot_duration-duration)" in main_assembler
+    assert "Main narration mix duration" in main_assembler
+    assert '"-t","0.35"' not in main_assembler
     main_preflight = (ROOT / "scripts" / "main_episode_preflight.py").read_text(encoding="utf-8")
     assert 'episode-001-main' in main_preflight and 'voice_review.json' in main_preflight
     assert "main episode shot manifest is not APPROVED" in main_preflight
