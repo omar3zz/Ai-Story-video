@@ -71,15 +71,25 @@ def main():
             src=VOICE/speaker/(scene["id"]+".wav")
             normalized=tmp/f"scene-{i:02d}.wav"
             run([ffmpeg,"-y","-i",str(src),"-ar","48000","-ac","2","-c:a","pcm_s16le",str(normalized)])
+            with wave.open(str(normalized),"rb") as audio:
+                duration=audio.getnframes()/audio.getframerate()
+            slot_duration=float(scene["duration_seconds"])
+            gap_seconds=max(0.0,slot_duration-duration)
             parts.append(normalized)
-            if i<len(episode["scenes"]):
-                pause=tmp/f"pause-{i:02d}.wav"
-                run([ffmpeg,"-y","-f","lavfi","-i","anullsrc=channel_layout=stereo:sample_rate=48000","-t","0.35","-c:a","pcm_s16le",str(pause)])
-                parts.append(pause)
+            if gap_seconds>0.01:
+                gap=tmp/f"scene-gap-{i:02d}.wav"
+                run([ffmpeg,"-y","-f","lavfi","-i","anullsrc=channel_layout=stereo:sample_rate=48000","-t",f"{gap_seconds:.3f}","-c:a","pcm_s16le",str(gap)])
+                parts.append(gap)
         listing=tmp/"concat.txt"
         listing.write_text("".join("file '"+str(p)+"'\n" for p in parts),encoding="utf-8")
         OUTPUT.parent.mkdir(parents=True,exist_ok=True)
         run([ffmpeg,"-y","-f","concat","-safe","0","-i",str(listing),"-af","loudnorm=I=-16:TP=-1.5:LRA=11","-ar","48000","-b:a","192k",str(OUTPUT)])
+    probe=shutil.which("ffprobe")
+    if probe:
+        duration=float(subprocess.check_output([probe,"-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(OUTPUT)],text=True).strip())
+        expected=sum(float(scene["duration_seconds"]) for scene in episode["scenes"])
+        if abs(duration-expected)>0.75:
+            raise SystemExit(f"Main narration mix duration {duration:.2f}s does not match episode timeline {expected:.2f}s")
     print(f"MAIN VOICE ASSEMBLED: {OUTPUT.relative_to(ROOT)} ({OUTPUT.stat().st_size} bytes)")
 
 if __name__=="__main__": raise SystemExit(main())
