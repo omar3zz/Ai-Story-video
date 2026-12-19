@@ -1,0 +1,88 @@
+{
+  "episode_id": "episode-001-main",
+  "title": "مفتاح الزمن الضائع",
+  "title_en": "The Lost Time Key",
+  "version": "1.0.0",
+  "status": "preproduction_assets_pending",
+  "runtime_seconds": 235,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "character_id": "BTF-EXPLORER-2069",
+  "character_lock": "production/CHARACTER_LOCK.md",
+  "identity_bible": "production/CHARACTER_IDENTITY_BIBLE.md",
+  "source_screenplay": "episodes/episode-001-full-screenplay.md",
+  "audio_file": "episode-001-main/narration-mix.mp3",
+  "release_gate": {
+    "require_approved_character": true,
+    "require_all_scene_footage": true,
+    "require_approved_voice": true,
+    "require_subtitle_review": true,
+    "require_full_decode_validation": true
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "title": "البوصلة",
+      "duration_seconds": 35,
+      "file": "scene-01.mp4",
+      "arabic_caption": "البوصلة دي كانت مدفونة هنا من سنين… لكن إبرتها ما أشارتش للشمال.",
+      "english_caption": "This compass had been buried for years… but its needle didn't point north.",
+      "visual_direction": "Pre-sunset desert. Wind moves the sand. The Explorer uncovers the aged brass compass; its star needle turns toward his chest. Macro detail, restrained natural sound, no music at the opening."
+    },
+    {
+      "id": "scene-02",
+      "title": "العلامة تحت الرمل",
+      "duration_seconds": 30,
+      "file": "scene-02.mp4",
+      "arabic_caption": "خط نور ظهر تحت الرمل… كأن خريطة بتترسم من تحته.",
+      "english_caption": "A line of light appeared beneath the sand, as if a map were drawing itself.",
+      "visual_direction": "A faint cyan line runs from the compass to the Explorer's boots and reveals a buried stone circle. The light responds consistently to his movement."
+    },
+    {
+      "id": "scene-03",
+      "title": "الباب الذي لا يظهر",
+      "duration_seconds": 35,
+      "file": "scene-03.mp4",
+      "arabic_caption": "تلات دقات جُم من تحت الأرض… وبعدها الرمل بدأ يطلع لفوق.",
+      "english_caption": "Three knocks came from underground. Then the sand began to rise.",
+      "visual_direction": "The engraved circle matches the compass star. Three separated stone knocks. The compass is held over the center; sand rises against gravity. Build tension with a motivated push-in."
+    },
+    {
+      "id": "scene-04",
+      "title": "الممر خارج الزمن",
+      "duration_seconds": 35,
+      "file": "scene-04.mp4",
+      "arabic_caption": "الممر ملوش أول ولا آخر… والبوصلة لأول مرة بتقوله يرجع.",
+      "english_caption": "The corridor had no beginning or end. For the first time, the compass told him to turn back.",
+      "visual_direction": "One continuous transformation from sand grains into dust in a black-stone corridor. Suspended lights turn toward the Explorer and extinguish behind him. The compass needle points backward."
+    },
+    {
+      "id": "scene-05",
+      "title": "النسخ السابقة",
+      "duration_seconds": 40,
+      "file": "scene-05.mp4",
+      "arabic_caption": "كل تمثال كان نسخة منه… نفس الجاكيت والحقيبة والساعة.",
+      "english_caption": "Every statue was a copy of him: the same jacket, backpack, and watch.",
+      "visual_direction": "Slow lateral reveal of statues with the exact canonical Explorer face and wardrobe. Each statue holds a broken matching compass. Rack focus from the living Explorer to the statues. The final statue opens one eye and says: 'اتأخرت'."
+    },
+    {
+      "id": "scene-06",
+      "title": "التحذير",
+      "duration_seconds": 35,
+      "file": "scene-06.mp4",
+      "arabic_caption": "أنا اللي رجعت… بعد ما فتحت الباب. متفتحوش.",
+      "english_caption": "I'm the one who came back after opening the door. Don't open it.",
+      "visual_direction": "The statue remains still while its voice surrounds the Explorer. A thin cyan line outlines a massive door behind it. The compass heats in his hand and points toward the door."
+    },
+    {
+      "id": "scene-07",
+      "title": "نهاية البداية",
+      "duration_seconds": 25,
+      "file": "scene-07.mp4",
+      "arabic_caption": "مين فيهم النسخة؟",
+      "english_caption": "Which one of them is the copy?",
+      "visual_direction": "The door opens a narrow slit. Behind it is the same desert at night and another Explorer with his back to camera. The second voice whispers: 'لو سمعت صوتي… متصدقنيش'. The compass needle breaks. Cut to black before revealing the other face."
+    }
+  ]
+}
