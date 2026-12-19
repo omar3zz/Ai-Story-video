@@ -1,0 +1,67 @@
+name: Beyond the Frame — Main Episode Voice Audition
+run-name: Generate seven Egyptian Arabic voice audition scenes (not approved)
+
+on:
+  push:
+    branches: [beyond-the-frame]
+    paths:
+      - ".github/workflows/main-voice-audition.yml"
+      - "beyond-the-frame/scripts/main_episode_voice_audition.py"
+      - "beyond-the-frame/episodes/episode-001-main-voice-script.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: beyond-frame-main-voice-audition
+  cancel-in-progress: false
+
+jobs:
+  audition:
+    name: Generate audition-only WAV scenes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install Edge TTS audition dependency
+        run: python -m pip install --disable-pip-version-check edge-tts
+      - name: Generate seven scene audition WAVs
+        working-directory: beyond-the-frame
+        run: python scripts/main_episode_voice_audition.py
+      - name: Validate audition package and keep approval closed
+        working-directory: beyond-the-frame
+        run: |
+          python - <<'PY'
+          import json, wave
+          from pathlib import Path
+          root=Path("production/voice/episode-001-main")
+          manifest=json.loads((root/"audition_manifest.json").read_text(encoding="utf-8"))
+          review=json.loads((root/"voice_review.json").read_text(encoding="utf-8"))
+          assert manifest["status"] == "AUDITION_ONLY"
+          assert review["status"] == "NEEDS_REVIEW"
+          assert review["usage_rights"]["commercial_use_cleared"] is False
+          assert len(manifest["scenes"]) == 7
+          for scene in manifest["scenes"]:
+              path=Path(scene["wav"])
+              assert path.is_file() and path.stat().st_size > 10000
+              with wave.open(str(path),"rb") as audio:
+                  assert audio.getframerate() == 48000 and audio.getnchannels() == 2
+          print("AUDITION PACKAGE VALID: seven WAVs; human review and rights approval remain pending.")
+          PY
+      - name: Upload audition package
+        uses: actions/upload-artifact@v4
+        with:
+          name: beyond-the-frame-main-episode-voice-audition
+          path: beyond-the-frame/production/voice/episode-001-main/
+          if-no-files-found: error
+          retention-days: 30
