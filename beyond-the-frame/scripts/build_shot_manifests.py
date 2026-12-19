@@ -50,10 +50,34 @@ def build():
         built[episode_id]={"schema_version":"1.0.0","episode_id":episode_id,"format":fmt,"character_id":CHARACTER_ID,"source_status":"PREPRODUCTION","release_status":"BLOCKED","state_machine":["PLANNED","STILL_GENERATED","STILL_REVIEWED","CLIP_GENERATED","CLIP_REVIEWED","APPROVED"],"policy":{"require_canonical_character_approval":True,"require_still_human_review":True,"require_clip_human_review":True,"require_media_probe":True,"require_sha256":True,"missing_checks_fail_closed":True,"max_generation_attempts":2},"duration_seconds":duration,"shots":shots}
     return built
 
+def structural_errors(current, expected):
+    """Compare source-controlled shot structure without rejecting human review metadata."""
+    errors=[]
+    for field in ("episode_id","format","character_id","duration_seconds"):
+        if current.get(field) != expected.get(field):
+            errors.append(f"{field} differs from the screenplay source")
+    current_shots={s.get("id"):s for s in current.get("shots",[])}
+    expected_shots={s.get("id"):s for s in expected.get("shots",[])}
+    if set(current_shots) != set(expected_shots):
+        errors.append("shot IDs do not exactly match the screenplay source")
+    for sid, template in expected_shots.items():
+        shot=current_shots.get(sid)
+        if not shot: continue
+        for field in ("kind","duration_seconds","source_direction","character_id","character_asset_version","prompt"):
+            if shot.get(field) != template.get(field):
+                errors.append(f"{sid}: source-controlled field {field} differs from screenplay/template")
+        for section in ("still","clip"):
+            if shot.get(section,{}).get("path") != template.get(section,{}).get("path"):
+                errors.append(f"{sid}: {section} asset path differs from the production template")
+        if shot.get("generation",{}).get("max_attempts") != template.get("generation",{}).get("max_attempts"):
+            errors.append(f"{sid}: generation retry policy differs from template")
+    return errors
+
 def validate(manifest, hero):
     errors=[]
     if manifest.get("character_id") != CHARACTER_ID: errors.append("wrong character_id")
-    if manifest.get("release_status") != "BLOCKED": errors.append("new manifests must start BLOCKED")
+    release=manifest.get("release_status")
+    if release not in ("BLOCKED","APPROVED"): errors.append("release_status must be BLOCKED or APPROVED")
     ids=set()
     for shot in manifest.get("shots",[]):
         sid=shot.get("id")
@@ -67,32 +91,43 @@ def validate(manifest, hero):
             errors.append(f"{sid}: clip approval lacks named human decision")
         if shot.get("generation",{}).get("attempts",0) > shot.get("generation",{}).get("max_attempts",2):
             errors.append(f"{sid}: generation retry limit exceeded")
-    if hero.get("asset_status") != "APPROVED_FOR_EPISODE_USE" and manifest.get("release_status") != "BLOCKED":
-        errors.append("unapproved character must block release")
+    if release == "APPROVED":
+        if hero.get("asset_status") != "APPROVED_FOR_EPISODE_USE" or hero.get("visual_approval",{}).get("approved") is not True:
+            errors.append("release cannot be APPROVED while the canonical character is unapproved")
+        for shot in manifest.get("shots",[]):
+            sid=shot.get("id","unknown")
+            if shot.get("production_status") != "APPROVED":
+                errors.append(f"{sid}: release cannot be APPROVED while the shot is not APPROVED")
+            if shot.get("still",{}).get("status") != "APPROVED" or shot.get("still",{}).get("decision") != "APPROVED" or not shot.get("still",{}).get("reviewer"):
+                errors.append(f"{sid}: release requires a named approved still review")
+            if shot.get("clip",{}).get("status") != "APPROVED" or shot.get("review",{}).get("status") != "APPROVED" or not shot.get("review",{}).get("reviewer"):
+                errors.append(f"{sid}: release requires a named approved clip review")
     return errors
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument("--write",action="store_true")
-    ap.add_argument("--check",action="store_true")
+    ap.add_argument("--write",action="store_true",help="create missing manifests without overwriting existing reviews")
+    ap.add_argument("--check",action="store_true",help="validate structure while preserving human review metadata")
+    ap.add_argument("--reset",action="store_true",help="destructively reset existing manifests to PLANNED; requires --write")
     args=ap.parse_args()
+    if args.reset and not args.write:
+        ap.error("--reset requires --write")
     built=build()
     hero=read(HERO)
     failures=[]
     for episode_id,path in OUT.items():
         expected=built[episode_id]
-        if args.write:
+        if args.write and (not path.exists() or args.reset):
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_text(json.dumps(expected,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        elif args.write and path.exists() and not args.reset:
+            print(f"{path.relative_to(ROOT)} already exists; preserving all review metadata (use --reset only for a deliberate destructive reset)")
         if not path.is_file():
             failures.append(f"{path.relative_to(ROOT)} is missing; run with --write")
             continue
         current=read(path)
         failures.extend(f"{episode_id}: {e}" for e in validate(current,hero))
-        if args.check and current != expected:
-            failures.append(f"{episode_id}: checked-in manifest differs from source; regenerate with --write")
-        if current.get("release_status") != "BLOCKED":
-            failures.append(f"{episode_id}: release must remain BLOCKED until all gates pass")
+        failures.extend(f"{episode_id}: {e}" for e in structural_errors(current,expected))
         print(f"{episode_id}: {len(current.get('shots',[]))} shots; {current.get('release_status')}")
     if failures:
         print("SHOT MANIFEST CHECK: FAIL")
