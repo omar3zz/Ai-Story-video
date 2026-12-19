@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build bilingual dialogue SRTs when timed voice takes exist; otherwise scene-summary captions."""
 from __future__ import annotations
-import hashlib, json
+import hashlib, json, math
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -20,21 +20,55 @@ def stamp(seconds: float) -> str:
     return f"{hours:02d}:{minutes:02d}:{secs:02d},{millis:03d}"
 
 def dialogue_cues(episode_scenes, voice_manifest):
-    voice_scenes={scene.get("id"):scene for scene in voice_manifest.get("scenes",[])}
+    """Return timed dialogue cues, or None only when timing has not been supplied.
+
+    A partially populated or malformed timing manifest is an error, never a
+    reason to silently fall back to generic scene-summary captions.
+    """
+    manifest_scenes=voice_manifest.get("scenes",[])
+    scene_ids=[scene.get("id") for scene in manifest_scenes]
+    if len(scene_ids)!=len(set(scene_ids)):
+        raise SystemExit("Voice manifest contains duplicate scene IDs")
+    voice_scenes={scene["id"]:scene for scene in manifest_scenes}
     voice_spec=json.loads(VOICE_SPEC.read_text(encoding="utf-8"))
-    expected_lines={scene["id"]:len(scene["lines"]) for scene in voice_spec["scenes"]}
-    if set(voice_scenes)!=set(scene["id"] for scene in episode_scenes):
+    spec_scenes={scene["id"]:scene for scene in voice_spec["scenes"]}
+    expected_ids=[scene["id"] for scene in episode_scenes]
+    if set(voice_scenes)!=set(expected_ids) or set(spec_scenes)!=set(expected_ids):
         return None
+
+    # An entirely untimed audition is expected; mixed timed/untimed data is not.
+    all_lines=[line for scene in manifest_scenes for line in scene.get("lines",[])]
+    has_any_timing=any("start_seconds" in line or "end_seconds" in line for line in all_lines)
+    has_all_timing=all("start_seconds" in line and "end_seconds" in line for line in all_lines)
+    if not has_any_timing:
+        return None
+    if not has_all_timing:
+        raise SystemExit("Voice manifest has partial line timings; refusing summary-caption fallback")
+
     cues=[]; scene_offset=0.0
     for scene in episode_scenes:
         voice_scene=voice_scenes[scene["id"]]
         lines=voice_scene.get("lines",[])
-        if len(lines)!=expected_lines.get(scene["id"]) or any(not line.get("english_text") or line.get("start_seconds") is None or line.get("end_seconds") is None for line in lines):
-            return None
-        for line in lines:
-            start=float(line["start_seconds"]); end=float(line["end_seconds"])
+        expected=spec_scenes[scene["id"]]["lines"]
+        if len(lines)!=len(expected):
+            raise SystemExit(f"{scene['id']}: voice manifest line count does not match the approved script")
+        previous_end=0.0
+        for index,(line,script_line) in enumerate(zip(lines,expected),1):
+            for key in ("text","english_text"):
+                if str(line.get(key,"")).strip()!=str(script_line.get(key,"")).strip():
+                    raise SystemExit(f"{scene['id']} line {index}: {key} differs from the approved voice script")
+            if not str(line.get("text","")).strip() or not str(line.get("english_text","")).strip():
+                raise SystemExit(f"{scene['id']} line {index}: missing Arabic or English subtitle text")
+            try:
+                start=float(line["start_seconds"]); end=float(line["end_seconds"])
+            except (TypeError,ValueError):
+                raise SystemExit(f"{scene['id']} line {index}: timing must be numeric")
+            if not math.isfinite(start) or not math.isfinite(end):
+                raise SystemExit(f"{scene['id']} line {index}: timing must be finite")
             if start<0 or end<=start or end>float(scene["duration_seconds"])+0.25:
-                raise SystemExit(f"{scene['id']} line {line.get('line')}: invalid dialogue subtitle timing {start:.3f}-{end:.3f}s")
+                raise SystemExit(f"{scene['id']} line {index}: invalid dialogue subtitle timing {start:.3f}-{end:.3f}s")
+            if start<previous_end-0.02:
+                raise SystemExit(f"{scene['id']} line {index}: subtitle timing overlaps or is out of order")
             cues.append({
                 "start_seconds":round(scene_offset+start,3),
                 "end_seconds":round(scene_offset+end,3),
@@ -42,6 +76,7 @@ def dialogue_cues(episode_scenes, voice_manifest):
                 "english_text":str(line["english_text"]).strip(),
                 "scene_id":scene["id"],"role":line.get("role","")
             })
+            previous_end=end
         scene_offset+=float(scene["duration_seconds"])
     return cues
 
