@@ -12,7 +12,7 @@
   "character_lock": "production/CHARACTER_LOCK.md",
   "identity_bible": "production/CHARACTER_IDENTITY_BIBLE.md",
   "source_screenplay": "episodes/episode-001-full-screenplay.md",
-  "audio_file": "episode-001-main/narration-mix.mp3",
+  "audio_file": "episode-001-main/final-mix.mp3",
   "release_gate": {
     "require_approved_character": true,
     "require_all_scene_footage": true,
