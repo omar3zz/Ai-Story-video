@@ -47,3 +47,20 @@ Create voice_review.json after audition with status NEEDS_REVIEW, selected_speak
 After the audition is reviewed, copy only the selected speaker's eight WAV takes into `production/voice/episode-001/<Speaker>/` and place the review file at `production/voice/episode-001/voice_review.json`. Set status to APPROVED, selected_speaker to Mohammed or Ahmed, and reviewer to the name/role of the person who listened. Do not approve a voice based only on a generated manifest. Each take must fit its corresponding storyboard slot; CI blocks any line that would be clipped or run into the next caption.
 
 Only set status to APPROVED after the chosen voice has been auditioned end-to-end. This review is an explicit quality gate, not a fake automated score.
+
+
+## Free online fallback audition — Egyptian male voice
+
+A lighter alternative to the GPU-only VoiceTut-TTS audition is Microsoft's Egyptian Arabic male neural voice through the community `edge-tts` client. The voice ID is `ar-EG-ShakirNeural`; it is online, not an offline model, and availability/terms can change. The female Egyptian voice `ar-EG-SalmaNeural` is also listed, but the current character direction defaults to a male narrator. Voice inventory references: Microsoft Edge voice list mirror and current voice catalog.
+
+Install:
+```bash
+pip install edge-tts
+```
+
+Generate eight audition lines from the episode JSON:
+```bash
+python scripts/edge_egyptian_audition.py --out-dir artifacts/edge-egyptian-audition --rate=-4%
+```
+
+The script writes MP3 and normalized WAV takes plus a manifest and a `NEEDS_REVIEW` file. Try `--rate=+0%` if -4% feels too slow. This is an online convenience path and may stop working if the upstream service changes; it is not a guaranteed free commercial API. Listen to all eight takes before approval. To use the takes, copy the eight WAV files into `production/voice/episode-001/Shakir/`, copy `voice_review.json` into `production/voice/episode-001/`, and set `status` to `APPROVED` only after listening and fill in the reviewer. The episode build still fails closed until that review is complete.
