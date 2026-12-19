@@ -9,6 +9,7 @@ on:
       - "beyond-the-frame/production/voice/episode-001-main/**"
       - "beyond-the-frame/production/shots/episode-001-main.json"
       - "beyond-the-frame/production/HERO_ASSET_MANIFEST.json"
+      - "beyond-the-frame/production/SERIES_IDENTITY_PROFILE.json"
       - "beyond-the-frame/scripts/main_episode_preflight.py"
       - "beyond-the-frame/scripts/build_episode_subtitles.py"
       - "beyond-the-frame/production/subtitles/episode-001-main/**"
