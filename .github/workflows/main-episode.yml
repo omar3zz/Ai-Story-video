@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - name: Import the latest successful Tiny-Voca audition package
+      - name: Import the latest successful Tiny-Voca audition package without overwriting human approvals
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -46,10 +46,34 @@ jobs:
             echo "No successful Tiny-Voca audition run found; voice gate will remain blocked."
             exit 0
           fi
-          echo "Importing audition artifact from run $run_id (not an approval)."
-          gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name beyond-the-frame-tiny-voca-egyptian-audition --dir beyond-the-frame || { echo "Audition artifact unavailable; voice gate will remain blocked."; exit 0; }
-          test -s beyond-the-frame/production/voice/episode-001-main/voice_review.json
-          test -s beyond-the-frame/production/voice/episode-001-main/audition_manifest.json
+          tmp_dir="$(mktemp -d)"
+          echo "Importing audition WAVs and timing manifest from run $run_id; existing review approvals are preserved."
+          if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name beyond-the-frame-tiny-voca-egyptian-audition --dir "$tmp_dir"; then
+            echo "Audition artifact unavailable; voice gate will remain blocked."
+            exit 0
+          fi
+          artifact_voice="$tmp_dir/production/voice/episode-001-main"
+          if [ ! -s "$artifact_voice/audition_manifest.json" ]; then
+            echo "Audition manifest missing; voice gate will remain blocked."
+            exit 0
+          fi
+          python - "$artifact_voice/audition_manifest.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          manifest=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          scenes=manifest.get("scenes",[])
+          if len(scenes)!=7 or any(not s.get("sha256") or Path(s.get("wav","")).is_absolute() for s in scenes):
+              raise SystemExit("Audition manifest lacks seven portable SHA-256-bound takes.")
+          PY
+          dest="beyond-the-frame/production/voice/episode-001-main"
+          mkdir -p "$dest"
+          cp -a "$artifact_voice/TinyVoca_Male" "$dest/"
+          cp "$artifact_voice/audition_manifest.json" "$dest/audition_manifest.json"
+          if [ ! -s "$dest/voice_review.json" ]; then
+            cp "$artifact_voice/voice_review.json" "$dest/voice_review.json"
+          fi
+          test -s "$dest/voice_review.json"
+          echo "Imported seven audition WAVs. Voice review was not approved or overwritten."
       - name: Install FFmpeg media validators
         run: |
           sudo apt-get update
