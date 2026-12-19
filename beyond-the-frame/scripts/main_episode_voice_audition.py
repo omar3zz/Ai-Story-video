@@ -46,18 +46,28 @@ def main():
         tmp=Path(tmp)
         for scene in spec["scenes"]:
             print(f"Generating {scene['id']} ({len(scene['lines'])} dialogue lines)...",flush=True)
-            parts=[]; line_manifest=[]
+            parts=[]; line_manifest=[]; line_cursor=0.0
             asyncio.run(synthesize_scene(scene,tmp))
             for index,line in enumerate(scene["lines"],1):
                 mp3=tmp/f"{scene['id']}-{index:02d}.mp3"
                 wav=tmp/f"{scene['id']}-{index:02d}.wav"
                 run([ffmpeg,"-y","-i",str(mp3),"-ar","48000","-ac","2","-c:a","pcm_s16le",str(wav)])
+                with wave.open(str(wav),"rb") as line_audio:
+                    line_duration=line_audio.getnframes()/line_audio.getframerate()
                 parts.append(wav)
-                line_manifest.append({"line":index,"role":line["role"],"text":line["text"],"rate":line["rate"],"pitch":line["pitch"]})
+                line_manifest.append({
+                    "line":index,"role":line["role"],"text":line["text"],
+                    "english_text":line["english_text"],"rate":line["rate"],"pitch":line["pitch"],
+                    "start_seconds":round(line_cursor,3),
+                    "end_seconds":round(line_cursor+line_duration,3),
+                    "duration_seconds":round(line_duration,3)
+                })
+                line_cursor+=line_duration
                 if index<len(scene["lines"]):
                     pause=tmp/f"{scene['id']}-pause-{index:02d}.wav"
                     run([ffmpeg,"-y","-f","lavfi","-i","anullsrc=channel_layout=stereo:sample_rate=48000","-t","0.22","-c:a","pcm_s16le",str(pause)])
                     parts.append(pause)
+                    line_cursor+=0.22
             listing=tmp/f"{scene['id']}-concat.txt"
             listing.write_text("".join("file '"+str(p)+"'\n" for p in parts),encoding="utf-8")
             target=speaker_dir/(scene["id"]+".wav")
