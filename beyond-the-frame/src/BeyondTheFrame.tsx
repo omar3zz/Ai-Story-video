@@ -67,9 +67,9 @@ const shots: Shot[] = [
   },
 ];
 
-const Caption: React.FC<{ ar: string; en: string }> = ({ ar, en }) => {
+const Caption: React.FC<{ ar: string; en: string; durationFrames: number }> = ({ ar, en, durationFrames }) => {
   const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [0, 6, 78, 90], [0, 1, 1, 0], {
+  const opacity = interpolate(frame, [0, 6, durationFrames - 12, durationFrames], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -154,7 +154,7 @@ const ShotLayer: React.FC<{ shot: Shot }> = ({ shot }) => {
       >
         BEYOND THE FRAME
       </div>
-      <Caption ar={shot.ar} en={shot.en} />
+      <Caption ar={shot.ar} en={shot.en} durationFrames={shot.duration * 30} />
     </AbsoluteFill>
   );
 };
