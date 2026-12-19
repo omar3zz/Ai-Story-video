@@ -77,6 +77,8 @@ def main():
     assert "BeyondTheFrameMain" not in main_workflow or "render:episode1:main" in main_workflow
     assert "render:episode1:main" in main_workflow
     assert "No placeholder footage is staged or rendered" in main_workflow
+    assert "green workflow means the gate evaluation completed" in main_workflow
+    assert "not a render" in main_workflow
     builder = (ROOT / "scripts" / "build_shot_manifests.py").read_text(encoding="utf-8")
     assert "STILL_REVIEWED" in builder and "CLIP_REVIEWED" in builder
     assert "missing_checks_fail_closed" in builder
