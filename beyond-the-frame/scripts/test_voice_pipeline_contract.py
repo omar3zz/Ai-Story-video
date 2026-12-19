@@ -59,6 +59,8 @@ def main():
     assert '"-t","0.35"' not in main_assembler
     soundscape = (ROOT / "scripts" / "build_main_soundscape.py").read_text(encoding="utf-8")
     assert "SCENE_TONES" in soundscape and "final-mix.mp3" in soundscape
+    assert "--ambience-only" in soundscape
+    assert "build_main_soundscape.py --ambience-only" in main_workflow
     assert "Final sound design mix is" in soundscape or "FINAL SOUND DESIGN MIX READY" in soundscape
     assert main_episode["audio_file"] == "episode-001-main/final-mix.mp3"
     main_preflight = (ROOT / "scripts" / "main_episode_preflight.py").read_text(encoding="utf-8")
