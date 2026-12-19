@@ -4,58 +4,53 @@
   "identity_lock": "beyond-the-frame/production/CHARACTER_LOCK.md",
   "design_source": "beyond-the-frame/production/CHARACTER_IDENTITY_BIBLE.md",
   "generator_parameters": "beyond-the-frame/production/hero-character.ara.json",
-  "asset_status": "MPFB2_BASE_RIG_AND_WEIGHT_TRANSFERRED_WARDROBE_CANDIDATE_AWAITING_VISUAL_APPROVAL",
+  "asset_status": "NO_APPROVED_CANONICAL_VISUAL_ASSET",
   "canonical_artifact": null,
   "candidate_artifacts": [
     {
       "workflow": "Build Beyond the Frame Dressed Hero Candidate",
-      "run_id": 50424222987,
-      "artifact_id": 17283317187,
+      "run_id": 50553652446,
+      "artifact_id": 17335922498,
       "artifact_name": "beyond-frame-dressed-hero-candidate",
-      "status": "visual inspection failed: base mesh and procedural wardrobe blockout only; retain as rigging prototype, not episode character",
-      "sha256": "e35249ada42de1e0cf6012037c7f38c7f854a943b37e04f1a3b6ce4364c86cd8",
-      "expires_at": "2027-01-02T01:19:46Z",
-      "run_url": "https://github.com/omar3zz/Ai-Story-video/actions/runs/50424222987",
-      "artifact_url": "https://github.com/omar3zz/Ai-Story-video/actions/runs/50424222987/artifacts/17283317187"
+      "status": "REJECTED_AFTER_VISUAL_QA: unfinished face and hair, wardrobe silhouette/material mismatch, required props not convincingly visible, overexposed turnaround",
+      "artifact_sha256": "d75abfd6a2c156bac357a2904cbbe587157ca892faf37910737922e01ad830fe",
+      "report": "beyond-the-frame/production/HERO_CANDIDATE_VISUAL_QA_2026-12-20.md",
+      "run_url": "https://github.com/omar3zz/Ai-Story-video/actions/runs/50553652446",
+      "artifact_url": "https://github.com/omar3zz/Ai-Story-video/actions/runs/50553652446/artifacts/17335922498"
     },
     {
       "workflow": "Build Beyond the Frame MPFB2 Hero Base Rig Prototype",
       "run_id": 49832565742,
       "artifact_name": "beyond-frame-mpfb2-hero-base-rig-prototype",
-      "status": "base rig prototype; not final dressed hero",
+      "status": "BASE_RIG_PROTOTYPE_ONLY_NOT_EPISODE_CHARACTER",
       "run_url": "https://github.com/omar3zz/Ai-Story-video/actions/runs/49832565742"
-    },
-    {
-      "workflow": "Build Beyond the Frame Dressed Hero Candidate",
-      "run_id": 50423349593,
-      "artifact_name": "beyond-frame-dressed-hero-candidate",
-      "status": "earlier wardrobe blockout; superseded by weight-transfer revision",
-      "run_url": "https://github.com/omar3zz/Ai-Story-video/actions/runs/50423349593"
     }
   ],
   "visual_approval": {
     "approved": false,
-    "reviewer": null,
-    "reviewed_at": null,
-    "reason": "Visual inspection of artifact 17283317187 turnaround images failed. The render shows a pale base human mesh with rudimentary blockout geometry rather than the locked cinematic Explorer: the jacket/trousers/boots are not convincingly formed garments, the backpack/straps are crude protruding blocks, the hair reads as a dark cap rather than dense tousled black hair, and the face/skin/materials do not match the intended finished character. No motion/deformation review was performed. Keep this artifact as a rigging prototype only; do not use it in episode shots.",
+    "reviewer": "ChatGPT project operator",
+    "reviewed_at": "2026-12-20",
+    "reason": "Artifact 17335922498 front, three-quarter and profile turnarounds were visually inspected and rejected. Face identity is unfinished; hair reads as crude cap/strands; wardrobe silhouette/materials do not match the locked travel outfit; backpack, left wristwatch and brass compass are not visibly established; exposure obscures material quality. No motion/deformation approval.",
     "required_checks": [
-      "face geometry, hair, stubble and skin tone match the approved identity reference",
-      "jacket, trousers, boots and backpack have acceptable silhouette and materials",
-      "wardrobe weight transfer deforms correctly in shoulder, elbow, hip and knee poses",
-      "left wristwatch and brass compass are present, correctly positioned and consistent",
-      "front, three-quarter, profile and rear views are acceptable",
-      "the same rig passes a motion test without mesh clipping or broken deformation"
+      "same finished face and hair across front, three-quarter, profile and rear",
+      "specified jacket, charcoal shirt, utility trousers and hiking boots with credible tailored silhouette",
+      "backpack and straps visibly plausible",
+      "watch fixed to left wrist",
+      "same aged brass compass with star needle clearly visible and correctly held",
+      "neutral exposure and coherent materials",
+      "rig deformation checks at shoulders, elbows, hips and knees",
+      "GLB import and prop parenting validated"
     ],
     "last_inspected_artifact": {
-      "run_id": 50424222987,
-      "artifact_id": 17283317187,
-      "sha256": "e35249ada42de1e0cf6012037c7f38c7f854a943b37e04f1a3b6ce4364c86cd8",
-      "inspection": "turnaround front, three-quarter, profile and rear images visually inspected",
-      "result": "REJECTED_AS_FINAL_CHARACTER_KEEP_AS_RIGGING_PROTOTYPE",
-      "inspected_at": "2026-12-19"
+      "run_id": 50553652446,
+      "artifact_id": 17335922498,
+      "artifact_sha256": "d75abfd6a2c156bac357a2904cbbe587157ca892faf37910737922e01ad830fe",
+      "inspection": "front, three-quarter and profile PNGs visually inspected; build report/log reviewed",
+      "result": "REJECTED_NOT_FOR_EPISODE_USE",
+      "inspected_at": "2026-12-20"
     }
   },
-  "reuse_policy": "All episode shots must use this exact master character asset version after explicit visual approval. Do not generate independent replacement faces or costume variants.",
-  "last_verified": "2026-12-19",
-  "next_required_action": "Rebuild the Explorer from a proper stylized character mesh and sculpted clothing; retain the existing identity bible, but do not reuse the current blockout as a final render asset."
+  "reuse_policy": "All episode shots must use one exact master character asset after visual and deformation approval. Never generate independent replacement faces or costume variants.",
+  "last_verified": "2026-12-20",
+  "next_required_action": "Replace the current MPFB2 surface-shell approach with a properly modeled/sculpted character and tailored garments; do not promote the current candidate."
 }
