@@ -147,3 +147,39 @@ A dedicated rebuild issue was opened: [#3 — Rebuild Explorer master character]
 - Second experiment only if the first passes: Wan2.2 Animate with a controlled motion reference.
 - No 14B model, paid hosted GPU, Krea credits, or paid API is authorized by this plan.
 - Keep GitHub Actions for validation and packaging; do not run large video diffusion models in standard GitHub-hosted runners.
+
+
+## Egyptian voice licensing and CPU route — 2026-12-19
+
+### Edge TTS is audition-only
+- The `edge-tts` Python package is an independent client for Microsoft's Edge Read Aloud service; its software license does not grant rights to Microsoft's hosted speech service or output.
+- Microsoft Q&A guidance distinguishes the GPL client from the proprietary backend and does not establish free commercial-output permission. Do not publish or monetize Edge-TTS audio unless Microsoft provides written authorization for this exact use.
+- Keep the existing Edge-TTS path only as a convenience audition route. It must never set `commercial_use_cleared=true`.
+
+Sources:
+- https://github.com/rany2/edge-tts
+- https://learn.microsoft.com/en-ie/answers/questions/2088770/are-opensource-edge-tts-free-for-commercial-use
+- https://learn.microsoft.com/en-us/answers/questions/6053926/where-can-i-obtain-written-licensing-clarification
+
+### Preferred free CPU candidate: tiny-voca-neural Egyptian code-switching
+- Model: https://huggingface.co/oddadmix/tiny-voca-neural-egyptian-code-switching
+- Model card declares Apache-2.0 for weights and Python code, a 5.73M-parameter model (~23MB), trained from scratch, with a male Cairene voice `arzcs_male`; published benchmark says approximately 92x real-time on one CPU thread.
+- It bundles a Cairene espeak-ng fork under GPL-3.0. Preserve that source and its notices if redistributing the software bundle.
+- The model card reports synthetic training speech and a 121-hour dataset. Pin the exact model revision at download time and preserve the model/dataset cards and checksums with the audition artifact.
+- This is the strongest current low-cost candidate for a monetized project, but do not automatically mark commercial rights cleared. Review the exact dataset provenance, model card revision, Apache-2.0 notice, GPL-3.0 phonemizer obligations, and generated-output terms before publication.
+
+### VoiceTut-TTS remains a quality comparator, not yet the commercial default
+- https://huggingface.co/mohammedaly22/VoiceTut-TTS
+- The model card declares Apache-2.0 and advertises 19 Egyptian voices, but it is fine-tuned from OmniVoice. The upstream OmniVoice model card states its pretrained checkpoint is CC-BY-NC due to training-data constraints; code and checkpoint terms are not interchangeable.
+- Do not assume the fine-tuned weights erase upstream restrictions. Obtain explicit clarification from the model author before monetized use.
+
+### Current implementation
+- `scripts/tiny_voca_main_episode_audition.py` creates seven scene WAVs and leaves `voice_review.json` at `NEEDS_REVIEW`.
+- `colab/tiny_voca_egyptian_voice_lab.ipynb` provides the free CPU audition route.
+- `.github/workflows/main-voice-tiny-voca.yml` builds the Cairene phonemizer, pins the model revision and publishes an audition-only artifact.
+- Neither route changes commercial-rights approval or the final episode release gate.
+
+Sources:
+- https://huggingface.co/oddadmix/tiny-voca-neural-egyptian-code-switching
+- https://huggingface.co/mohammedaly22/VoiceTut-TTS
+- https://huggingface.co/k2-fsa/OmniVoice
