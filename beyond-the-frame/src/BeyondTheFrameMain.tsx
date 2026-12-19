@@ -26,9 +26,17 @@ const SceneCaption: React.FC<{ scene: Scene; durationFrames: number }> = ({
   durationFrames,
 }) => {
   const frame = useCurrentFrame();
+  const captionFrames = Math.min(8 * episode.fps, durationFrames);
+  const captionStart = Math.floor((durationFrames - captionFrames) / 2);
+  const fadeFrames = Math.min(12, Math.floor(captionFrames / 4));
   const opacity = interpolate(
     frame,
-    [0, 12, durationFrames - 18, durationFrames],
+    [
+      captionStart,
+      captionStart + fadeFrames,
+      captionStart + captionFrames - fadeFrames,
+      captionStart + captionFrames,
+    ],
     [0, 1, 1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
