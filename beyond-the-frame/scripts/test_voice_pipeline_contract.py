@@ -51,6 +51,9 @@ def main():
     assert main_episode["release_gate"]["require_approved_character"]
     assert main_episode["release_gate"]["require_all_scene_footage"]
     assert main_episode["release_gate"]["require_approved_voice"]
+    media_validator = (ROOT / "production" / "validate_episode.py").read_text(encoding="utf-8")
+    assert "1920,1080,30" in media_validator
+    assert "main episode requires seven screenplay scenes" in media_validator
     builder = (ROOT / "scripts" / "build_shot_manifests.py").read_text(encoding="utf-8")
     assert "STILL_REVIEWED" in builder and "CLIP_REVIEWED" in builder
     assert "missing_checks_fail_closed" in builder
