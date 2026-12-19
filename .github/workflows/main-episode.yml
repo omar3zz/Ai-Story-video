@@ -99,6 +99,7 @@ jobs:
             beyond-the-frame/production/subtitles/episode-001-main/subtitle_manifest.json
             beyond-the-frame/production/subtitles/episode-001-main/review.json
             beyond-the-frame/production/subtitles/episode-001-main/README.md
+            beyond-the-frame/episodes/episode-001-main-subtitles.json
           if-no-files-found: error
           retention-days: 30
       - name: Publish final main episode artifact
@@ -112,6 +113,7 @@ jobs:
             beyond-the-frame/public/episode-001-main/subtitles.ar.srt
             beyond-the-frame/public/episode-001-main/subtitles.en.srt
             beyond-the-frame/production/subtitles/episode-001-main/subtitle_manifest.json
+            beyond-the-frame/episodes/episode-001-main-subtitles.json
           if-no-files-found: error
           retention-days: 30
       - name: Write honest production summary
