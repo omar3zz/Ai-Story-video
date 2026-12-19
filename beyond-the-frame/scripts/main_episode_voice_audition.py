@@ -18,6 +18,15 @@ async def synthesize(text,target,rate,pitch):
     )
     await communicate.save(str(target))
 
+async def synthesize_scene(scene,tmp):
+    semaphore=asyncio.Semaphore(3)
+    async def one(index,line):
+        async with semaphore:
+            print(f"  {scene['id']} line {index}/{len(scene['lines'])}: {line['role']}",flush=True)
+            mp3=tmp/f"{scene['id']}-{index:02d}.mp3"
+            await synthesize(line["text"],mp3,line["rate"],line["pitch"])
+    await asyncio.gather(*(one(index,line) for index,line in enumerate(scene["lines"],1)))
+
 def run(command):
     subprocess.run(command,check=True)
 
@@ -38,11 +47,10 @@ def main():
         for scene in spec["scenes"]:
             print(f"Generating {scene['id']} ({len(scene['lines'])} dialogue lines)...",flush=True)
             parts=[]; line_manifest=[]
+            asyncio.run(synthesize_scene(scene,tmp))
             for index,line in enumerate(scene["lines"],1):
-                print(f"  {scene['id']} line {index}/{len(scene['lines'])}: {line['role']}",flush=True)
                 mp3=tmp/f"{scene['id']}-{index:02d}.mp3"
                 wav=tmp/f"{scene['id']}-{index:02d}.wav"
-                asyncio.run(synthesize(line["text"],mp3,line["rate"],line["pitch"]))
                 run([ffmpeg,"-y","-i",str(mp3),"-ar","48000","-ac","2","-c:a","pcm_s16le",str(wav)])
                 parts.append(wav)
                 line_manifest.append({"line":index,"role":line["role"],"text":line["text"],"rate":line["rate"],"pitch":line["pitch"]})
