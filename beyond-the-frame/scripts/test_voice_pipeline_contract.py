@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Static contract tests for voice audition and episode release handoffs."""
+import copy
+import importlib.util
 import json
 from pathlib import Path
 
@@ -96,6 +98,23 @@ def main():
     assert 'ap.add_argument("--reset"' in builder
     assert "manifest.get(\"release_status\") != \"BLOCKED\"" not in builder
     assert 'release == "APPROVED"' in builder
+    builder_spec = importlib.util.spec_from_file_location("shot_manifest_builder", ROOT / "scripts" / "build_shot_manifests.py")
+    shot_builder = importlib.util.module_from_spec(builder_spec)
+    builder_spec.loader.exec_module(shot_builder)
+    expected_main = shot_builder.build()["episode-001-main"]
+    actual_main = json.loads((ROOT / "production" / "shots" / "episode-001-main.json").read_text(encoding="utf-8"))
+    hero_manifest = json.loads((ROOT / "production" / "HERO_ASSET_MANIFEST.json").read_text(encoding="utf-8"))
+    assert shot_builder.structural_errors(actual_main, expected_main) == []
+    reviewed_main = copy.deepcopy(actual_main)
+    for shot in reviewed_main["shots"]:
+        shot["production_status"] = "APPROVED"
+        shot["still"].update({"status":"APPROVED","decision":"APPROVED","reviewer":"QA reviewer"})
+        shot["clip"]["status"] = "APPROVED"
+        shot["review"].update({"status":"APPROVED","reviewer":"QA reviewer"})
+    assert shot_builder.structural_errors(reviewed_main, expected_main) == []
+    assert shot_builder.validate(reviewed_main, hero_manifest) == []
+    reviewed_main["release_status"] = "APPROVED"
+    assert any("canonical character is unapproved" in error for error in shot_builder.validate(reviewed_main, hero_manifest))
     print("VOICE PIPELINE + SHORT + MAIN EPISODE + STILL-FIRST SHOT CONTRACT: PASS")
 
 if __name__ == "__main__":
