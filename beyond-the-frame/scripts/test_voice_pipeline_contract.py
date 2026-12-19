@@ -51,6 +51,10 @@ def main():
     assert main_episode["release_gate"]["require_approved_character"]
     assert main_episode["release_gate"]["require_all_scene_footage"]
     assert main_episode["release_gate"]["require_approved_voice"]
+    main_preflight = (ROOT / "scripts" / "main_episode_preflight.py").read_text(encoding="utf-8")
+    assert "main episode shot manifest is not APPROVED" in main_preflight
+    assert "commercial-use rights are not evidenced" in main_preflight
+    assert "still image has not passed named human review" in main_preflight
     media_validator = (ROOT / "production" / "validate_episode.py").read_text(encoding="utf-8")
     assert "1920,1080,30" in media_validator
     assert "main episode requires seven screenplay scenes" in media_validator
