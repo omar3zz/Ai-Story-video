@@ -41,7 +41,8 @@ def main():
             if sid not in SCENE_TONES: raise SystemExit(f"No original ambience profile for {sid}")
             duration=float(scene["duration_seconds"])
             drone_hz,noise_high,noise_low=SCENE_TONES[sid]
-            noise=f"anoisesrc=color=pink:amplitude=0.055:sample_rate={SAMPLE_RATE}:duration={duration:.3f}"
+            seed=index*1729
+            noise=f"anoisesrc=color=pink:amplitude=0.055:sample_rate={SAMPLE_RATE}:duration={duration:.3f}:seed={seed}"
             drone=f"sine=frequency={drone_hz}:sample_rate={SAMPLE_RATE}:duration={duration:.3f}"
             filters=(
                 f"[0:a]highpass=f=42,lowpass=f={noise_high},volume=0.20,"
