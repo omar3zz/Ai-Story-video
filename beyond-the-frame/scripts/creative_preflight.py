@@ -112,8 +112,8 @@ def main():
         if not str(review.get("reviewer", "")).strip():
             errors.append("voice review must identify the human reviewer")
         speaker = review.get("selected_speaker")
-        if speaker not in ("Mohammed", "Ahmed"):
-            errors.append("voice review must select Mohammed or Ahmed")
+        if speaker not in ("Mohammed", "Ahmed", "Shakir"):
+            errors.append("voice review must select Mohammed, Ahmed, or Shakir")
         else:
             total_voice_seconds = 0.0
             for index in range(1, 9):
