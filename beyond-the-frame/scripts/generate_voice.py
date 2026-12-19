@@ -31,8 +31,8 @@ def main():
     if review.get("status") != "APPROVED" or not str(review.get("reviewer", "")).strip():
         raise SystemExit("Voice review is not explicitly approved by a named human reviewer.")
     speaker = review.get("selected_speaker")
-    if speaker not in ("Mohammed", "Ahmed"):
-        raise SystemExit("Select one reviewed speaker: Mohammed or Ahmed.")
+    if speaker not in ("Mohammed", "Ahmed", "Shakir"):
+        raise SystemExit("Select one reviewed speaker: Mohammed, Ahmed, or Shakir.")
 
     with tempfile.TemporaryDirectory(prefix="btf-voice-") as tmp:
         tmpdir = Path(tmp)
