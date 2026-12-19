@@ -1,0 +1,82 @@
+{
+  "review_id": "BTF-VOICE-TECH-REVIEW-2026-12-20",
+  "asset": "TinyVoca_Male seven-scene Egyptian Arabic audition",
+  "source_run_id": 50551495940,
+  "artifact_id": 17334779363,
+  "model": "oddadmix/tiny-voca-neural-egyptian-code-switching",
+  "model_revision": "608ae27657690b44f18559a44f68b743e7c5604e",
+  "speaker": "arzcs_male",
+  "status": "TECHNICAL_QA_ONLY_NOT_APPROVED",
+  "objective_checks": {
+    "all_seven_wav_files_present": true,
+    "normalized_sample_rate_hz": 48000,
+    "channels": 2,
+    "clipped_sample_percentage_all_scenes": 0,
+    "summed_audio_duration_seconds": 128.41,
+    "planned_scene_runtime_seconds": 235,
+    "voice_duration_as_percentage_of_scene_runtime": 54.64,
+    "note": "Remaining scene time may be intentional visual/sound-design space; listen and pacing review still required."
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "duration_seconds": 15.66,
+      "peak_dbfs": -10.49,
+      "rms_dbfs": -29.04,
+      "active_50ms_windows_pct": 62.6
+    },
+    {
+      "id": "scene-02",
+      "duration_seconds": 16.74,
+      "peak_dbfs": -10.93,
+      "rms_dbfs": -31.65,
+      "active_50ms_windows_pct": 54.8
+    },
+    {
+      "id": "scene-03",
+      "duration_seconds": 18.1,
+      "peak_dbfs": -11.16,
+      "rms_dbfs": -29.7,
+      "active_50ms_windows_pct": 56.4
+    },
+    {
+      "id": "scene-04",
+      "duration_seconds": 19.81,
+      "peak_dbfs": -11.54,
+      "rms_dbfs": -30.26,
+      "active_50ms_windows_pct": 60.6
+    },
+    {
+      "id": "scene-05",
+      "duration_seconds": 23.09,
+      "peak_dbfs": -11.51,
+      "rms_dbfs": -30.97,
+      "active_50ms_windows_pct": 54.9
+    },
+    {
+      "id": "scene-06",
+      "duration_seconds": 20.69,
+      "peak_dbfs": -9.6,
+      "rms_dbfs": -30.42,
+      "active_50ms_windows_pct": 54
+    },
+    {
+      "id": "scene-07",
+      "duration_seconds": 14.32,
+      "peak_dbfs": -12.82,
+      "rms_dbfs": -30.78,
+      "active_50ms_windows_pct": 58
+    }
+  ],
+  "outstanding": [
+    "Human listening review for natural Egyptian delivery, pronunciation, emotional performance and artifacts",
+    "Verify model and dataset provenance and commercial-output rights",
+    "Review bundled Cairene espeak fork GPL-3.0 obligations",
+    "Record reviewer, exact WAV hashes and per-scene approved takes"
+  ],
+  "approval": {
+    "approved": false,
+    "commercial_use_cleared": false,
+    "reason": "Objective signal checks cannot establish naturalness or usage rights."
+  }
+}
