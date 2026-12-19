@@ -86,6 +86,28 @@ def main():
     audio=ROOT/"public"/episode.get("audio_file","")
     if not audio.is_file() or audio.stat().st_size<100_000:
         errors.append("main episode narration mix is missing from public/"+episode.get("audio_file",""))
+    subtitle_dir=ROOT/"production"/"subtitles"/"episode-001-main"
+    subtitle_review_path=subtitle_dir/"review.json"
+    subtitle_manifest_path=subtitle_dir/"subtitle_manifest.json"
+    if not subtitle_review_path.is_file() or not subtitle_manifest_path.is_file():
+        errors.append("bilingual subtitle review record or generated subtitle manifest is missing")
+    else:
+        subtitle_review=read(subtitle_review_path)
+        subtitle_manifest=read(subtitle_manifest_path)
+        if subtitle_review.get("status")!="APPROVED" or not str(subtitle_review.get("reviewer","")).strip():
+            errors.append("Arabic/English subtitles have not passed named human review")
+        for lang in ("ar","en"):
+            track=subtitle_manifest.get("tracks",{}).get(lang,{})
+            srt=ROOT/track.get("path","")
+            if not srt.is_file():
+                errors.append(f"{lang} subtitle SRT file is missing")
+                continue
+            actual_hash=hashlib.sha256(srt.read_bytes()).hexdigest()
+            if not track.get("sha256") or actual_hash!=track["sha256"]:
+                errors.append(f"{lang} subtitle SRT SHA-256 does not match its manifest")
+            approved=subtitle_review.get("tracks",{}).get(lang,{})
+            if approved.get("sha256")!=actual_hash:
+                errors.append(f"{lang} subtitle review does not approve this exact SRT version")
     if errors:
         print("MAIN EPISODE PREFLIGHT: BLOCKED")
         for error in errors: print("- "+error)
