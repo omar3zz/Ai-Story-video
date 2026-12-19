@@ -111,7 +111,7 @@ def main():
             review["notes"]=notes
     else:
         review={"status":"NEEDS_REVIEW","reviewer":"","reviewed_at":"","tracks":{},"notes":notes}
-    review_path.write_text(json.dumps(review,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    review_path.write_text(json.dumps(review,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     manifest={
         "episode_id":episode["episode_id"],"runtime_seconds":expected,
         "status":"GENERATED_NEEDS_HUMAN_REVIEW","source":source,
