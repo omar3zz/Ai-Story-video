@@ -12,7 +12,7 @@
       "run_id": 50424222987,
       "artifact_id": 17283317187,
       "artifact_name": "beyond-frame-dressed-hero-candidate",
-      "status": "weight-transferred procedural wardrobe blockout; not final sculpted clothing; not visually or motion approved",
+      "status": "visual inspection failed: base mesh and procedural wardrobe blockout only; retain as rigging prototype, not episode character",
       "sha256": "e35249ada42de1e0cf6012037c7f38c7f854a943b37e04f1a3b6ce4364c86cd8",
       "expires_at": "2027-01-02T01:19:46Z",
       "run_url": "https://github.com/omar3zz/Ai-Story-video/actions/runs/50424222987",
@@ -37,7 +37,7 @@
     "approved": false,
     "reviewer": null,
     "reviewed_at": null,
-    "reason": "The MPFB2 base rig and procedural wardrobe are still candidates. The latest weight-transfer build and its actual turnaround images have not yet passed visual and deformation inspection.",
+    "reason": "Visual inspection of artifact 17283317187 turnaround images failed. The render shows a pale base human mesh with rudimentary blockout geometry rather than the locked cinematic Explorer: the jacket/trousers/boots are not convincingly formed garments, the backpack/straps are crude protruding blocks, the hair reads as a dark cap rather than dense tousled black hair, and the face/skin/materials do not match the intended finished character. No motion/deformation review was performed. Keep this artifact as a rigging prototype only; do not use it in episode shots.",
     "required_checks": [
       "face geometry, hair, stubble and skin tone match the approved identity reference",
       "jacket, trousers, boots and backpack have acceptable silhouette and materials",
@@ -45,8 +45,17 @@
       "left wristwatch and brass compass are present, correctly positioned and consistent",
       "front, three-quarter, profile and rear views are acceptable",
       "the same rig passes a motion test without mesh clipping or broken deformation"
-    ]
+    ],
+    "last_inspected_artifact": {
+      "run_id": 50424222987,
+      "artifact_id": 17283317187,
+      "sha256": "e35249ada42de1e0cf6012037c7f38c7f854a943b37e04f1a3b6ce4364c86cd8",
+      "inspection": "turnaround front, three-quarter, profile and rear images visually inspected",
+      "result": "REJECTED_AS_FINAL_CHARACTER_KEEP_AS_RIGGING_PROTOTYPE",
+      "inspected_at": "2026-12-19"
+    }
   },
   "reuse_policy": "All episode shots must use this exact master character asset version after explicit visual approval. Do not generate independent replacement faces or costume variants.",
-  "last_verified": "2026-12-19"
+  "last_verified": "2026-12-19",
+  "next_required_action": "Rebuild the Explorer from a proper stylized character mesh and sculpted clothing; retain the existing identity bible, but do not reuse the current blockout as a final render asset."
 }
