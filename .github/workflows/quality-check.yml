@@ -52,6 +52,9 @@ jobs:
       - name: Validate episode JSON
         run: python -m json.tool beyond-the-frame/episodes/episode-001.json > /dev/null
 
+      - name: Test bilingual subtitle timing and manifest integrity
+        run: python beyond-the-frame/tests/test_subtitle_builder.py
+
       - name: Test Egyptian voice pipeline handoff
         run: python beyond-the-frame/scripts/test_voice_pipeline_contract.py
 
