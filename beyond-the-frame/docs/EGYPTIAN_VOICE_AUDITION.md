@@ -42,6 +42,8 @@ The narration is a draft; the writer/editor may revise it after a timing pass. D
 
 ## Review file
 
-Create voice_review.json after audition with status NEEDS_REVIEW, selected_speaker null, selected_speed 1.0, and notes asking the reviewer to listen on phone speakers and headphones and reject metallic, flat, clipped or mispronounced takes.
+Create voice_review.json after audition with status NEEDS_REVIEW, selected_speaker null, selected_speed 1.0, reviewer empty, and notes asking the reviewer to listen on phone speakers and headphones and reject metallic, flat, clipped or mispronounced takes.
+
+After the audition is reviewed, copy only the selected speaker's eight WAV takes into `production/voice/episode-001/<Speaker>/` and place the review file at `production/voice/episode-001/voice_review.json`. Set status to APPROVED, selected_speaker to Mohammed or Ahmed, and reviewer to the name/role of the person who listened. Do not approve a voice based only on a generated manifest. Each take must fit its corresponding storyboard slot; CI blocks any line that would be clipped or run into the next caption.
 
 Only set status to APPROVED after the chosen voice has been auditioned end-to-end. This review is an explicit quality gate, not a fake automated score.
