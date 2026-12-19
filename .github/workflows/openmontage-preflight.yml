@@ -47,7 +47,7 @@ jobs:
 
       - name: Install Remotion dependencies
         working-directory: beyond-the-frame
-        run: npm ci --no-audit --no-fund
+        run: npm install --no-audit --no-fund
 
       - name: Type-check the real-footage composition
         working-directory: beyond-the-frame
