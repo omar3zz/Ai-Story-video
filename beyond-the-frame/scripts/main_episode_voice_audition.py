@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Create an Egyptian Arabic main-episode voice audition, never an approved master."""
+from __future__ import annotations
+import argparse, asyncio, json, shutil, subprocess, tempfile
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+SPEC=ROOT/"episodes"/"episode-001-main-voice-script.json"
+VOICE_ROOT=ROOT/"production"/"voice"/"episode-001-main"
+VOICE="ar-EG-ShakirNeural"
+SPEAKER="Shakir"
+
+async def synthesize(text,target,rate,pitch):
+    import edge_tts
+    await edge_tts.Communicate(text=text,voice=VOICE,rate=rate,pitch=pitch).save(str(target))
+
+def run(command):
+    subprocess.run(command,check=True)
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--out-root",default=str(VOICE_ROOT))
+    args=ap.parse_args()
+    try: import edge_tts
+    except ImportError: raise SystemExit("Install edge-tts with: pip install edge-tts")
+    ffmpeg=shutil.which("ffmpeg")
+    if not ffmpeg: raise SystemExit("FFmpeg is required")
+    spec=json.loads(SPEC.read_text(encoding="utf-8"))
+    out=Path(args.out_root); speaker_dir=out/SPEAKER
+    speaker_dir.mkdir(parents=True,exist_ok=True)
+    manifest={"status":"AUDITION_ONLY","provider":spec["voice_provider"],"voice":VOICE,"locale":"ar-EG","scenes":[],"rights_notice":spec["notes"]}
+    with tempfile.TemporaryDirectory(prefix="btf-voice-audition-") as tmp:
+        tmp=Path(tmp)
+        for scene in spec["scenes"]:
+            parts=[]; line_manifest=[]
+            for index,line in enumerate(scene["lines"],1):
+                mp3=tmp/f"{scene['id']}-{index:02d}.mp3"
+                wav=tmp/f"{scene['id']}-{index:02d}.wav"
+                asyncio.run(synthesize(line["text"],mp3,line["rate"],line["pitch"]))
+                run([ffmpeg,"-y","-i",str(mp3),"-ar","48000","-ac","2","-c:a","pcm_s16le",str(wav)])
+                parts.append(wav)
+                line_manifest.append({"line":index,"role":line["role"],"text":line["text"],"rate":line["rate"],"pitch":line["pitch"]})
+                if index<len(scene["lines"]):
+                    pause=tmp/f"{scene['id']}-pause-{index:02d}.wav"
+                    run([ffmpeg,"-y","-f","lavfi","-i","anullsrc=channel_layout=stereo:sample_rate=48000","-t","0.22","-c:a","pcm_s16le",str(pause)])
+                    parts.append(pause)
+            listing=tmp/f"{scene['id']}-concat.txt"
+            listing.write_text("".join("file '"+str(p)+"'\n" for p in parts),encoding="utf-8")
+            target=speaker_dir/(scene["id"]+".wav")
+            run([ffmpeg,"-y","-f","concat","-safe","0","-i",str(listing),"-ar","48000","-ac","2","-c:a","pcm_s16le",str(target)])
+            probe=subprocess.run([ffmpeg,"-i",str(target),"-f","null","-"],capture_output=True,text=True)
+            if probe.returncode: raise SystemExit("Audio validation failed for "+scene["id"])
+            manifest["scenes"].append({"id":scene["id"],"duration_seconds":scene["duration_seconds"],"wav":str(target),"bytes":target.stat().st_size,"lines":line_manifest})
+    (out/"audition_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
+    review={"status":"NEEDS_REVIEW","selected_speaker":SPEAKER,"reviewer":"","usage_rights":{"commercial_use_cleared":False,"evidence":""},"notes":"Listen to all seven scene files. This is an audition only; do not publish until voice performance and the full provider terms are reviewed and rights are evidenced."}
+    (out/"voice_review.json").write_text(json.dumps(review,ensure_ascii=False,indent=2),encoding="utf-8")
+    print("Created seven main-episode audition WAVs. Review remains NEEDS_REVIEW; commercial rights are NOT cleared.")
+
+if __name__=="__main__": main()
