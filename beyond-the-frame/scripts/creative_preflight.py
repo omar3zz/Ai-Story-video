@@ -115,6 +115,9 @@ def main():
             errors.append("voice review status must be APPROVED after listening to the full audition")
         if not str(review.get("reviewer", "")).strip():
             errors.append("voice review must identify the human reviewer")
+        rights = review.get("usage_rights", {})
+        if rights.get("commercial_use_cleared") is not True or not str(rights.get("evidence", "")).strip():
+            errors.append("voice commercial-use rights are not explicitly cleared with evidence")
         speaker = review.get("selected_speaker")
         if speaker not in ("Mohammed", "Ahmed", "Shakir", "CairoTTS_mohamed", "CairoTTS_ahmed", "CairoTTS_ali", "CairoTTS_omar", "CairoTTS_youssef", "CairoTTS_mostafa", "CairoTTS_karim", "CairoTTS_hassan", "CairoTTS_tarek", "CairoTTS_yehia"):
             errors.append("voice review must select a supported reviewed VoiceTut, Shakir, or Cairo-TTS speaker")
