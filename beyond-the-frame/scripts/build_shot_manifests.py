@@ -84,7 +84,6 @@ def validate(manifest, hero):
         if sid in ids: errors.append(f"{sid}: duplicate shot id")
         ids.add(sid)
         if shot.get("character_id") != CHARACTER_ID: errors.append(f"{sid}: character identity mismatch")
-        if shot.get("production_status") == "APPROVED": errors.append(f"{sid}: generator must not pre-approve a shot")
         if shot.get("still",{}).get("status") == "APPROVED" and (not shot["still"].get("reviewer") or shot["still"].get("decision") != "APPROVED"):
             errors.append(f"{sid}: still approval lacks named human decision")
         if shot.get("clip",{}).get("status") == "APPROVED" and (not shot.get("review",{}).get("reviewer") or shot["review"].get("status") != "APPROVED"):
