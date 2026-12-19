@@ -40,6 +40,19 @@ def main():
     if (data.get("format", {}).get("width"), data.get("format", {}).get("height")) != (1080, 1920):
         errors.append("episode target must be 1080x1920")
 
+    hero_manifest_path = ROOT / "production" / "HERO_ASSET_MANIFEST.json"
+    if not hero_manifest_path.is_file():
+        errors.append("canonical hero asset manifest is missing")
+    else:
+        hero_manifest = json.loads(hero_manifest_path.read_text(encoding="utf-8"))
+        approval = hero_manifest.get("visual_approval", {})
+        if hero_manifest.get("asset_status") != "APPROVED_FOR_EPISODE_USE":
+            errors.append("Explorer master asset is still a candidate, not approved for episode use")
+        if approval.get("approved") is not True or not str(approval.get("reviewer", "")).strip():
+            errors.append("Explorer master asset has not passed named visual and deformation review")
+        if not hero_manifest.get("canonical_artifact"):
+            errors.append("approved canonical Explorer artifact is not recorded")
+
     intake_path = INCOMING / "manifest.json"
     intake = {}
     if not intake_path.is_file():
