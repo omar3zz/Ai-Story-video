@@ -112,8 +112,8 @@ def main():
         if not str(review.get("reviewer", "")).strip():
             errors.append("voice review must identify the human reviewer")
         speaker = review.get("selected_speaker")
-        if speaker not in ("Mohammed", "Ahmed", "Shakir"):
-            errors.append("voice review must select Mohammed, Ahmed, or Shakir")
+        if speaker not in ("Mohammed", "Ahmed", "Shakir", "CairoTTS_mohamed", "CairoTTS_ahmed", "CairoTTS_ali", "CairoTTS_omar", "CairoTTS_youssef", "CairoTTS_mostafa", "CairoTTS_karim", "CairoTTS_hassan", "CairoTTS_tarek", "CairoTTS_yehia"):
+            errors.append("voice review must select a supported reviewed VoiceTut, Shakir, or Cairo-TTS speaker")
         else:
             total_voice_seconds = 0.0
             for index in range(1, 9):
