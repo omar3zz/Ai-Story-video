@@ -8,6 +8,17 @@
   "canonical_artifact": null,
   "candidate_artifacts": [
     {
+      "workflow": "Build Beyond the Frame Dressed Hero Candidate",
+      "run_id": 50424222987,
+      "artifact_id": 17283317187,
+      "artifact_name": "beyond-frame-dressed-hero-candidate",
+      "status": "weight-transferred procedural wardrobe blockout; not final sculpted clothing; not visually or motion approved",
+      "sha256": "e35249ada42de1e0cf6012037c7f38c7f854a943b37e04f1a3b6ce4364c86cd8",
+      "expires_at": "2027-01-02T01:19:46Z",
+      "run_url": "https://github.com/omar3zz/Ai-Story-video/actions/runs/50424222987",
+      "artifact_url": "https://github.com/omar3zz/Ai-Story-video/actions/runs/50424222987/artifacts/17283317187"
+    },
+    {
       "workflow": "Build Beyond the Frame MPFB2 Hero Base Rig Prototype",
       "run_id": 49832565742,
       "artifact_name": "beyond-frame-mpfb2-hero-base-rig-prototype",
