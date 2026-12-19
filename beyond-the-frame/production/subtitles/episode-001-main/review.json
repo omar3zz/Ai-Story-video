@@ -1,0 +1,7 @@
+{
+  "status": "NEEDS_REVIEW",
+  "reviewer": "",
+  "reviewed_at": "",
+  "tracks": {},
+  "notes": "Review Arabic RTL rendering, English wording, line breaks, readability and placement against scene cuts. These are scene-summary captions, not verbatim dialogue subtitles."
+}
