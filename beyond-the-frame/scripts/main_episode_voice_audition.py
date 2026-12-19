@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create an Egyptian Arabic main-episode voice audition, never an approved master."""
 from __future__ import annotations
-import argparse, asyncio, json, shutil, subprocess, tempfile, wave
+import argparse, asyncio, hashlib, json, shutil, subprocess, tempfile, wave
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -85,9 +85,9 @@ def main():
                 wav_reference=str(target.relative_to(ROOT))
             except ValueError:
                 wav_reference=str(target)
-            manifest["scenes"].append({"id":scene["id"],"duration_seconds":scene["duration_seconds"],"actual_duration_seconds":round(duration,3),"wav":wav_reference,"bytes":target.stat().st_size,"lines":line_manifest})
+            manifest["scenes"].append({"id":scene["id"],"duration_seconds":scene["duration_seconds"],"actual_duration_seconds":round(duration,3),"wav":wav_reference,"bytes":target.stat().st_size,"sha256":hashlib.sha256(target.read_bytes()).hexdigest(),"lines":line_manifest})
     (out/"audition_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
-    review={"status":"NEEDS_REVIEW","selected_speaker":SPEAKER,"reviewer":"","usage_rights":{"commercial_use_cleared":False,"evidence":""},"notes":"Listen to all seven scene files. This is an audition only; do not publish until voice performance and the full provider terms are reviewed and rights are evidenced."}
+    review={"status":"NEEDS_REVIEW","selected_speaker":SPEAKER,"reviewer":"","reviewed_at":"","approved_takes":{},"usage_rights":{"commercial_use_cleared":False,"evidence":""},"notes":"Listen to all seven scene files. This is an audition only; do not publish until voice performance and the full provider terms are reviewed and rights are evidenced."}
     (out/"voice_review.json").write_text(json.dumps(review,ensure_ascii=False,indent=2),encoding="utf-8")
     print("Created seven main-episode audition WAVs. Review remains NEEDS_REVIEW; commercial rights are NOT cleared.")
 
