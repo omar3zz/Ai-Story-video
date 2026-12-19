@@ -75,6 +75,7 @@ def main() -> None:
         "status": "NEEDS_REVIEW",
         "selected_speaker": None,
         "selected_speed": args.speed,
+        "reviewer": "",
         "notes": "Listen to all takes; reject metallic, flat, clipped or mispronounced speech.",
     }
     (out / "voice_review.json").write_text(
