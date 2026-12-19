@@ -59,6 +59,16 @@ def main():
     media_validator = (ROOT / "production" / "validate_episode.py").read_text(encoding="utf-8")
     assert "1920,1080,30" in media_validator
     assert "main episode requires seven screenplay scenes" in media_validator
+    main_audition = (ROOT / "scripts" / "main_episode_voice_audition.py").read_text(encoding="utf-8")
+    voice_spec = json.loads((ROOT / "episodes" / "episode-001-main-voice-script.json").read_text(encoding="utf-8"))
+    assert len(voice_spec["scenes"]) == 7
+    assert all(scene["lines"] for scene in voice_spec["scenes"])
+    assert "NEEDS_REVIEW" in main_audition and "commercial_use_cleared" in main_audition
+    assert "ar-EG-ShakirNeural" in main_audition
+    main_notebook = json.loads((ROOT / "colab" / "main_episode_egyptian_voice_lab.ipynb").read_text(encoding="utf-8"))
+    main_notebook_text = "\\n".join("".join(cell.get("source", [])) for cell in main_notebook.get("cells", []))
+    assert "main_episode_voice_audition.py" in main_notebook_text
+    assert "Hugging Face" in main_notebook_text
     main_voice = (ROOT / "scripts" / "assemble_main_voice.py").read_text(encoding="utf-8")
     assert 'episode-001-main' in main_voice
     assert "commercial_use_cleared" in main_voice and 'review.get("status")!="APPROVED"' in main_voice
