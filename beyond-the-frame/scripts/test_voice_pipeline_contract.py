@@ -57,6 +57,10 @@ def main():
     assert "gap_seconds=max(0.0,slot_duration-duration)" in main_assembler
     assert "Main narration mix duration" in main_assembler
     assert '"-t","0.35"' not in main_assembler
+    soundscape = (ROOT / "scripts" / "build_main_soundscape.py").read_text(encoding="utf-8")
+    assert "SCENE_TONES" in soundscape and "final-mix.mp3" in soundscape
+    assert "Final sound design mix is" in soundscape or "FINAL SOUND DESIGN MIX READY" in soundscape
+    assert episode["audio_file"] == "episode-001-main/final-mix.mp3"
     main_preflight = (ROOT / "scripts" / "main_episode_preflight.py").read_text(encoding="utf-8")
     assert 'episode-001-main' in main_preflight and 'voice_review.json' in main_preflight
     assert "main episode shot manifest is not APPROVED" in main_preflight
