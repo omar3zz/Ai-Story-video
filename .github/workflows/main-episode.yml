@@ -56,10 +56,15 @@ jobs:
         if: steps.voice.outputs.ready == 'true'
         working-directory: beyond-the-frame
         run: python scripts/assemble_main_voice.py
-      - name: Build original procedural ambience and final full-length audio mix
-        if: success() && steps.voice.outputs.ready == 'true'
+      - name: Build and validate original procedural ambience
+        if: success()
         working-directory: beyond-the-frame
-        run: python scripts/build_main_soundscape.py
+        run: |
+          if [ "${{ steps.voice.outputs.ready }}" = "true" ]; then
+            python scripts/build_main_soundscape.py
+          else
+            python scripts/build_main_soundscape.py --ambience-only
+          fi
       - name: Generate bilingual subtitle tracks and hash manifest
         id: subtitles
         working-directory: beyond-the-frame
@@ -104,6 +109,7 @@ jobs:
             beyond-the-frame/production/subtitles/episode-001-main/subtitle_manifest.json
             beyond-the-frame/production/subtitles/episode-001-main/review.json
             beyond-the-frame/production/subtitles/episode-001-main/README.md
+            beyond-the-frame/public/episode-001-main/ambient-bed.wav
             beyond-the-frame/episodes/episode-001-main-subtitles.json
           if-no-files-found: error
           retention-days: 30
