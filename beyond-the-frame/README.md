@@ -1,32 +1,53 @@
 # Beyond the Frame — ما وراء اللقطة
 
-A Remotion production project for the first vertical episode, **مفتاح الزمن الضائع**.
+A Remotion assembly project for Episode 01, **مفتاح الزمن الضائع**.
 
-## Production target
-- 1080×1920, 30 fps, 30 seconds (900 frames).
-- Egyptian Arabic narration, sentence-timed captions, cinematic sound design.
-- Final footage must be real animated character/environment shots, not a slideshow or procedural motion-graphic substitute.
+## Locked episode target
+- 1080×1920 portrait, 30 fps, exactly 30 seconds.
+- Egyptian Arabic narration with English subtitles.
+- Eight story beats from `episodes/episode-001.json`.
+- The same approved Explorer character, compass and wardrobe throughout.
 
-## Current state
-- Story and shot timing are standardized in `episodes/episode-001.json` and `episodes/EP001_LOST_TIME_KEY_STORYBOARD.md`.
-- The Remotion composition is an animatic / timing prototype only. It is not the final film.
-- The reusable hero identity is specified in `production/CHARACTER_IDENTITY_BIBLE.md`; the 3D master still requires a successful build, visual inspection, rig test and approval.
-- Voice audition is separate from CPU-based GitHub Actions. Do not accept a synthetic voice without listening to the full Egyptian Arabic performance.
-- The final render gate remains closed until the character, scene assets, voice, captions, audio mix and full MP4 decode all pass.
+## What the pipeline does
+1. Validates eight exported portrait clips against the intake manifest.
+2. Requires every selected take to be explicitly marked approved after visual review.
+3. Requires eight Egyptian Arabic VoiceTut-TTS audition takes and a named human reviewer to approve the chosen speaker.
+4. Assembles only those approved voice takes; it does not silently generate or substitute a different narrator.
+5. Uses Remotion to cut the actual source clips, add bilingual captions and attach the approved narration.
+6. Runs FFprobe and a full FFmpeg decode check before publishing the final MP4 artifact.
+
+The old procedural motion-graphic composition has been removed from the release path. The current composition expects real shot footage and approved narration; it must not be mistaken for a finished film when those inputs are absent.
+
+## Footage intake
+Export eight 9:16 clips from the chosen video-generation service and place them in:
+
+`production/incoming/meta-ai/episode-001/`
+
+Required files: `shot-01.mp4` through `shot-08.mp4`.
+
+Update the adjacent `manifest.json` with each shot's prompt, generation timestamp, duration, selected take and review decision. Set the manifest status to `approved_for_production` only after all eight clips have been reviewed for character continuity, motion quality, story relevance and technical integrity. Do not mark unreviewed or placeholder footage approved.
+
+## Voice intake
+Run the audition described in `docs/EGYPTIAN_VOICE_AUDITION.md`. Place the eight reviewed WAV takes under:
+
+`production/voice/episode-001/Mohammed/` or `production/voice/episode-001/Ahmed/`
+
+Add `production/voice/episode-001/voice_review.json` with:
+- `status: "APPROVED"` only after listening to the complete selected performance;
+- `selected_speaker: "Mohammed"` or `"Ahmed"`;
+- a non-empty `reviewer` field identifying the person who listened.
+
+The workflow intentionally blocks if any clip or voice take is missing or unapproved.
 
 ## Run locally
 ```bash
 npm install
-npm run dev
-```
-
-## Render the animatic
-```bash
+npm run check
 npm run render:episode1
 ```
-Output: `out/episode-001.mp4`.
 
-This command renders the current animatic only. It must not be labeled or published as the finished animated episode.
+## Current character status
+The MPFB2 base human and rig are a technical prototype. The dressed candidate is a procedural wardrobe/prop blockout and remains unapproved. It is not yet the final sculpted Explorer, and the rigged garments still require deformation and visual review. Do not use the candidate as the canonical episode character until the turnaround and motion tests pass.
 
-## License and assets
-Project source is MIT. Remotion and all external models, fonts, audio, character assets and plugins retain their own licenses. Review each asset's license before commercial use. Never commit API keys or private credentials.
+## License and production boundary
+Remotion and Blender are used as local/open-source production tools. Meta AI currently has a manual export/import handoff in this repository; no direct Meta account API is assumed. Do not store passwords, session cookies or browser tokens in GitHub. Do not trigger paid generation services or bypass service plan limits. Check licenses for every external model, font, sound and generated asset before commercial publication.
