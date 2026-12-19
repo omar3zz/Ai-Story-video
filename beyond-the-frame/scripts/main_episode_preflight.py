@@ -8,8 +8,8 @@ ROOT=Path(__file__).resolve().parents[1]
 EPISODE=ROOT/"episodes"/"episode-001-main.json"
 SHOTS=ROOT/"production"/"shots"/"episode-001-main.json"
 HERO=ROOT/"production"/"HERO_ASSET_MANIFEST.json"
-VOICE_REVIEW=ROOT/"production"/"voice"/"episode-001"/"voice_review.json"
-VOICE_DIR=ROOT/"production"/"voice"/"episode-001"
+VOICE_REVIEW=ROOT/"production"/"voice"/"episode-001-main"/"voice_review.json"
+VOICE_DIR=ROOT/"production"/"voice"/"episode-001-main"
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
