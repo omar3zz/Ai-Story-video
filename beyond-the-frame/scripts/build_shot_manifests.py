@@ -42,8 +42,8 @@ def build():
                 "character_asset_status":"CANDIDATE_NOT_APPROVED","reference_asset_sha256":None,
                 "prompt":prompt,
                 "generation":{"provider":None,"model":None,"workflow_version":None,"seed":None,"generated_at":None,"attempts":0,"max_attempts":2},
-                "still":{"path":None,"sha256":None,"status":"PLANNED","reviewer":None,"reviewed_at":None,"decision":"PENDING","checks":{"identity":"UNCHECKED","wardrobe":"UNCHECKED","props":"UNCHECKED","composition":"UNCHECKED","anatomy":"UNCHECKED"}},
-                "clip":{"path":None,"sha256":None,"status":"PLANNED","duration_seconds":None,"width":None,"height":None,"fps":None},
+                "still":{"path":f"production/stills/{episode_id}/{shot_id}.png","sha256":None,"status":"PLANNED","reviewer":None,"reviewed_at":None,"decision":"PENDING","checks":{"identity":"UNCHECKED","wardrobe":"UNCHECKED","props":"UNCHECKED","composition":"UNCHECKED","anatomy":"UNCHECKED"}},
+                "clip":{"path":f"production/footage/{episode_id}/{shot_id}.mp4","sha256":None,"status":"PLANNED","duration_seconds":None,"width":None,"height":None,"fps":None},
                 "review":{"status":"PENDING","reviewer":None,"reviewed_at":None,"notes":""},
                 "production_status":"PLANNED"
             })
