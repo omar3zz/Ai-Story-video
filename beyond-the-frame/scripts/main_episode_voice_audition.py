@@ -81,7 +81,11 @@ def main():
                 raise SystemExit("Invalid audio for "+scene["id"]+": "+str(exc))
             if duration>float(scene["duration_seconds"])+0.25:
                 raise SystemExit("%s voice is %.2fs but scene slot is %.2fs. Shorten or retime the lines before audition export."%(scene["id"],duration,scene["duration_seconds"]))
-            manifest["scenes"].append({"id":scene["id"],"duration_seconds":scene["duration_seconds"],"actual_duration_seconds":round(duration,3),"wav":str(target),"bytes":target.stat().st_size,"lines":line_manifest})
+            try:
+                wav_reference=str(target.relative_to(ROOT))
+            except ValueError:
+                wav_reference=str(target)
+            manifest["scenes"].append({"id":scene["id"],"duration_seconds":scene["duration_seconds"],"actual_duration_seconds":round(duration,3),"wav":wav_reference,"bytes":target.stat().st_size,"lines":line_manifest})
     (out/"audition_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
     review={"status":"NEEDS_REVIEW","selected_speaker":SPEAKER,"reviewer":"","usage_rights":{"commercial_use_cleared":False,"evidence":""},"notes":"Listen to all seven scene files. This is an audition only; do not publish until voice performance and the full provider terms are reviewed and rights are evidenced."}
     (out/"voice_review.json").write_text(json.dumps(review,ensure_ascii=False,indent=2),encoding="utf-8")
