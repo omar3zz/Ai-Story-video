@@ -1,5 +1,6 @@
 import bpy, os, json, math
 from mathutils import Vector
+from mathutils.kdtree import KDTree
 OUT=os.environ.get("BTF_OUT","artifacts/hero-mpfb2")
 bpy.ops.wm.open_mainfile(filepath=os.path.join(OUT,"BTF_Explorer_BASE_RIG_PROTOTYPE.blend"))
 human=bpy.data.objects.get("BTF_Explorer_BaseMesh"); rig=bpy.data.objects.get("BTF_Explorer_Rig")
@@ -48,6 +49,47 @@ ball("BTF Compass Glass",(p[0],p[1]-.012,p[2]),(w*.052,.008,h*.023),glass)
 cube("BTF Compass Needle",(p[0],p[1]-.02,p[2]),(w*.012,.004,h*.032),brass)
 for o in bpy.context.scene.objects:
  if o.name.startswith("BTF ") and o.parent is None: o.parent=rig
+
+# Transfer the MPFB2 body's nearest-surface vertex weights to wardrobe meshes.
+# This gives the fitted blockout a real deformation path instead of merely
+# parenting rigid geometry to the armature. It remains a candidate, not approval.
+tree=KDTree(len(human.data.vertices))
+for vertex in human.data.vertices:
+ tree.insert(human.matrix_world @ vertex.co, vertex.index)
+tree.balance()
+weight_report={}
+deform_prefixes=(
+ "BTF Hair Crown", "BTF Tailored Travel Jacket", "BTF Raised Jacket Collar",
+ "BTF Jacket Front Seam", "BTF Tailored Sleeve", "BTF Utility Trouser",
+ "BTF Hiking Boot", "BTF Backpack Strap"
+)
+for obj in bpy.context.scene.objects:
+ if not obj.name.startswith(deform_prefixes) or obj.type!="MESH":
+  continue
+ group_map={}
+ weighted_vertices=0
+ for vertex in obj.data.vertices:
+  world_position=obj.matrix_world @ vertex.co
+  _co, source_index, _distance=tree.find(world_position)
+  source_vertex=human.data.vertices[source_index]
+  assigned=False
+  for assignment in source_vertex.groups:
+   source_group=human.vertex_groups[assignment.group]
+   target_group=group_map.get(source_group.name)
+   if target_group is None:
+    target_group=obj.vertex_groups.get(source_group.name) or obj.vertex_groups.new(name=source_group.name)
+    group_map[source_group.name]=target_group
+   target_group.add([vertex.index], assignment.weight, "REPLACE")
+   assigned=True
+  if assigned: weighted_vertices+=1
+ modifier=obj.modifiers.new("BTF MPFB2 Weight-Transferred Deform","ARMATURE")
+ modifier.object=rig
+ modifier.use_deform_preserve_volume=True
+ ratio=weighted_vertices/max(1,len(obj.data.vertices))
+ weight_report[obj.name]={"weighted_vertices":weighted_vertices,"total_vertices":len(obj.data.vertices),"coverage":round(ratio,3),"groups":len(group_map)}
+ if ratio<0.8:
+  raise RuntimeError("Insufficient transferred rig weights for %s: %.1f%%"%(obj.name,ratio*100))
+
 blend=os.path.join(OUT,"BTF_Explorer_BASE_RIG_PROTOTYPE.blend"); bpy.ops.wm.save_as_mainfile(filepath=blend)
 bpy.ops.object.select_all(action="DESELECT")
 for n in made: bpy.data.objects[n].select_set(True)
@@ -65,6 +107,6 @@ target=Vector((cx,cy,(lo+hi)/2)); cam=scene.camera; os.makedirs(os.path.join(OUT
 for name,a in [("front",0),("three_quarter",.61),("profile",math.pi/2),("rear",math.pi)]:
  cam.location=(cx+math.sin(a)*h*2.6,cy-math.cos(a)*h*2.6,target.z+h*.08); cam.rotation_euler=(target-Vector(cam.location)).to_track_quat("-Z","Y").to_euler()
  scene.render.filepath=os.path.join(OUT,"turnaround",name+".png"); bpy.ops.render.render(write_still=True)
-report={"status":"WARDROBE_BLOCKOUT_CREATED_NOT_SKINNED","approval":"NOT_APPROVED_FOR_EPISODE_USE","objects":made,"limitations":["proportion-refined procedural wardrobe candidate; not final sculpted garments","wardrobe and props are parented to the rig but do not yet have deformation weights", "needs weight transfer, deformation tests, visual review and approval"]}
+report={"status":"WARDROBE_BLOCKOUT_CREATED_NOT_SKINNED","approval":"NOT_APPROVED_FOR_EPISODE_USE","objects":made,"skin_weight_transfer":weight_report,"limitations":["proportion-refined procedural wardrobe candidate; not final sculpted garments","nearest-surface weight transfer is a first-pass bind and must pass pose/deformation review","props still require correct bone attachment and hand interaction","needs visual review and approval"]}
 json.dump(report,open(os.path.join(OUT,"dressed-build-report.json"),"w"),indent=2)
 print("BTF_DRESSED_BUILD="+json.dumps(report))
