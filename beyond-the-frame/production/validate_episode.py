@@ -29,7 +29,7 @@ def main():
         fail("at least four story beats are required")
     previous_end, ids = 0.0, set()
     for i, beat in enumerate(beats, 1):
-        for key in ("id", "time", "purpose", "narration", "shot", "camera", "sound"):
+        for key in ("id", "time", "purpose", "narration", "narration_en", "shot", "camera", "sound"):
             if key not in beat:
                 fail("beat %d missing %s" % (i, key))
         if beat["id"] in ids:
@@ -43,8 +43,8 @@ def main():
             fail("beat %s has invalid time range" % beat["id"])
         if start < previous_end - 0.001:
             fail("beat %s overlaps previous beat" % beat["id"])
-        if not str(beat["narration"]).strip() or not str(beat["shot"]).strip() or not str(beat["camera"]).strip():
-            fail("beat %s lacks narration or visual direction" % beat["id"])
+        if not str(beat["narration"]).strip() or not str(beat["narration_en"]).strip() or not str(beat["shot"]).strip() or not str(beat["camera"]).strip():
+            fail("beat %s lacks Arabic narration, English subtitles or visual direction" % beat["id"])
         previous_end = end
     target = float(fmt.get("target_duration_seconds", previous_end))
     if abs(previous_end - target) > 0.05:
