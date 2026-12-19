@@ -61,6 +61,15 @@ jobs:
             echo "Audition manifest lacks seven portable SHA-256-bound takes; refusing import."
             exit 0
           fi
+          while IFS= read -r entry; do
+            wav_path="$(jq -r '.wav' <<<"$entry")"
+            expected_sha="$(jq -r '.sha256' <<<"$entry")"
+            wav_file="$tmp_dir/$wav_path"
+            if [ ! -s "$wav_file" ] || [ "$(sha256sum "$wav_file" | awk '{print $1}')" != "$expected_sha" ]; then
+              echo "Audition WAV missing or SHA-256 mismatch: $wav_path; refusing import."
+              exit 0
+            fi
+          done < <(jq -c '.scenes[]' "$artifact_voice/audition_manifest.json")
           dest="beyond-the-frame/production/voice/episode-001-main"
           mkdir -p "$dest"
           cp -a "$artifact_voice/TinyVoca_Male" "$dest/"
