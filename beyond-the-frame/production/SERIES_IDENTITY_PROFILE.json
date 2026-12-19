@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "series": {
+    "id": "BEYOND-THE-FRAME",
+    "title_ar": "ما وراء اللقطة",
+    "title_en": "Beyond the Frame"
+  },
+  "character": {
+    "id": "BTF-EXPLORER-2069",
+    "canonical_label": "THE EXPLORER",
+    "display_name_ar": "المستكشف",
+    "identity_version": "1.0.0-candidate",
+    "status": "REFERENCE_LOCKED_AS_SPEC_NOT_VISUAL_ASSET",
+    "source_of_truth": "beyond-the-frame/production/EXPLORER_VISUAL_REFERENCE_V1.md",
+    "visual_master_manifest": "beyond-the-frame/production/HERO_ASSET_MANIFEST.json",
+    "invariant_features": [
+      "adult male; medium warm olive skin; dark brown eyes; dense tousled black hair; short neat dark stubble",
+      "dark brown-charcoal rugged travel jacket with raised collar; charcoal shirt; dark olive utility trousers; dark hiking boots",
+      "dark expedition backpack with consistent straps; simple watch on left wrist",
+      "same aged round brass compass with star-shaped needle; fixed scale, design and patina"
+    ],
+    "prohibited_variants": [
+      "glasses",
+      "hat",
+      "hoodie",
+      "cloak",
+      "alternate outfit",
+      "different face",
+      "different hairline",
+      "watch on right wrist",
+      "missing or redesigned compass"
+    ],
+    "approval": {
+      "approved": false,
+      "required": true,
+      "reason": "No canonical rendered character asset has passed human visual and deformation review."
+    }
+  },
+  "voice": {
+    "profile_id": "BTF-EG-VOICE-001",
+    "language": "ar-EG",
+    "provider": "edge-tts",
+    "voice_id": "ar-EG-ShakirNeural",
+    "voice_label": "Shakir Neural — Egyptian Arabic",
+    "use": "single consistent voice identity for narrator, Explorer and statue; role-specific rate/pitch adjustments only",
+    "status": "AUDITION_ONLY_NOT_APPROVED",
+    "commercial_use_cleared": false,
+    "source_script": "beyond-the-frame/episodes/episode-001-main-voice-script.json",
+    "approval": {
+      "approved": false,
+      "reviewer": null,
+      "reviewed_at": null,
+      "rights_evidence": null
+    }
+  },
+  "workflow_policy": {
+    "apply_to_every_episode": true,
+    "require_exact_character_id": true,
+    "require_approved_character_asset_sha256": true,
+    "require_voice_profile_id": true,
+    "require_human_voice_and_rights_approval": true,
+    "reject_unapproved_assets": true
+  }
+}
