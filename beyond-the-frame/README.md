@@ -2,53 +2,38 @@
 
 A Remotion assembly project for Episode 01, **مفتاح الزمن الضائع**.
 
-## Locked episode target
-- 1080×1920 portrait, 30 fps, exactly 30 seconds.
-- Egyptian Arabic narration with English subtitles.
-- Eight story beats from `episodes/episode-001.json`.
-- The same approved Explorer character, compass and wardrobe throughout.
+## Episode formats
+- Short teaser: 1080×1920 portrait, 30 fps, 30 seconds, eight beats.
+- Main YouTube episode: 1920×1080 landscape, 30 fps, 235 seconds, seven scenes.
+- Both formats use Egyptian Arabic audio and bilingual Arabic/English captions.
+- The canonical Explorer character must remain visually consistent across every shot.
 
-## What the pipeline does
-1. Validates eight exported portrait clips against the intake manifest.
-2. Requires the canonical Explorer master asset to be visually and deformation-approved by a named reviewer.
-3. Requires every selected take to be explicitly marked approved after visual review.
-4. Requires eight Egyptian Arabic VoiceTut-TTS audition takes and a named human reviewer to approve the chosen speaker.
-5. Assembles only those approved voice takes; it does not silently generate or substitute a different narrator.
-6. Uses Remotion to cut the actual source clips, add bilingual captions and attach the approved narration.
-6. Runs FFprobe and a full FFmpeg decode check before publishing the final MP4 artifact.
+## Voice audition — fixed route
+Open the no-token Colab lab:
 
-The old procedural motion-graphic composition has been removed from the release path. The current composition expects real shot footage and approved narration; it must not be mistaken for a finished film when those inputs are absent.
+https://colab.research.google.com/github/omar3zz/Ai-Story-video/blob/beyond-the-frame/beyond-the-frame/colab/egyptian_voice_lab.ipynb
 
-## Footage intake
-Export eight 9:16 clips from the chosen video-generation service and place them in:
+The lab uses `edge-tts` with `ar-EG-ShakirNeural` to audition eight teaser lines. It does not require Hugging Face login or a token. Generated audio is audition-only and remains `NEEDS_REVIEW`.
 
-`production/incoming/meta-ai/episode-001/`
+**Commercial rights are a separate gate.** Free Edge TTS access does not establish monetization rights. The release pipeline now requires `usage_rights.commercial_use_cleared: true` and non-empty evidence in `voice_review.json`. For monetized publication, use an original recording you own or a model/service whose complete terms explicitly allow the intended use.
 
-Required files: `shot-01.mp4` through `shot-08.mp4`.
+VoiceTut-TTS is an optional research comparison, not the default production voice. Its fine-tune card and its OmniVoice/audio-tokenizer dependencies have different license terms; the current GGUF card identifies non-commercial restrictions in the base dependency chain. Do not use that stack for monetized production without complete clearance.
 
-Update the adjacent `manifest.json` with each shot's prompt, generation timestamp, duration, selected take and review decision. Set the manifest status to `approved_for_production` only after all eight clips have been reviewed for character continuity, motion quality, story relevance and technical integrity. Do not mark unreviewed or placeholder footage approved.
+## Release pipeline
+1. Validate the episode JSON and timing.
+2. Require a visually and motion-approved canonical Explorer asset.
+3. Require all eight actual teaser clips (or seven main-episode clips), with timestamps and human review.
+4. Require eight human-reviewed WAV takes and explicit commercial-use rights evidence.
+5. Assemble the approved narration, render with Remotion, and validate the complete MP4 with FFprobe/FFmpeg.
 
-## Voice intake
-Run the audition described in `docs/EGYPTIAN_VOICE_AUDITION.md`. Place the eight reviewed WAV takes under:
-
-`production/voice/episode-001/Mohammed/` or `production/voice/episode-001/Ahmed/`
-
-Add `production/voice/episode-001/voice_review.json` with:
-- `status: "APPROVED"` only after listening to the complete selected performance;
-- `selected_speaker: "Mohammed"` or `"Ahmed"`;
-- a non-empty `reviewer` field identifying the person who listened.
-
-The workflow intentionally blocks if any clip or voice take is missing or unapproved.
+Missing assets are reported as BLOCKED; no placeholder footage or synthetic approval is generated.
 
 ## Run locally
 ```bash
 npm install
 npm run check
 npm run render:episode1
+npm run render:episode1:main
 ```
 
-## Current character status
-The MPFB2 base human and rig are a technical prototype. The dressed candidate is a procedural wardrobe/prop blockout with first-pass weight transfer and remains unapproved. It is not yet the final sculpted Explorer, and the rigged garments still require deformation and visual review. Do not use the candidate as the canonical episode character until the turnaround and motion tests pass.
-
-## License and production boundary
-Remotion and Blender are used as local/open-source production tools. Meta AI currently has a manual export/import handoff in this repository; no direct Meta account API is assumed. Do not store passwords, session cookies or browser tokens in GitHub. Do not trigger paid generation services or bypass service plan limits. Check licenses for every external model, font, sound and generated asset before commercial publication.
+See `docs/EGYPTIAN_VOICE_AUDITION.md`, `production/CHARACTER_IDENTITY_BIBLE.md`, and `production/CHARACTER_LOCK.md` for production requirements.
