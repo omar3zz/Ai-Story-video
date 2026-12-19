@@ -13,6 +13,7 @@ on:
       - "beyond-the-frame/scripts/build_episode_subtitles.py"
       - "beyond-the-frame/production/subtitles/episode-001-main/**"
       - "beyond-the-frame/scripts/assemble_main_voice.py"
+      - "beyond-the-frame/scripts/build_main_soundscape.py"
       - "beyond-the-frame/scripts/main_episode_voice_audition.py"
       - "beyond-the-frame/episodes/episode-001-main-voice-script.json"
       - "beyond-the-frame/colab/main_episode_egyptian_voice_lab.ipynb"
@@ -55,6 +56,10 @@ jobs:
         if: steps.voice.outputs.ready == 'true'
         working-directory: beyond-the-frame
         run: python scripts/assemble_main_voice.py
+      - name: Build original procedural ambience and final full-length audio mix
+        if: success() && steps.voice.outputs.ready == 'true'
+        working-directory: beyond-the-frame
+        run: python scripts/build_main_soundscape.py
       - name: Generate bilingual subtitle tracks and hash manifest
         id: subtitles
         working-directory: beyond-the-frame
@@ -110,6 +115,8 @@ jobs:
           path: |
             beyond-the-frame/out/episode-001-main.mp4
             beyond-the-frame/public/episode-001-main/narration-mix.mp3
+            beyond-the-frame/public/episode-001-main/ambient-bed.wav
+            beyond-the-frame/public/episode-001-main/final-mix.mp3
             beyond-the-frame/public/episode-001-main/subtitles.ar.srt
             beyond-the-frame/public/episode-001-main/subtitles.en.srt
             beyond-the-frame/production/subtitles/episode-001-main/subtitle_manifest.json
