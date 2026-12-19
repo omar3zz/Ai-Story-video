@@ -142,3 +142,8 @@ jobs:
             echo "- A green workflow means the gate evaluation completed; it does NOT mean an MP4 was rendered."
             echo "- A final MP4 exists only if the validated artifact was uploaded in this run."
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Fail the run when release gates are blocked or validation is incomplete
+        if: always() && (steps.voice.outputs.ready != 'true' || steps.preflight.outputs.ready != 'true' || steps.validation.outcome != 'success')
+        run: |
+          echo "RELEASE BLOCKED: no validated final episode was produced. See the production summary and gate errors above."
+          exit 1
