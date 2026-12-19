@@ -96,6 +96,8 @@ def main():
     assert "missing_checks_fail_closed" in builder
     assert "max_generation_attempts" in builder
     assert "hero_approved = (" in builder
+    assert "canonical_file_valid" in builder
+    assert "hashlib.sha256(canonical_path.read_bytes()).hexdigest() == canonical_sha256" in builder
     assert '"APPROVED_FOR_EPISODE_USE" if hero_approved else "CANDIDATE_NOT_APPROVED"' in builder
     assert "def structural_errors(current, expected):" in builder
     assert "preserving all review metadata" in builder
