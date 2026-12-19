@@ -56,6 +56,7 @@ jobs:
         working-directory: beyond-the-frame
         run: python scripts/assemble_main_voice.py
       - name: Generate bilingual subtitle tracks and hash manifest
+        id: subtitles
         working-directory: beyond-the-frame
         run: python scripts/build_episode_subtitles.py
       - name: Check all seven approved scenes, character, voice, subtitles and media
@@ -87,6 +88,19 @@ jobs:
         if: steps.preflight.outputs.ready == 'true'
         working-directory: beyond-the-frame
         run: python production/validate_episode.py --episode episodes/episode-001-main.json --video out/episode-001-main.mp4 --min-duration 234.5 --max-duration 235.5
+      - name: Publish subtitle review materials even when the episode is blocked
+        if: always() && steps.subtitles.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: beyond-the-frame-episode-001-subtitle-review
+          path: |
+            beyond-the-frame/public/episode-001-main/subtitles.ar.srt
+            beyond-the-frame/public/episode-001-main/subtitles.en.srt
+            beyond-the-frame/production/subtitles/episode-001-main/subtitle_manifest.json
+            beyond-the-frame/production/subtitles/episode-001-main/review.json
+            beyond-the-frame/production/subtitles/episode-001-main/README.md
+          if-no-files-found: error
+          retention-days: 30
       - name: Publish final main episode artifact
         if: steps.validation.outcome == 'success'
         uses: actions/upload-artifact@v4
