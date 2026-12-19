@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  # Read-only: this workflow only generates a review artifact and never commits approvals.
   contents: read
 
 concurrency:
