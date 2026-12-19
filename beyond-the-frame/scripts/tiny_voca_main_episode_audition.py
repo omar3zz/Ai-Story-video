@@ -58,16 +58,26 @@ def main():
         tmp=Path(tmpdir)
         for scene in spec["scenes"]:
             print(f"Generating {scene['id']} with {len(scene['lines'])} lines...",flush=True)
-            chunks=[]; line_manifest=[]
+            chunks=[]; line_manifest=[]; line_cursor=0.0
             for index,line in enumerate(scene["lines"],1):
                 role=line["role"]
                 speed=SPEEDS.get(role,1.0)
                 print(f"  {index}/{len(scene['lines'])} {role} speed={speed}",flush=True)
                 samples=audio_array(tvn.speak(model,line["text"],VOICE,speed=speed))
+                line_duration=len(samples)/SAMPLE_RATE
                 chunks.append(samples)
+                line_manifest.append({
+                    "line":index,"role":role,"text":line["text"],
+                    "english_text":line["english_text"],"speed":speed,
+                    "start_seconds":round(line_cursor,3),
+                    "end_seconds":round(line_cursor+line_duration,3),
+                    "duration_seconds":round(line_duration,3)
+                })
+                line_cursor+=line_duration
                 if index<len(scene["lines"]):
-                    chunks.append(np.zeros(int(0.22*SAMPLE_RATE),dtype=np.float32))
-                line_manifest.append({"line":index,"role":role,"text":line["text"],"speed":speed})
+                    pause_seconds=0.22
+                    chunks.append(np.zeros(int(pause_seconds*SAMPLE_RATE),dtype=np.float32))
+                    line_cursor+=pause_seconds
             scene_audio=np.concatenate(chunks)
             raw=tmp/(scene["id"]+"-24k-mono.wav")
             normalized=SPEAKER_DIR/(scene["id"]+".wav")
