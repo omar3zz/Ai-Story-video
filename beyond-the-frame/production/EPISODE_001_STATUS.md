@@ -4,10 +4,10 @@ Updated: 2026-12-19
 
 ## Automated checks
 
-- Code/manifest quality: passed on the latest verified code commit. See [quality run](https://github.com/omar3zz/Ai-Story-video/actions/runs/50434541701).
-- Episode build/type-check workflow: passed. See [build run](https://github.com/omar3zz/Ai-Story-video/actions/runs/50434541689).
+- Code/manifest quality: passed on the latest verified code commit. See [quality run](https://github.com/omar3zz/Ai-Story-video/actions/runs/50435073982).
+- Episode build/type-check workflow: passed. See [build run](https://github.com/omar3zz/Ai-Story-video/actions/runs/50435073987).
 - Tiny-Voca Egyptian male audition: seven 48kHz stereo WAVs generated; exact SHA-256 values recorded; 30 Arabic and 30 English dialogue cues generated. See [voice audition run](https://github.com/omar3zz/Ai-Story-video/actions/runs/50434446251).
-- Main release gate: correctly blocked, not a render. See [latest main readiness run](https://github.com/omar3zz/Ai-Story-video/actions/runs/50434848828).
+- Main release gate: correctly blocked, not a render. See [latest main readiness run](https://github.com/omar3zz/Ai-Story-video/actions/runs/50435064570).
 
 ## Ready for human review
 
@@ -28,7 +28,7 @@ Updated: 2026-12-19
 
 ## Safety of the workflow
 
-- The main workflow imports only portable, SHA-bound audition WAVs.
+- The main workflow automatically imports only portable, SHA-bound audition WAVs and verifies each file hash.
 - Existing human `voice_review.json` is preserved; new audio hashes cannot inherit old approval.
 - Subtitle approval is invalidated when either SRT hash changes.
 - Shot-manifest checks preserve human review metadata and do not overwrite existing reviews by default.
