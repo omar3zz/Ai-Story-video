@@ -91,6 +91,11 @@ def main():
     assert "STILL_REVIEWED" in builder and "CLIP_REVIEWED" in builder
     assert "missing_checks_fail_closed" in builder
     assert "max_generation_attempts" in builder
+    assert "def structural_errors(current, expected):" in builder
+    assert "preserving all review metadata" in builder
+    assert 'ap.add_argument("--reset"' in builder
+    assert "manifest.get(\"release_status\") != \"BLOCKED\"" not in builder
+    assert 'release == "APPROVED"' in builder
     print("VOICE PIPELINE + SHORT + MAIN EPISODE + STILL-FIRST SHOT CONTRACT: PASS")
 
 if __name__ == "__main__":
