@@ -59,14 +59,14 @@ def main():
         output = __import__("os").environ.get("GITHUB_OUTPUT")
         if output:
             with open(output, "a", encoding="utf-8") as handle:
-                handle.write("ready=false\\n")
+                handle.write("ready=false\n")
         return 0
 
     print("CREATIVE PREFLIGHT: prerequisites present; technical render may proceed.")
     output = __import__("os").environ.get("GITHUB_OUTPUT")
     if output:
         with open(output, "a", encoding="utf-8") as handle:
-            handle.write("ready=true\\n")
+            handle.write("ready=true\n")
     return 0
 
 if __name__ == "__main__":
