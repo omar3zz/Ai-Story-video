@@ -1,0 +1,48 @@
+{
+  "policy_id": "BTF-FREE-ONLY-001",
+  "version": 1,
+  "project": "BEYOND-THE-FRAME",
+  "branch": "beyond-the-frame",
+  "paid_services_allowed": false,
+  "paid_credits_allowed": false,
+  "paid_fallback_allowed": false,
+  "external_generation_requires_verified_free_tier": true,
+  "human_approval_required": [
+    "character_visual_identity",
+    "voice_quality_and_rights",
+    "final_release"
+  ],
+  "failover_order": {
+    "character_visual": [
+      "blender_local",
+      "makehuman_or_mpFB_local",
+      "krita_or_gimp"
+    ],
+    "scenes": [
+      "blender_eevee_local",
+      "licensed_cc0_assets",
+      "local_compositing"
+    ],
+    "narration": [
+      "rights_reviewed_local_tts",
+      "user_approved_human_recording",
+      "subtitle_led_hold"
+    ],
+    "editing": [
+      "remotion_local",
+      "ffmpeg_local",
+      "kdenlive_or_shotcut"
+    ],
+    "automation": [
+      "github_actions_validation",
+      "local_resumable_scripts",
+      "colab_optional_noncritical"
+    ]
+  },
+  "rules": [
+    "Never submit a job if payment, credits, or paid entitlement may be required.",
+    "Free quotas and hosted runtimes are not guaranteed; persist checkpoints and retry later.",
+    "Do not silently substitute candidate assets for approved assets.",
+    "Do not bypass release gates."
+  ]
+}
