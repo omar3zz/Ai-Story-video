@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "episode-001-main",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "character_id": "BTF-EXPLORER-2069",
+  "source_status": "PREPRODUCTION",
+  "release_status": "BLOCKED",
+  "state_machine": [
+    "PLANNED",
+    "STILL_GENERATED",
+    "STILL_REVIEWED",
+    "CLIP_GENERATED",
+    "CLIP_REVIEWED",
+    "APPROVED"
+  ],
+  "policy": {
+    "require_canonical_character_approval": true,
+    "require_still_human_review": true,
+    "require_clip_human_review": true,
+    "require_media_probe": true,
+    "require_sha256": true,
+    "missing_checks_fail_closed": true,
+    "max_generation_attempts": 2
+  },
+  "duration_seconds": 235,
+  "shots": [
+    {
+      "id": "scene-01",
+      "kind": "main_episode",
+      "duration_seconds": 35,
+      "source_direction": "Pre-sunset desert. Wind moves the sand. The Explorer uncovers the aged brass compass; its star needle turns toward his chest. Macro detail, restrained natural sound, no music at the opening.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "Pre-sunset desert. Wind moves the sand. The Explorer uncovers the aged brass compass; its star needle turns toward his chest. Macro detail, restrained natural sound, no music at the opening.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    },
+    {
+      "id": "scene-02",
+      "kind": "main_episode",
+      "duration_seconds": 30,
+      "source_direction": "A faint cyan line runs from the compass to the Explorer's boots and reveals a buried stone circle. The light responds consistently to his movement.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "A faint cyan line runs from the compass to the Explorer's boots and reveals a buried stone circle. The light responds consistently to his movement.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    },
+    {
+      "id": "scene-03",
+      "kind": "main_episode",
+      "duration_seconds": 35,
+      "source_direction": "The engraved circle matches the compass star. Three separated stone knocks. The compass is held over the center; sand rises against gravity. Build tension with a motivated push-in.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "The engraved circle matches the compass star. Three separated stone knocks. The compass is held over the center; sand rises against gravity. Build tension with a motivated push-in.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    },
+    {
+      "id": "scene-04",
+      "kind": "main_episode",
+      "duration_seconds": 35,
+      "source_direction": "One continuous transformation from sand grains into dust in a black-stone corridor. Suspended lights turn toward the Explorer and extinguish behind him. The compass needle points backward.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "One continuous transformation from sand grains into dust in a black-stone corridor. Suspended lights turn toward the Explorer and extinguish behind him. The compass needle points backward.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    },
+    {
+      "id": "scene-05",
+      "kind": "main_episode",
+      "duration_seconds": 40,
+      "source_direction": "Slow lateral reveal of statues with the exact canonical Explorer face and wardrobe. Each statue holds a broken matching compass. Rack focus from the living Explorer to the statues. The final statue opens one eye and says: 'اتأخرت'.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "Slow lateral reveal of statues with the exact canonical Explorer face and wardrobe. Each statue holds a broken matching compass. Rack focus from the living Explorer to the statues. The final statue opens one eye and says: 'اتأخرت'.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    },
+    {
+      "id": "scene-06",
+      "kind": "main_episode",
+      "duration_seconds": 35,
+      "source_direction": "The statue remains still while its voice surrounds the Explorer. A thin cyan line outlines a massive door behind it. The compass heats in his hand and points toward the door.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "The statue remains still while its voice surrounds the Explorer. A thin cyan line outlines a massive door behind it. The compass heats in his hand and points toward the door.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    },
+    {
+      "id": "scene-07",
+      "kind": "main_episode",
+      "duration_seconds": 25,
+      "source_direction": "The door opens a narrow slit. Behind it is the same desert at night and another Explorer with his back to camera. The second voice whispers: 'لو سمعت صوتي… متصدقنيش'. The compass needle breaks. Cut to black before revealing the other face.",
+      "character_id": "BTF-EXPLORER-2069",
+      "character_asset_version": "1.0.0-candidate",
+      "character_asset_status": "CANDIDATE_NOT_APPROVED",
+      "reference_asset_sha256": null,
+      "prompt": "The door opens a narrow slit. Behind it is the same desert at night and another Explorer with his back to camera. The second voice whispers: 'لو سمعت صوتي… متصدقنيش'. The compass needle breaks. Cut to black before revealing the other face.",
+      "generation": {
+        "provider": null,
+        "model": null,
+        "workflow_version": null,
+        "seed": null,
+        "generated_at": null,
+        "attempts": 0,
+        "max_attempts": 2
+      },
+      "still": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "reviewer": null,
+        "reviewed_at": null,
+        "decision": "PENDING",
+        "checks": {
+          "identity": "UNCHECKED",
+          "wardrobe": "UNCHECKED",
+          "props": "UNCHECKED",
+          "composition": "UNCHECKED",
+          "anatomy": "UNCHECKED"
+        }
+      },
+      "clip": {
+        "path": null,
+        "sha256": null,
+        "status": "PLANNED",
+        "duration_seconds": null,
+        "width": null,
+        "height": null,
+        "fps": null
+      },
+      "review": {
+        "status": "PENDING",
+        "reviewer": null,
+        "reviewed_at": null,
+        "notes": ""
+      },
+      "production_status": "PLANNED"
+    }
+  ]
+}
