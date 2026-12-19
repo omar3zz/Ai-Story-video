@@ -52,6 +52,7 @@ def main():
     assert main_episode["release_gate"]["require_all_scene_footage"]
     assert main_episode["release_gate"]["require_approved_voice"]
     main_preflight = (ROOT / "scripts" / "main_episode_preflight.py").read_text(encoding="utf-8")
+    assert 'episode-001-main' in main_preflight and 'voice_review.json' in main_preflight
     assert "main episode shot manifest is not APPROVED" in main_preflight
     assert "commercial-use rights are not evidenced" in main_preflight
     assert "still image has not passed named human review" in main_preflight
