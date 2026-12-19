@@ -41,6 +41,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Validate canonical bilingual episode manifest
+        run: python beyond-the-frame/production/validate_episode.py --episode beyond-the-frame/episodes/episode-001.json
+
       - name: Fail closed until every real shot and voice take is approved
         id: creative
         run: python beyond-the-frame/scripts/creative_preflight.py
