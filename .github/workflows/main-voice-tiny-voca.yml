@@ -39,13 +39,14 @@ jobs:
         id: model
         run: |
           python - <<'PY'
+          import os
           from huggingface_hub import HfApi, snapshot_download
           repo_id = "oddadmix/tiny-voca-neural-egyptian-code-switching"
           revision = HfApi().model_info(repo_id).sha
           snapshot_download(repo_id=repo_id, revision=revision, local_dir="/tmp/tiny-voca")
           with open("/tmp/tiny-voca-revision.txt", "w") as f:
               f.write(revision)
-          with open("$GITHUB_ENV", "a") as f:
+          with open(os.environ["GITHUB_ENV"], "a") as f:
               f.write("TINY_VOCA_MODEL_DIR=/tmp/tiny-voca\n")
               f.write(f"TINY_VOCA_REVISION={revision}\n")
           print("Pinned model revision:", revision)
