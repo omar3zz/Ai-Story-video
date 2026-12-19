@@ -48,7 +48,8 @@
         "sand scrape",
         "metal click",
         "brief low pulse"
-      ]
+      ],
+      "narration_en": "This compass had been buried for years… but when he touched it, the needle didn't point north."
     },
     {
       "id": "B2",
@@ -63,7 +64,8 @@
       "sound": [
         "sub-bass swell",
         "granular shimmer"
-      ]
+      ],
+      "narration_en": "It turned toward him… then the ground beneath his feet began to glow."
     },
     {
       "id": "B3",
@@ -78,7 +80,8 @@
       "sound": [
         "heartbeat-like thump",
         "cloth movement"
-      ]
+      ],
+      "narration_en": "He should have run… but instead, he reached closer."
     },
     {
       "id": "B4",
@@ -93,7 +96,8 @@
       "sound": [
         "rising air suck",
         "impact into new ambience"
-      ]
+      ],
+      "narration_en": "In a second, the sand split open… and the desert vanished around him."
     },
     {
       "id": "B5",
@@ -108,7 +112,8 @@
       "sound": [
         "deep corridor reverb",
         "sparse glassy tones"
-      ]
+      ],
+      "narration_en": "He found himself in a dark corridor… and every light inside it moved as if it were watching him."
     },
     {
       "id": "B6",
@@ -123,7 +128,8 @@
       "sound": [
         "music drops",
         "single metallic tick"
-      ]
+      ],
+      "narration_en": "But what froze him in place… was that the statues on both sides looked just like him."
     },
     {
       "id": "B7",
@@ -138,7 +144,8 @@
       "sound": [
         "stone crack",
         "whisper with long reverb"
-      ]
+      ],
+      "narration_en": "The last statue opened its eye… and said: You're late."
     },
     {
       "id": "B8",
@@ -153,7 +160,8 @@
       "sound": [
         "door mechanism begins",
         "abrupt silence"
-      ]
+      ],
+      "narration_en": "Who got here before him?"
     }
   ],
   "edit_rules": {
