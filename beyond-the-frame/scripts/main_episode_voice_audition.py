@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create an Egyptian Arabic main-episode voice audition, never an approved master."""
 from __future__ import annotations
-import argparse, asyncio, json, shutil, subprocess, tempfile
+import argparse, asyncio, json, shutil, subprocess, tempfile, wave
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -48,9 +48,16 @@ def main():
             listing.write_text("".join("file '"+str(p)+"'\n" for p in parts),encoding="utf-8")
             target=speaker_dir/(scene["id"]+".wav")
             run([ffmpeg,"-y","-f","concat","-safe","0","-i",str(listing),"-ar","48000","-ac","2","-c:a","pcm_s16le",str(target)])
-            probe=subprocess.run([ffmpeg,"-i",str(target),"-f","null","-"],capture_output=True,text=True)
-            if probe.returncode: raise SystemExit("Audio validation failed for "+scene["id"])
-            manifest["scenes"].append({"id":scene["id"],"duration_seconds":scene["duration_seconds"],"wav":str(target),"bytes":target.stat().st_size,"lines":line_manifest})
+            try:
+                with wave.open(str(target),"rb") as audio:
+                    duration=audio.getnframes()/audio.getframerate()
+                    if audio.getframerate()!=48000 or audio.getnchannels()!=2:
+                        raise SystemExit("Expected stereo 48kHz WAV for "+scene["id"])
+            except wave.Error as exc:
+                raise SystemExit("Invalid audio for "+scene["id"]+": "+str(exc))
+            if duration>float(scene["duration_seconds"])+0.25:
+                raise SystemExit("%s voice is %.2fs but scene slot is %.2fs. Shorten or retime the lines before audition export."%(scene["id"],duration,scene["duration_seconds"]))
+            manifest["scenes"].append({"id":scene["id"],"duration_seconds":scene["duration_seconds"],"actual_duration_seconds":round(duration,3),"wav":str(target),"bytes":target.stat().st_size,"lines":line_manifest})
     (out/"audition_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
     review={"status":"NEEDS_REVIEW","selected_speaker":SPEAKER,"reviewer":"","usage_rights":{"commercial_use_cleared":False,"evidence":""},"notes":"Listen to all seven scene files. This is an audition only; do not publish until voice performance and the full provider terms are reviewed and rights are evidenced."}
     (out/"voice_review.json").write_text(json.dumps(review,ensure_ascii=False,indent=2),encoding="utf-8")
