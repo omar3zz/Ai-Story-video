@@ -1,0 +1,7 @@
+{
+  "status": "NEEDS_REVIEW",
+  "reviewer": "",
+  "reviewed_at": "",
+  "tracks": {},
+  "notes": "Review Arabic RTL rendering, English wording, line breaks, timing against final dialogue and scene cuts. Approval must reference exact SRT SHA-256 values."
+}
