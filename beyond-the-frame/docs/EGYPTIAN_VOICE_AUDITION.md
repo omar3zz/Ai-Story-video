@@ -52,3 +52,32 @@ Official references:
 5. Keep `voice_review.json` at `NEEDS_REVIEW` until the complete audition and rights evidence are reviewed by a named human reviewer.
 
 The production assembler accepts only seven reviewed WAVs under `production/voice/episode-001-main/TinyVoca_Male/` (or another selected speaker folder), a named reviewer, and evidence of commercial-use clearance. It normalizes the final mix and checks each take against its scene duration.
+
+
+## Hash-bound voice review
+
+The main voice assembler now requires a named reviewer, review date, and the exact SHA-256 of every approved WAV take. A sample review structure is:
+
+```json
+{
+  "status": "APPROVED",
+  "selected_speaker": "TinyVoca_Male",
+  "reviewer": "actual reviewer",
+  "reviewed_at": "YYYY-MM-DD",
+  "approved_takes": {
+    "scene-01": { "sha256": "exact scene-01 WAV hash" },
+    "scene-02": { "sha256": "exact scene-02 WAV hash" },
+    "scene-03": { "sha256": "exact scene-03 WAV hash" },
+    "scene-04": { "sha256": "exact scene-04 WAV hash" },
+    "scene-05": { "sha256": "exact scene-05 WAV hash" },
+    "scene-06": { "sha256": "exact scene-06 WAV hash" },
+    "scene-07": { "sha256": "exact scene-07 WAV hash" }
+  },
+  "usage_rights": {
+    "commercial_use_cleared": false,
+    "evidence": ""
+  }
+}
+```
+
+The GitHub workflow imports only audition WAVs and their manifest. It preserves any existing `voice_review.json`; a changed WAV hash invalidates the old approval. Audio-quality approval and commercial-use clearance are separate decisions. Never set `commercial_use_cleared` to true without evidence.
