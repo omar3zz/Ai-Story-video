@@ -39,3 +39,14 @@ Official references:
 - https://github.com/MohammedAly22/VoiceTuT-TTS
 - https://huggingface.co/mohammedaly22/VoiceTut-TTS
 - https://huggingface.co/mohammedaly22/VoiceTut-TTS-GGUF
+
+## Main episode route — seven scenes, full Egyptian dialogue
+
+The main episode has its own separate audition lab and voice script; it is not the 30-second teaser notebook.
+
+Open the main-episode Colab lab:
+https://colab.research.google.com/github/omar3zz/Ai-Story-video/blob/beyond-the-frame/beyond-the-frame/colab/main_episode_egyptian_voice_lab.ipynb
+
+It generates seven scene WAV files from `episodes/episode-001-main-voice-script.json`. Narrator, Explorer, statue and whisper cues use one Egyptian male voice with restrained rate/pitch variation for audition. The result is intentionally marked `AUDITION_ONLY`; `voice_review.json` remains `NEEDS_REVIEW` and commercial-use rights remain false until independently evidenced.
+
+The main episode assembler expects the seven reviewed scene WAVs under `production/voice/episode-001-main/Shakir/`, plus a named reviewer and evidence of rights clearance. It checks each scene's duration against its edit slot and verifies stereo 48kHz WAV format before assembly.
