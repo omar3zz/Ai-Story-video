@@ -59,6 +59,14 @@ def main():
     media_validator = (ROOT / "production" / "validate_episode.py").read_text(encoding="utf-8")
     assert "1920,1080,30" in media_validator
     assert "main episode requires seven screenplay scenes" in media_validator
+    main_voice = (ROOT / "scripts" / "assemble_main_voice.py").read_text(encoding="utf-8")
+    assert 'episode-001-main' in main_voice
+    assert "commercial_use_cleared" in main_voice and 'review.get("status")!="APPROVED"' in main_voice
+    assert 'scene["id"]+".wav"' in main_voice
+    main_workflow = (ROOT.parent / ".github" / "workflows" / "main-episode.yml").read_text(encoding="utf-8")
+    assert "BeyondTheFrameMain" not in main_workflow or "render:episode1:main" in main_workflow
+    assert "render:episode1:main" in main_workflow
+    assert "No placeholder footage is staged or rendered" in main_workflow
     builder = (ROOT / "scripts" / "build_shot_manifests.py").read_text(encoding="utf-8")
     assert "STILL_REVIEWED" in builder and "CLIP_REVIEWED" in builder
     assert "missing_checks_fail_closed" in builder
