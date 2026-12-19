@@ -1,0 +1,94 @@
+name: Beyond the Frame — Tiny-Voca Egyptian Voice Audition
+run-name: Generate CPU Egyptian male voice audition (not approved)
+
+on:
+  push:
+    branches: [beyond-the-frame]
+    paths:
+      - ".github/workflows/main-voice-tiny-voca.yml"
+      - "beyond-the-frame/scripts/tiny_voca_main_episode_audition.py"
+      - "beyond-the-frame/episodes/episode-001-main-voice-script.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: beyond-frame-tiny-voca-audition
+  cancel-in-progress: true
+
+jobs:
+  audition:
+    name: Build Cairene phonemizer and generate seven audition WAVs
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU runtime and build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake build-essential ffmpeg
+          python -m pip install --disable-pip-version-check numpy soundfile huggingface_hub
+          python -m pip install --disable-pip-version-check torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Download and pin the public Tiny-Voca model revision
+        id: model
+        run: |
+          python - <<'PY'
+          from huggingface_hub import HfApi, snapshot_download
+          repo_id = "oddadmix/tiny-voca-neural-egyptian-code-switching"
+          revision = HfApi().model_info(repo_id).sha
+          snapshot_download(repo_id=repo_id, revision=revision, local_dir="/tmp/tiny-voca")
+          with open("/tmp/tiny-voca-revision.txt", "w") as f:
+              f.write(revision)
+          with open("$GITHUB_ENV", "a") as f:
+              f.write("TINY_VOCA_MODEL_DIR=/tmp/tiny-voca\n")
+              f.write(f"TINY_VOCA_REVISION={revision}\n")
+          print("Pinned model revision:", revision)
+          PY
+      - name: Build the bundled Cairene espeak-ng fork
+        run: |
+          mkdir -p /tmp/tiny-voca/espeak-arz
+          tar xzf /tmp/tiny-voca/espeak-ng-arz.tar.gz -C /tmp/tiny-voca/espeak-arz
+          cmake -S /tmp/tiny-voca/espeak-arz -B /tmp/tiny-voca/espeak-arz/build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DUSE_LIBPCAUDIO=OFF -DUSE_LIBSONIC=OFF -DUSE_MBROLA=OFF
+          cmake --build /tmp/tiny-voca/espeak-arz/build -j2
+          echo "ARZ_ESPEAK_ROOT=/tmp/tiny-voca/espeak-arz/build" >> "$GITHUB_ENV"
+          echo "DIZIONE_DATA=/tmp/tiny-voca/phonemizer" >> "$GITHUB_ENV"
+      - name: Generate seven Egyptian male audition scenes
+        timeout-minutes: 12
+        working-directory: beyond-the-frame
+        run: python scripts/tiny_voca_main_episode_audition.py
+      - name: Validate WAVs and keep commercial approval closed
+        working-directory: beyond-the-frame
+        run: |
+          python - <<'PY'
+          import json, wave
+          from pathlib import Path
+          root=Path("production/voice/episode-001-main")
+          manifest=json.loads((root/"audition_manifest.json").read_text(encoding="utf-8"))
+          review=json.loads((root/"voice_review.json").read_text(encoding="utf-8"))
+          assert manifest["status"] == "AUDITION_ONLY"
+          assert manifest["model_revision"] != "UNPINNED_RUNTIME_REVISION"
+          assert review["status"] == "NEEDS_REVIEW"
+          assert review["usage_rights"]["commercial_use_cleared"] is False
+          assert len(manifest["scenes"]) == 7
+          for scene in manifest["scenes"]:
+              path=Path(scene["wav"])
+              assert path.is_file() and path.stat().st_size > 10000
+              with wave.open(str(path),"rb") as audio:
+                  assert audio.getframerate() == 48000 and audio.getnchannels() == 2
+          print("TINY-VOCA AUDITION VALID: seven 48kHz stereo WAVs; human and rights review remain pending.")
+          PY
+      - name: Upload Tiny-Voca audition package
+        uses: actions/upload-artifact@v4
+        with:
+          name: beyond-the-frame-tiny-voca-egyptian-audition
+          path: beyond-the-frame/production/voice/episode-001-main/
+          if-no-files-found: error
+          retention-days: 30
