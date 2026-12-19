@@ -41,7 +41,7 @@
         3
       ],
       "purpose": "hook",
-      "narration": "البوصلة دي كانت مدفونة من سنين… بس أول ما لمسها، الإبرة ما دارتش للشمال.",
+      "narration": "البوصلة دي مدفونة من سنين… أول ما لمسها، الإبرة أشارت له.",
       "shot": "Extreme close-up: fingers brush sand from a brass compass; the needle snaps toward the traveler, not north.",
       "camera": "macro push-in, shallow depth of field",
       "sound": [
@@ -49,7 +49,7 @@
         "metal click",
         "brief low pulse"
       ],
-      "narration_en": "This compass had been buried for years… but when he touched it, the needle didn't point north."
+      "narration_en": "This compass was buried for years… then its needle pointed at him."
     },
     {
       "id": "B2",
@@ -58,14 +58,14 @@
         7
       ],
       "purpose": "inciting discovery",
-      "narration": "دارت ناحيته هو… وبعدها الأرض تحت رجله بدأت تنوّر.",
+      "narration": "الإبرة دارت ناحيته… والأرض نورت تحت رجله.",
       "shot": "Over-shoulder medium shot: a thin cyan map-line spreads under the sand from the compass toward his boots.",
       "camera": "slow over-shoulder arc",
       "sound": [
         "sub-bass swell",
         "granular shimmer"
       ],
-      "narration_en": "It turned toward him… then the ground beneath his feet began to glow."
+      "narration_en": "The needle turned toward him… and the ground began to glow."
     },
     {
       "id": "B3",
@@ -74,14 +74,14 @@
         11
       ],
       "purpose": "decision",
-      "narration": "كان المفروض يجري… لكنه قرّب إيده أكتر.",
+      "narration": "كان لازم يهرب… لكنه قرّب.",
       "shot": "Close shot: traveler hesitates, then reaches; compass light reflects in his eye/face silhouette.",
       "camera": "controlled push-in, hold on hesitation",
       "sound": [
         "heartbeat-like thump",
         "cloth movement"
       ],
-      "narration_en": "He should have run… but instead, he reached closer."
+      "narration_en": "He should have run… but he moved closer."
     },
     {
       "id": "B4",
@@ -90,14 +90,14 @@
         15
       ],
       "purpose": "transformation",
-      "narration": "في ثانية، الرمل اتشقّ… والصحراء اختفت من حواليه.",
+      "narration": "الرمل اتشق… والصحراء اختفت.",
       "shot": "Match cut from circular compass engraving to a circular portal; sand grains lift and become corridor dust.",
       "camera": "match-shape transition with forward motion",
       "sound": [
         "rising air suck",
         "impact into new ambience"
       ],
-      "narration_en": "In a second, the sand split open… and the desert vanished around him."
+      "narration_en": "The sand split open… and the desert vanished."
     },
     {
       "id": "B5",
@@ -106,14 +106,14 @@
         20
       ],
       "purpose": "new world / escalation",
-      "narration": "لقى نفسه في ممر أسود… وكل كرة نور فيه كانت بتتحرك كأنها بتراقبه.",
+      "narration": "لقى نفسه في ممر أسود… والأنوار بتراقبه.",
       "shot": "Wide tracking shot through obsidian corridor; suspended lights turn one by one toward the traveler.",
       "camera": "low forward tracking shot",
       "sound": [
         "deep corridor reverb",
         "sparse glassy tones"
       ],
-      "narration_en": "He found himself in a dark corridor… and every light inside it moved as if it were watching him."
+      "narration_en": "He stood in a dark corridor… watched by every light."
     },
     {
       "id": "B6",
@@ -122,14 +122,14 @@
         24
       ],
       "purpose": "reveal",
-      "narration": "بس اللي جمّده مكانه… إن التماثيل على الجانبين كانت شبهه.",
+      "narration": "التماثيل كانت نسخ منه… وكل واحد ماسك بوصلة مكسورة.",
       "shot": "Reveal of repeated statues in the traveler's exact silhouette, each holding a broken compass.",
       "camera": "slow lateral reveal then rack focus",
       "sound": [
         "music drops",
         "single metallic tick"
       ],
-      "narration_en": "But what froze him in place… was that the statues on both sides looked just like him."
+      "narration_en": "The statues were copies of him… each holding a broken compass."
     },
     {
       "id": "B7",
@@ -138,14 +138,14 @@
         28
       ],
       "purpose": "cliffhanger",
-      "narration": "آخر تمثال فتح عينه… وقال له: اتأخرت.",
+      "narration": "آخر تمثال فتح عينه… وهمس: اتأخرت.",
       "shot": "Close-up on statue eye opening; cut to traveler's reaction; eye glow matches compass needle.",
       "camera": "fast motivated push-in then sharp reaction cut",
       "sound": [
         "stone crack",
         "whisper with long reverb"
       ],
-      "narration_en": "The last statue opened its eye… and said: You're late."
+      "narration_en": "The last statue opened its eye… and whispered: You're late."
     },
     {
       "id": "B8",
@@ -154,14 +154,14 @@
         30
       ],
       "purpose": "next-episode question",
-      "narration": "مين اللي وصل قبله؟",
+      "narration": "مين سبقه؟",
       "shot": "Door seam lights up behind the statue; hard cut to black before reveal.",
       "camera": "light bridge to black",
       "sound": [
         "door mechanism begins",
         "abrupt silence"
       ],
-      "narration_en": "Who got here before him?"
+      "narration_en": "Who got here first?"
     }
   ],
   "edit_rules": {
@@ -180,7 +180,7 @@
     "voice": "Natural Egyptian spoken delivery, expressive emphasis, no clipped robotic cadence; reject if pronunciation or timing fails.",
     "visual": "same traveler, compass, clothing and palette; every shot has a visible action/reveal.",
     "edit": "transitions motivated by matching action, shape, light, geography or sound.",
-    "technical": "1080x1920, 120fps, 25-35 seconds, full decode, audible dialogue, synced captions.",
+    "technical": "1080x1920, 30fps, 25-35 seconds, full decode, audible dialogue, synced captions.",
     "release": "FAIL_CLOSED unless all measurable gates pass and creative review is explicitly recorded."
   },
   "story_approval": {
