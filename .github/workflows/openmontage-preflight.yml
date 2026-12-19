@@ -14,90 +14,87 @@ permissions:
 
 concurrency:
   group: beyond-frame-episode-001
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   render-short:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Fail closed until real cinematic assets and voice review exist
-        id: creative
-        run: python beyond-the-frame/scripts/creative_preflight.py
-
-      - name: Install FFmpeg
-        if: steps.creative.outputs.ready == 'true'
+      - name: Install FFmpeg media validators
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
 
       - name: Set up Node.js
-        if: steps.creative.outputs.ready == 'true'
         uses: actions/setup-node@v4
         with:
-          node-version: "22.23.4"
+          node-version: "22"
 
       - name: Set up Python
-        if: steps.creative.outputs.ready == 'true'
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
+
+      - name: Fail closed until every real shot and voice take is approved
+        id: creative
+        run: python beyond-the-frame/scripts/creative_preflight.py
 
       - name: Install Remotion dependencies
-        if: steps.creative.outputs.ready == 'true'
         working-directory: beyond-the-frame
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
-      - name: Install free neural Arabic TTS
-        if: steps.creative.outputs.ready == 'true'
-        run: python -m pip install --disable-pip-version-check edge-tts
-
-      - name: Type-check composition
-        if: steps.creative.outputs.ready == 'true'
+      - name: Type-check the real-footage composition
         working-directory: beyond-the-frame
         run: npm run check
 
-      - name: Render animated vertical episode
-        if: steps.creative.outputs.ready == 'true'
+      - name: Stage only approved cinematic footage
+        run: |
+          mkdir -p beyond-the-frame/public/episode-001 beyond-the-frame/out
+          for n in 01 02 03 04 05 06 07 08; do
+            cp "beyond-the-frame/production/incoming/meta-ai/episode-001/shot-$n.mp4" \
+               "beyond-the-frame/public/episode-001/shot-$n.mp4"
+          done
+
+      - name: Assemble the reviewed Egyptian Arabic voice takes
         working-directory: beyond-the-frame
         run: |
-          mkdir -p out
-          npm run render:episode1
+          python scripts/generate_voice.py out/narration-mix.mp3
+          cp out/narration-mix.mp3 public/episode-001/narration-mix.mp3
+          ffprobe -v error -show_entries format=duration -of json out/narration-mix.mp3
 
-      - name: Generate expressive Egyptian Arabic narration
-        if: steps.creative.outputs.ready == 'true'
+      - name: Render the 30-second bilingual cinematic episode
+        working-directory: beyond-the-frame
+        run: npm run render:episode1
+
+      - name: Validate dimensions, frame rate, duration, audio and full decode
         working-directory: beyond-the-frame
         run: |
-          python scripts/generate_voice.py out/narration.mp3
-          ffprobe -v error -show_entries format=duration -of csv=p=0 out/narration.mp3
+          python production/validate_episode.py --episode episodes/episode-001.json --video out/episode-001.mp4 --min-duration 29.8 --max-duration 30.2
 
-      - name: Mix cinematic sound design and narration
-        if: steps.creative.outputs.ready == 'true'
-        working-directory: beyond-the-frame
-        run: |
-          ffmpeg -y -i out/episode-001.mp4 -i out/narration.mp3 \
-            -filter_complex "[1:a]highpass=f=90,lowpass=f=8500,acompressor=threshold=0.12:ratio=2.2:attack=20:release=260:makeup=2,volume=1.35[voice];anoisesrc=color=pink:sample_rate=48000:duration=30,lowpass=f=180,volume=0.10,afade=t=in:st=0:d=2,afade=t=out:st=26:d=4[rumble];sine=frequency=48:sample_rate=48000:duration=30,volume=0.025,afade=t=in:st=0:d=3,afade=t=out:st=27:d=3[drone];[rumble][drone]amix=inputs=2:duration=longest[bed];[voice][bed]amix=inputs=2:duration=first:dropout_transition=2,loudnorm=I=-16:TP=-1.5:LRA=11[a]" \
-            -map 0:v:0 -map "[a]" -c:v copy -c:a aac -b:a 192k \
-            -t 30 -movflags +faststart out/episode-001-final.mp4
-
-      - name: Validate final MP4
-        if: steps.creative.outputs.ready == 'true'
-        working-directory: beyond-the-frame
-        run: |
-          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of json out/episode-001-final.mp4
-          ffprobe -v error -show_entries format=duration -of json out/episode-001-final.mp4
-          ffmpeg -v error -i out/episode-001-final.mp4 -f null -
-
-      - name: Upload finished Short and source narration
-        if: steps.creative.outputs.ready == 'true'
+      - name: Publish final episode artifact
         uses: actions/upload-artifact@v4
         with:
-          name: beyond-the-frame-episode-001
+          name: beyond-the-frame-episode-001-final
           path: |
-            beyond-the-frame/out/episode-001-final.mp4
-            beyond-the-frame/out/narration.mp3
+            beyond-the-frame/out/episode-001.mp4
+            beyond-the-frame/out/narration-mix.mp3
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
+
+      - name: Write production summary
+        if: always()
+        run: |
+          {
+            echo "## Beyond the Frame — Episode 01"
+            echo ""
+            echo "- Composition uses approved source footage, not the old motion-graphic animatic."
+            echo "- Voice is assembled only from explicitly approved Egyptian Arabic audition takes."
+            echo "- Release requires all eight shot reviews and a named voice reviewer."
+            echo "- See the job logs for the exact validation result."
+          } >> "$GITHUB_STEP_SUMMARY"
