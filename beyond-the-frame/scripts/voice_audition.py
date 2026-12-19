@@ -9,16 +9,18 @@ import argparse
 import json
 from pathlib import Path
 
-LINES = [
-    "البوصلة دي كانت مدفونة من سنين… بس أول ما لمسها، الإبرة ما دارتش للشمال.",
-    "دارت ناحيته هو… وبعدها الأرض تحت رجله بدأت تنوّر.",
-    "كان المفروض يجري… لكنه قرّب إيده أكتر.",
-    "في ثانية، الرمل اتشقّ… والصحراء اختفت من حواليه.",
-    "لقى نفسه في ممر أسود… وكل كرة نور فيه كانت بتتحرك كأنها بتراقبه.",
-    "بس اللي جمّده مكانه… إن التماثيل على الجانبين كانت شبهه.",
-    "آخر تمثال فتح عينه… وقال له: اتأخرت.",
-    "مين اللي وصل قبله؟",
-]
+ROOT = Path(__file__).resolve().parents[1]
+EPISODE = ROOT / "episodes" / "episode-001.json"
+
+
+def load_lines() -> list[str]:
+    data = json.loads(EPISODE.read_text(encoding="utf-8"))
+    beats = sorted(data.get("beats", []), key=lambda beat: beat["time"][0])
+    lines = [str(beat.get("narration", "")).strip() for beat in beats]
+    if len(lines) != 8 or any(not line for line in lines):
+        raise SystemExit("Episode manifest must contain eight non-empty narration lines.")
+    return lines
+
 SPEAKERS = ("Mohammed", "Ahmed")
 
 def main() -> None:
@@ -39,6 +41,7 @@ def main() -> None:
         ) from exc
 
     model = VoiceTutTTS.from_pretrained("mohammedaly22/VoiceTut-TTS")
+    lines = load_lines()
     manifest = {
         "model": "mohammedaly22/VoiceTut-TTS",
         "sample_rate_hz": 24000,
@@ -50,7 +53,7 @@ def main() -> None:
     for speaker in SPEAKERS:
         speaker_dir = out / speaker
         speaker_dir.mkdir(parents=True, exist_ok=True)
-        for index, line in enumerate(LINES, start=1):
+        for index, line in enumerate(lines, start=1):
             target = speaker_dir / f"beat-{index:02d}.wav"
             model.synthesize(
                 line,
