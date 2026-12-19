@@ -9,6 +9,7 @@ import {
   useCurrentFrame,
 } from "remotion";
 import episode from "../episodes/episode-001-main.json";
+import subtitleData from "../episodes/episode-001-main-subtitles.json";
 
 type Scene = {
   id: string;
@@ -21,22 +22,33 @@ type Scene = {
 
 const scenes = episode.scenes as Scene[];
 
-const SceneCaption: React.FC<{ scene: Scene; durationFrames: number }> = ({
-  scene,
-  durationFrames,
-}) => {
+type SubtitleCue = {
+  start_seconds: number;
+  end_seconds: number;
+  arabic_text: string;
+  english_text: string;
+  scene_id: string;
+  role: string;
+};
+
+const subtitleCues = subtitleData.cues as SubtitleCue[];
+
+const SubtitleLayer: React.FC = () => {
   const frame = useCurrentFrame();
-  const captionFrames = Math.min(8 * episode.fps, durationFrames);
-  const captionStart = Math.floor((durationFrames - captionFrames) / 2);
-  const fadeFrames = Math.min(12, Math.floor(captionFrames / 4));
+  const cue = subtitleCues.find((item) => {
+    const start = Math.round(item.start_seconds * episode.fps);
+    const end = Math.round(item.end_seconds * episode.fps);
+    return frame >= start && frame < end;
+  });
+
+  if (!cue) return null;
+
+  const start = Math.round(cue.start_seconds * episode.fps);
+  const end = Math.round(cue.end_seconds * episode.fps);
+  const fadeFrames = Math.min(10, Math.floor((end - start) / 4));
   const opacity = interpolate(
     frame,
-    [
-      captionStart,
-      captionStart + fadeFrames,
-      captionStart + captionFrames - fadeFrames,
-      captionStart + captionFrames,
-    ],
+    [start, start + fadeFrames, end - fadeFrames, end],
     [0, 1, 1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
@@ -67,7 +79,7 @@ const SceneCaption: React.FC<{ scene: Scene; durationFrames: number }> = ({
           textShadow: "0 2px 8px #000",
         }}
       >
-        {scene.arabic_caption}
+        {cue.arabic_text}
       </div>
       <div
         style={{
@@ -80,7 +92,7 @@ const SceneCaption: React.FC<{ scene: Scene; durationFrames: number }> = ({
           textShadow: "0 2px 8px #000",
         }}
       >
-        {scene.english_caption}
+        {cue.english_text}
       </div>
     </div>
   );
@@ -138,7 +150,6 @@ const MainSceneLayer: React.FC<{ scene: Scene }> = ({ scene }) => {
       >
         EPISODE 01 · {scene.id.toUpperCase()}
       </div>
-      <SceneCaption scene={scene} durationFrames={durationFrames} />
     </AbsoluteFill>
   );
 };
@@ -163,6 +174,7 @@ export const BeyondTheFrameMain: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#05070b" }}>
       {sequences}
+      <SubtitleLayer />
       <Audio src={staticFile(episode.audio_file)} />
     </AbsoluteFill>
   );
