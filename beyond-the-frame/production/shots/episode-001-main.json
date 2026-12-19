@@ -49,7 +49,7 @@
         "max_attempts": 2
       },
       "still": {
-        "path": null,
+        "path": "production/stills/episode-001-main/scene-01.png",
         "sha256": null,
         "status": "PLANNED",
         "reviewer": null,
@@ -64,7 +64,7 @@
         }
       },
       "clip": {
-        "path": null,
+        "path": "production/footage/episode-001-main/scene-01.mp4",
         "sha256": null,
         "status": "PLANNED",
         "duration_seconds": null,
@@ -100,7 +100,7 @@
         "max_attempts": 2
       },
       "still": {
-        "path": null,
+        "path": "production/stills/episode-001-main/scene-02.png",
         "sha256": null,
         "status": "PLANNED",
         "reviewer": null,
@@ -115,7 +115,7 @@
         }
       },
       "clip": {
-        "path": null,
+        "path": "production/footage/episode-001-main/scene-02.mp4",
         "sha256": null,
         "status": "PLANNED",
         "duration_seconds": null,
@@ -151,7 +151,7 @@
         "max_attempts": 2
       },
       "still": {
-        "path": null,
+        "path": "production/stills/episode-001-main/scene-03.png",
         "sha256": null,
         "status": "PLANNED",
         "reviewer": null,
@@ -166,7 +166,7 @@
         }
       },
       "clip": {
-        "path": null,
+        "path": "production/footage/episode-001-main/scene-03.mp4",
         "sha256": null,
         "status": "PLANNED",
         "duration_seconds": null,
@@ -202,7 +202,7 @@
         "max_attempts": 2
       },
       "still": {
-        "path": null,
+        "path": "production/stills/episode-001-main/scene-04.png",
         "sha256": null,
         "status": "PLANNED",
         "reviewer": null,
@@ -217,7 +217,7 @@
         }
       },
       "clip": {
-        "path": null,
+        "path": "production/footage/episode-001-main/scene-04.mp4",
         "sha256": null,
         "status": "PLANNED",
         "duration_seconds": null,
@@ -253,7 +253,7 @@
         "max_attempts": 2
       },
       "still": {
-        "path": null,
+        "path": "production/stills/episode-001-main/scene-05.png",
         "sha256": null,
         "status": "PLANNED",
         "reviewer": null,
@@ -268,7 +268,7 @@
         }
       },
       "clip": {
-        "path": null,
+        "path": "production/footage/episode-001-main/scene-05.mp4",
         "sha256": null,
         "status": "PLANNED",
         "duration_seconds": null,
@@ -304,7 +304,7 @@
         "max_attempts": 2
       },
       "still": {
-        "path": null,
+        "path": "production/stills/episode-001-main/scene-06.png",
         "sha256": null,
         "status": "PLANNED",
         "reviewer": null,
@@ -319,7 +319,7 @@
         }
       },
       "clip": {
-        "path": null,
+        "path": "production/footage/episode-001-main/scene-06.mp4",
         "sha256": null,
         "status": "PLANNED",
         "duration_seconds": null,
@@ -355,7 +355,7 @@
         "max_attempts": 2
       },
       "still": {
-        "path": null,
+        "path": "production/stills/episode-001-main/scene-07.png",
         "sha256": null,
         "status": "PLANNED",
         "reviewer": null,
@@ -370,7 +370,7 @@
         }
       },
       "clip": {
-        "path": null,
+        "path": "production/footage/episode-001-main/scene-07.mp4",
         "sha256": null,
         "status": "PLANNED",
         "duration_seconds": null,
