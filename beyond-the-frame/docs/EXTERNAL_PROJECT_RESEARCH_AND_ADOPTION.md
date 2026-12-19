@@ -111,3 +111,10 @@ The project is production-ready only when:
 - a final MP4 artifact exists and its SHA-256 is recorded.
 
 A successful code/manifest CI run alone does not mean the episode video has been produced.
+
+
+## Actual character artifact inspection (2026-12-19)
+
+The latest MPFB2 dressed candidate artifact was downloaded from workflow run [50424222987](https://github.com/omar3zz/Ai-Story-video/actions/runs/50424222987), and all four turnaround images (front, three-quarter, profile, rear) were inspected. The artifact is **rejected as the final Explorer character**: it remains a pale base human mesh with rough procedural wardrobe blockout, protruding backpack/strap geometry, a cap-like hair mass rather than the locked tousled hairstyle, and unfinished materials. The rigging prototype may be retained for technical experiments only. No motion/deformation test was approved.
+
+A dedicated rebuild issue was opened: [#3 — Rebuild Explorer master character](https://github.com/omar3zz/Ai-Story-video/issues/3). The character manifest records the failed visual inspection and keeps the release gate closed. This is an evidence-based rejection, not a change to the character's approved design bible.
