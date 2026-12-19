@@ -41,6 +41,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Validate still-first manifests for teaser and main episode
+        run: python beyond-the-frame/scripts/build_shot_manifests.py --check
+
       - name: Validate canonical bilingual episode manifest
         run: python beyond-the-frame/production/validate_episode.py --episode beyond-the-frame/episodes/episode-001.json
 
