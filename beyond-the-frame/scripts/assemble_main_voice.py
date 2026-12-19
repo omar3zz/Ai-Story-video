@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Assemble seven independently reviewed Egyptian-Arabic main-episode scene takes."""
 from __future__ import annotations
-import argparse, json, os, shutil, subprocess, tempfile
+import argparse, json, os, shutil, subprocess, tempfile, wave
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -28,7 +28,18 @@ def inspect_inputs():
     episode=json.loads(EPISODE.read_text(encoding="utf-8"))
     for scene in episode["scenes"]:
         p=VOICE/(speaker or "UNSELECTED")/(scene["id"]+".wav")
-        if not p.is_file() or p.stat().st_size<10000: errors.append(f"missing reviewed take: {p.relative_to(ROOT)}")
+        if not p.is_file() or p.stat().st_size<10000:
+            errors.append(f"missing reviewed take: {p.relative_to(ROOT)}")
+            continue
+        try:
+            with wave.open(str(p),"rb") as audio:
+                duration=audio.getnframes()/audio.getframerate()
+                if audio.getframerate()!=48000 or audio.getnchannels()!=2:
+                    errors.append(f"{scene['id']}: expected stereo 48kHz WAV")
+                if duration>float(scene["duration_seconds"])+0.25:
+                    errors.append(f"{scene['id']}: voice take {duration:.2f}s exceeds its {scene['duration_seconds']}s slot")
+        except Exception as exc:
+            errors.append(f"{scene['id']}: invalid WAV: {exc}")
     return errors
 
 def main():
