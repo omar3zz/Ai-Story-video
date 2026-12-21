@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Generate a review-only Egyptian Arabic narration sample using the Apache-2.0 tiny-voca model."""
+"""Generate a review-only Egyptian Arabic narration sample using the Apache-2.0 tiny-voca model.
+Version: 1.0.1 — force a free TTS workflow validation run.
+"""
 import json
 import os
 import sys
