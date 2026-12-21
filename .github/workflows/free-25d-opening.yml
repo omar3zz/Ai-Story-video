@@ -36,3 +36,5 @@ jobs:
           name: btf-free-25d-opening-proof
           path: /tmp/btf-opening/episode-001-opening-proof.mp4
           retention-days: 14
+
+# Re-run after Blender 5 animation API compatibility fix.
