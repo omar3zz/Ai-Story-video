@@ -8,7 +8,7 @@ Required for publishing:
 Without credentials/image URL this script only exports a reviewable draft pack.
 """
 from __future__ import annotations
-import json, os, re, urllib.error, urllib.request
+import base64, json, os, re, urllib.error, urllib.request
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -42,7 +42,7 @@ def main():
       "series":series,"episode":episode_no,"title":f"{title} | {series} — Episode {episode_no}",
       "description":(desc+" Watch the story and discover what happens next. "+" ".join(tags))[:800],
       "destination_url":os.getenv("PINTEREST_VIDEO_URL","").strip(),
-      "image_url":os.getenv("PINTEREST_PUBLIC_IMAGE_URL","").strip(),
+      "image_url":"",
       "board_name":f"{series} | Official Story World",
       "board_description":f"Visual world, episode artwork and story updates for {series}. Original production references and official episode pins.",
       "status":"DRAFT_READY_FOR_REVIEW"
