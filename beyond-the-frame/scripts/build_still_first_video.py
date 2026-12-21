@@ -299,9 +299,27 @@ run(command)
 
 captions_path = OUT / "captions.srt"
 report["captions"] = write_captions(captions_path)
+if captions_path.is_file() and captions_path.stat().st_size:
+    captioned = OUT / "review-draft-captioned.mp4"
+    subtitle_path = str(captions_path.resolve()).replace("\\", "\\\\").replace(":", "\\:")
+    subtitle_filter = (
+        "subtitles=filename='" + subtitle_path +
+        "':force_style='FontName=DejaVu Sans,FontSize=28,Outline=2,Shadow=1,Alignment=2,MarginV=44'"
+    )
+    run([
+        "ffmpeg", "-v", "error", "-y", "-i", str(final_video),
+        "-vf", subtitle_filter, "-map", "0:v:0", "-map", "0:a:0?",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+        "-c:a", "copy", "-movflags", "+faststart", str(captioned),
+    ])
+    shutil.move(str(captioned), str(final_video))
+    report["captions_burned_in"] = True
+else:
+    report["captions_burned_in"] = False
 report["note"] = (
-    "Review artifact only. No publishing. Captions remain a separate SRT track; "
-    "the SRT is not burned into the video."
+    "Review artifact only. No publishing. Vector placeholders are rejected by default. "
+    "If no approved narration mix is supplied, only procedural ambient sound is added; "
+    "this is not spoken voice-over."
 )
 (OUT / "production-report.json").write_text(
     json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
