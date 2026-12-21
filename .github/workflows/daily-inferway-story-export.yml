@@ -1,6 +1,11 @@
 name: Beyond the Frame — Daily Inferway Story Export
 
 on:
+  push:
+    branches: [beyond-the-frame]
+    paths:
+      - "beyond-the-frame/scripts/generate_daily_story_inferway.py"
+      - ".github/workflows/daily-inferway-story-export.yml"
   schedule:
     # 06:15 Cairo time during Egypt winter (UTC+2); GitHub cron is UTC.
     - cron: "15 4 * * *"
