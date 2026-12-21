@@ -51,7 +51,7 @@ def main():
         media={"source_type":"image_base64","content_type":"image/jpeg",
                "data":base64.b64encode(cover.read_bytes()).decode("ascii"),"is_standard":True}
         body={"board_id":board["id"],"title":pin["title"],"description":pin["description"],
-              "alt_text":f"Original episode artwork for {title}","media_source":media}
+              "alt_text":f"Original AI-assisted episode artwork for {title}","ai_disclosures":{"values":["AI_MODIFIED"]},"media_source":media}
         if pin["destination_url"]:
             if not pin["destination_url"].startswith("https://"):
                 raise ValueError("PINTEREST_VIDEO_URL must be an HTTPS URL")
