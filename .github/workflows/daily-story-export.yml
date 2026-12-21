@@ -28,8 +28,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: beyond-the-frame/package-lock.json
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -50,7 +48,8 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check edge-tts
           mkdir -p public out
-          python - <<'PY'
+          VOICE_PROVIDER="edge-tts ar-EG-ShakirNeural"
+          if ! python - <<'PY'
           import asyncio, json
           from pathlib import Path
           import edge_tts
@@ -65,13 +64,14 @@ jobs:
               ).save("public/daily-narration-raw.mp3")
           asyncio.run(main())
           PY
-          VOICE_PROVIDER="edge-tts ar-EG-ShakirNeural"
-          if [ ! -s public/daily-narration-raw.mp3 ]; then
+          then
             echo "Edge TTS unavailable; using local Arabic fallback for this draft."
-            espeak-ng -v ar -s 145 -w public/daily-narration-fallback.wav "$(python -c 'import json;print(" ".join(x["narration"] for x in json.load(open("episodes/episode-001.json",encoding="utf-8"))["beats"]))')"
+            narration="$(python -c 'import json;print(" ".join(x["narration"] for x in json.load(open("episodes/episode-001.json",encoding="utf-8"))["beats"]))')"
+            espeak-ng -v ar -s 145 -w public/daily-narration-fallback.wav "$narration"
             ffmpeg -y -i public/daily-narration-fallback.wav public/daily-narration-raw.mp3
             VOICE_PROVIDER="espeak-ng Arabic fallback (not Egyptian)"
           fi
+          test -s public/daily-narration-raw.mp3
           ffmpeg -y -i public/daily-narration-raw.mp3 -f lavfi -i anullsrc=r=44100:cl=stereo \
             -filter_complex "[0:a]volume=1.0[v];[1:a]volume=0.035[a];[v][a]amix=inputs=2:duration=longest,apad=pad_dur=30,atrim=0:30[out]" \
             -map "[out]" -c:a libmp3lame -q:a 4 public/daily-narration.mp3
@@ -118,10 +118,7 @@ jobs:
             "episode": "001",
             "minimum_duration_seconds": 30,
             "actual_target_duration_seconds": 30,
-            "outputs": [
-              "daily-story-short.mp4",
-              "daily-story-landscape.mp4"
-            ],
+            "outputs": ["daily-story-short.mp4", "daily-story-landscape.mp4"],
             "publishing": "disabled",
             "status": "DRAFT_REQUIRES_VISUAL_REVIEW",
             "character_asset": "stylized 2D continuity proxy; not the approved canonical visual asset"
