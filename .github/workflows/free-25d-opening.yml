@@ -1,5 +1,10 @@
 name: Still-first cinematic assembly (review artifact only)
 on:
+  push:
+    paths:
+      - '.github/workflows/free-25d-opening.yml'
+      - 'beyond-the-frame/scripts/build_still_first_video.py'
+      - 'beyond-the-frame/production/prompts.json'
   workflow_dispatch:
     inputs:
       duration_seconds:
@@ -36,11 +41,11 @@ jobs:
         env:
           STILL_IMAGE_API_URL: ${{ secrets.STILL_IMAGE_API_URL }}
           STILL_IMAGE_API_KEY: ${{ secrets.STILL_IMAGE_API_KEY }}
-          DURATION_SECONDS: ${{ inputs.duration_seconds }}
-          PROMPTS_FILE: ${{ inputs.prompts_file }}
+          DURATION_SECONDS: ${{ inputs.duration_seconds || '8' }}
+          PROMPTS_FILE: ${{ inputs.prompts_file || 'beyond-the-frame/production/prompts.json' }}
           OUTPUT_DIR: dist/still-first
           AUDIO_FILE: beyond-the-frame/episode-001-main/final-mix.mp3
-          SRT_FILE: beyond-the-frame/episodes/episode-001-main-subtitles.srt
+          SUBTITLE_JSON: beyond-the-frame/episodes/episode-001-main-subtitles.json
         run: python beyond-the-frame/scripts/build_still_first_video.py
       - name: Validate media and separate captions
         run: |
