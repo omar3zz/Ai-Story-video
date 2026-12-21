@@ -8,6 +8,8 @@
     "render:episode1": "remotion render src/index.ts BeyondTheFrame out/episode-001-short.mp4 --codec=h264 --crf=16 --x264-preset=slow --pixel-format=yuv420p",
     "still:episode1": "remotion still src/index.ts BeyondTheFrame out/episode-001-short.png --frame=120",
     "render:episode1:main": "remotion render src/index.ts BeyondTheFrameMain out/episode-001-main.mp4 --codec=h264 --crf=16 --x264-preset=slow --pixel-format=yuv420p",
+    "render:daily:short": "remotion render src/index.ts DailyStoryShort out/daily-story-short.mp4 --codec=h264 --crf=18 --x264-preset=medium --pixel-format=yuv420p",
+    "render:daily:landscape": "remotion render src/index.ts DailyStoryLandscape out/daily-story-landscape.mp4 --codec=h264 --crf=18 --x264-preset=medium --pixel-format=yuv420p",
     "still:episode1:main": "remotion still src/index.ts BeyondTheFrameMain out/episode-001-main.png --frame=900",
     "check": "tsc --noEmit"
   },
