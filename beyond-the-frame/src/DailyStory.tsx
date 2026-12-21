@@ -9,7 +9,7 @@ import {
 } from "remotion";
 import episode from "../episodes/episode-001.json";
 
-type Beat = { time: [number, number]; narration: string; purpose: string };
+type Beat = { time: number[]; narration: string; purpose: string };
 const beats = episode.beats as Beat[];
 
 const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
