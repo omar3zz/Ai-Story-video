@@ -6,7 +6,7 @@ on:
       - ".github/workflows/daily-story-export.yml"
   schedule:
     # Runs from the repository default branch; source is checked out from the production branch.
-    # v3: Verify Inferway API secret configuration and live free-quota generation.
+    # v4: Retest structured Inferway JSON output and valid fallback recovery.
     - cron: "15 4 * * *"
   workflow_dispatch:
 
