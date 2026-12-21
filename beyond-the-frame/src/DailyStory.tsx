@@ -9,7 +9,7 @@ import {
 } from "remotion";
 import episode from "../episodes/episode-001.json";
 
-type Beat = { time: number[]; narration: string; narration_en: string; purpose: string; shot?: string; camera?: string; sound?: string; };
+type Beat = { time: number[]; narration: string; narration_en: string; purpose: string; shot?: string; camera?: string; sound?: string | string[]; };
 const beats = episode.beats as Beat[];
 const episodeTitle = String((episode as { title?: string }).title ?? "Untitled Story");
 const episodeNumber = Number((episode as { episode?: number }).episode ?? 1);
