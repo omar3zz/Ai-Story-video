@@ -150,6 +150,16 @@ jobs:
           Path("out/daily-export-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
           PY
 
+      - name: Prepare Pinterest episode cover and Pin metadata
+        working-directory: beyond-the-frame
+        env:
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          PINTEREST_VIDEO_URL: ${{ secrets.PINTEREST_VIDEO_URL }}
+        run: |
+          mkdir -p out/pinterest
+          ffmpeg -y -ss 1 -i out/daily-story-short.mp4 -frames:v 1 -vf "scale=1000:1500:force_original_aspect_ratio=increase,crop=1000:1500" -q:v 2 out/pinterest/episode-cover.jpg
+          python scripts/pinterest_episode_export.py
+
       - name: Upload daily draft exports and QA evidence
         uses: actions/upload-artifact@v4
         with:
