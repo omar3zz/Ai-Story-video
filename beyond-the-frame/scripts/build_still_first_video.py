@@ -105,7 +105,7 @@ def get_image(scene, destination: Path):
     fallback_value = scene.get("fallback_image")
     if not fallback_value:
         raise RuntimeError(f"{scene.get('id')}: no scene-specific fallback_image is declared.")
-    if Path(fallback_value).suffix.lower() in (".svg", ".png") and os.getenv("ALLOW_NONPHOTOREAL_FALLBACK", "").lower() != "true":
+    if Path(fallback_value).suffix.lower() == ".svg" and os.getenv("ALLOW_NONPHOTOREAL_FALLBACK", "").lower() != "true":
         raise RuntimeError(
             f"{scene.get('id')}: non-photorealistic fallback rejected. "
             "Provide a real, character-consistent photographic still; vector placeholders are not production footage."
