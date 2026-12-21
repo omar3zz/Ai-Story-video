@@ -23,7 +23,7 @@ jobs:
       - name: Render deterministic 2.5D opening
         run: |
           mkdir -p /tmp/btf-opening
-          blender --background --factory-startup --noaudio --python beyond-the-frame/production/blender_25d_opening.py -- --out /tmp/btf-opening
+          blender --background --factory-startup --python beyond-the-frame/production/blender_25d_opening.py -- --out /tmp/btf-opening
       - name: Encode H.264 preview
         run: |
           test "$(find /tmp/btf-opening -maxdepth 1 -name "frame_*.png" | wc -l)" -eq 96
