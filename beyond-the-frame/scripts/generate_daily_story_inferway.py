@@ -117,11 +117,55 @@ Do not claim visual assets or voice are approved. creative_status must be STORY_
             content = "".join(part.get("text", "") for part in content if isinstance(part, dict))
         if not isinstance(content, str) or not content.strip():
             raise ValueError("Inferway returned empty/non-text content")
-        episode = extract_json(content)
-        validate_episode(episode)
         expected_number = int(original.get("episode", 1)) + 1
-        if int(episode.get("episode", 0)) != expected_number:
-            raise ValueError(f"Model returned episode {episode.get('episode')}; expected {expected_number}")
+        try:
+            episode = extract_json(content)
+            validate_episode(episode)
+            if int(episode.get("episode", 0)) != expected_number:
+                raise ValueError(f"Model returned episode {episode.get('episode')}; expected {expected_number}")
+        except Exception as first_error:
+            # One free retry repairs malformed JSON/schema; never switch to a paid provider.
+            repair_system = """You are a strict JSON repair and story-continuity editor. Return ONLY one valid JSON object, with no Markdown or commentary. Repair the supplied draft so it is syntactically valid JSON and satisfies the exact schema and timing requirements. Preserve the story's creative intent, Egyptian Arabic narration, and continuity. Required fields: series, series_en, episode, title, format, creative_status, logline, dramatic_question, story_value, continuity_bible, beats, edit_rules, qa_gates. Set episode to the requested integer, format target_duration_seconds=30 and aspect_ratio=9:16, exactly 8 beats with times [0,3],[3,7],[7,11],[11,15],[15,20],[20,24],[24,28],[28,30]. Every beat needs id,time,purpose,narration,shot,camera,sound,narration_en. Do not add trailing commas or unescaped quotation marks."""
+            repair_user = {
+                "expected_episode_number": expected_number,
+                "current_continuity": original,
+                "invalid_draft_to_repair": content,
+                "first_validation_error": f"{type(first_error).__name__}: {str(first_error)[:300]}"
+            }
+            repair_payload = json.dumps({
+                "model": MODEL,
+                "stream": False,
+                "temperature": 0.0,
+                "response_format": {"type": "json_object"},
+                "max_tokens": 6000,
+                "messages": [
+                    {"role": "system", "content": repair_system},
+                    {"role": "user", "content": json.dumps(repair_user, ensure_ascii=False)}
+                ]
+            }).encode("utf-8")
+            repair_req = urllib.request.Request(API_URL, data=repair_payload, headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            }, method="POST")
+            with urllib.request.urlopen(repair_req, timeout=180) as repair_response:
+                repair_body = json.loads(repair_response.read().decode("utf-8"))
+            if repair_body.get("error"):
+                raise RuntimeError(repair_body["error"].get("message", "Inferway JSON-repair retry failed"))
+            repair_message = repair_body["choices"][0]["message"]
+            repair_content = repair_message.get("content") or ""
+            if isinstance(repair_content, list):
+                repair_content = "".join(part.get("text", "") for part in repair_content if isinstance(part, dict))
+            if not isinstance(repair_content, str) or not repair_content.strip():
+                raise ValueError("Inferway JSON-repair retry returned empty content")
+            episode = extract_json(repair_content)
+            validate_episode(episode)
+            if int(episode.get("episode", 0)) != expected_number:
+                raise ValueError(f"Repair returned episode {episode.get('episode')}; expected {expected_number}")
+            body["usage"] = {
+                "initial": body.get("usage", {}),
+                "repair_retry": repair_body.get("usage", {})
+            }
         # Keep the series identity and the stable production bible from the canonical episode.
         episode["series"] = original["series"]
         episode["series_en"] = original.get("series_en", "Beyond the Frame")
