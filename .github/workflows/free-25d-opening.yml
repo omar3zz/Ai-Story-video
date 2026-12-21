@@ -1,42 +1,64 @@
-name: Free 2.5D opening proof
+name: Still-first cinematic assembly (review artifact only)
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'beyond-the-frame/production/blender_25d_opening.py'
-      - '.github/workflows/free-25d-opening.yml'
+    inputs:
+      duration_seconds:
+        description: "Test duration (5–8 seconds). Use 8 for the first proof."
+        required: true
+        default: "8"
+        type: choice
+        options: ["5", "6", "7", "8", "30"]
+      prompts_file:
+        description: "Scene prompt manifest"
+        required: true
+        default: "beyond-the-frame/production/prompts.json"
+        type: string
 permissions:
   contents: read
   actions: write
+concurrency:
+  group: still-first-review-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
-  render:
+  assemble:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout production branch
+        uses: actions/checkout@v4
         with:
           ref: beyond-the-frame
-      - name: Install free open-source renderer
+      - name: Install FFmpeg and Python
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxrender1 libxkbcommon0
-      - name: Render deterministic 2.5D opening
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install requests
+      - name: Validate prompts and assemble still-first video
+        env:
+          STILL_IMAGE_API_URL: ${{ secrets.STILL_IMAGE_API_URL }}
+          STILL_IMAGE_API_KEY: ${{ secrets.STILL_IMAGE_API_KEY }}
+          DURATION_SECONDS: ${{ inputs.duration_seconds }}
+          PROMPTS_FILE: ${{ inputs.prompts_file }}
+          OUTPUT_DIR: dist/still-first
+          AUDIO_FILE: beyond-the-frame/episode-001-main/final-mix.mp3
+          SRT_FILE: beyond-the-frame/episodes/episode-001-main-subtitles.srt
         run: |
-          mkdir -p /tmp/btf-opening
-          blender --background --factory-startup --python beyond-the-frame/production/blender_25d_opening.py -- --out /tmp/btf-opening
-      - name: Encode H.264 preview
+          python beyond-the-frame/scripts/build_still_first_video.py
+      - name: Validate MP4 and sidecar subtitles
         run: |
-          test "$(find /tmp/btf-opening -maxdepth 1 -name "frame_*.png" | wc -l)" -eq 192
-          ffmpeg -y -framerate 24 -start_number 1 -i /tmp/btf-opening/frame_%04d.png -frames:v 192 -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart /tmp/btf-opening/episode-001-opening-proof.mp4
-          test -s /tmp/btf-opening/episode-001-opening-proof.mp4
-          ffprobe -v error -show_entries format=duration -of default=nw=1 /tmp/btf-opening/episode-001-opening-proof.mp4
-      - name: Upload preview
+          test -s dist/still-first/review-draft.mp4
+          test -s dist/still-first/captions.srt
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of json dist/still-first/review-draft.mp4
+          ffmpeg -v error -i dist/still-first/review-draft.mp4 -f null -
+      - name: Upload review artifact (never publish)
         uses: actions/upload-artifact@v4
         with:
-          name: btf-free-25d-opening-proof
-          path: /tmp/btf-opening/episode-001-opening-proof.mp4
+          name: beyond-the-frame-still-first-review-${{ github.run_number }}
+          path: |
+            dist/still-first/review-draft.mp4
+            dist/still-first/captions.srt
+            dist/still-first/scene-assets/
+            dist/still-first/production-report.json
+          if-no-files-found: error
           retention-days: 14
-
-# Re-run with optimized Workbench renderer for bounded free CI time.
-
-# Rebuild after explorer proxy detail pass.
