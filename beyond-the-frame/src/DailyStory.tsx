@@ -9,8 +9,8 @@ import {
 } from "remotion";
 import episode from "../episodes/episode-001.json";
 
-type Beat = { time: number[]; narration: string; purpose: string };
-const beats = episode.beats as Beat[];
+type Beat = { time: number[]; narration: string; narration_en: string; purpose: string; shot?: string; camera?: string; sound?: string; };
+const beats = episode.beats as Beat[];\nconst episodeTitle = String((episode as { title?: string }).title ?? "Untitled Story");\nconst episodeNumber = Number((episode as { episode?: number }).episode ?? 1);
 
 const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
 
@@ -118,7 +118,7 @@ export const DailyStory: React.FC = () => {
         BEYOND THE FRAME
       </div>
       <div style={{ position: "absolute", top: "9%", left: "6%", color: "#d5b88e", fontFamily: "Arial,sans-serif", fontSize: Math.max(12, unit*.014), letterSpacing: 2 }}>
-        EPISODE 01 · THE LOST TIME KEY
+        {`EPISODE ${String(episodeNumber).padStart(2, "0")} · ${episodeTitle.toUpperCase()}`}
       </div>
       <div style={{ position: "absolute", left: "6%", right: "6%", bottom: "8%", opacity: captionOpacity, textAlign: "center", padding: "2.2% 3%", borderRadius: 18, background: "rgba(5,9,16,.78)", border: "1px solid rgba(211,177,118,.5)", boxShadow: "0 12px 42px rgba(0,0,0,.35)" }}>
         <div dir="rtl" style={{ color: "#fff7eb", fontFamily: "Tahoma, Arial, sans-serif", fontSize, fontWeight: 800, lineHeight: 1.45, textShadow: "0 2px 5px #000" }}>
