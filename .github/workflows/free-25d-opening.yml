@@ -38,3 +38,5 @@ jobs:
           retention-days: 14
 
 # Re-run with optimized Workbench renderer for bounded free CI time.
+
+# Rebuild after explorer proxy detail pass.
