@@ -1,0 +1,147 @@
+name: Beyond the Frame — Daily Inferway Story Export
+
+on:
+  schedule:
+    # 06:15 Cairo time during Egypt winter (UTC+2); GitHub cron is UTC.
+    - cron: "15 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: beyond-frame-daily-inferway-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    name: Generate story draft, render vertical + landscape, validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Checkout production branch
+        uses: actions/checkout@v4
+        with:
+          ref: beyond-the-frame
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install free media tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-noto-core
+
+      - name: Install Remotion dependencies
+        working-directory: beyond-the-frame
+        run: npm install --no-audit --no-fund
+
+      - name: Generate next Egyptian-Arabic story with Inferway (fallback-safe)
+        working-directory: beyond-the-frame
+        env:
+          INFERWAY_API_KEY: ${{ secrets.INFERWAY_API_KEY }}
+        run: |
+          python ../scripts/generate_daily_story_inferway.py
+
+      - name: Generate Egyptian Arabic narration (free audition)
+        working-directory: beyond-the-frame
+        run: |
+          python -m pip install --disable-pip-version-check edge-tts
+          mkdir -p public out
+          VOICE_PROVIDER="edge-tts ar-EG-ShakirNeural"
+          if ! python - <<'PY'
+          import asyncio, json
+          from pathlib import Path
+          import edge_tts
+          episode = json.loads(Path("episodes/episode-001.json").read_text(encoding="utf-8"))
+          narration = " ".join(beat["narration"] for beat in episode["beats"])
+          async def main():
+              await edge_tts.Communicate(narration, voice="ar-EG-ShakirNeural", rate="-5%", volume="+0%").save("public/daily-narration-raw.mp3")
+          asyncio.run(main())
+          PY
+          then
+            echo "Edge TTS unavailable; using local Arabic fallback for this draft."
+            narration="$(python -c 'import json;print(" ".join(x["narration"] for x in json.load(open("episodes/episode-001.json",encoding="utf-8"))["beats"]))')"
+            espeak-ng -v ar -s 145 -w public/daily-narration-fallback.wav "$narration"
+            ffmpeg -y -i public/daily-narration-fallback.wav public/daily-narration-raw.mp3
+            VOICE_PROVIDER="espeak-ng Arabic fallback (not Egyptian)"
+          fi
+          test -s public/daily-narration-raw.mp3
+          ffmpeg -y -i public/daily-narration-raw.mp3 -f lavfi -i anullsrc=r=44100:cl=stereo \
+            -filter_complex "[0:a]volume=1.0[v];[1:a]volume=0.035[a];[v][a]amix=inputs=2:duration=longest,apad=pad_dur=30,atrim=0:30[out]" \
+            -map "[out]" -c:a libmp3lame -q:a 4 public/daily-narration.mp3
+          printf '{"voice_provider":"%s","commercial_rights_cleared":false,"release_status":"DRAFT_ONLY"}\n' "$VOICE_PROVIDER" > out/daily-voice-review.json
+          test -s public/daily-narration.mp3
+
+      - name: Type-check production compositions
+        working-directory: beyond-the-frame
+        run: npm run check
+
+      - name: Render 30-second vertical Short
+        working-directory: beyond-the-frame
+        run: npm run render:daily:short
+
+      - name: Render 30-second landscape version
+        working-directory: beyond-the-frame
+        run: npm run render:daily:landscape
+
+      - name: Validate duration, resolution, audio and full decode
+        working-directory: beyond-the-frame
+        run: |
+          set -euo pipefail
+          validate() {
+            file="$1"; width="$2"; height="$3"
+            test -s "$file"
+            duration="$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$file")"
+            python - "$duration" <<'PY'
+          import sys
+          d=float(sys.argv[1])
+          assert d >= 30, f"daily export must be at least 30 seconds: {d}"
+          PY
+            dims="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$file")"
+            test "$dims" = "${width}x${height}"
+            audio="$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$file")"
+            test -n "$audio"
+            ffmpeg -v error -i "$file" -f null -
+          }
+          validate out/daily-story-short.mp4 1080 1920
+          validate out/daily-story-landscape.mp4 1920 1080
+          ffmpeg -y -i out/daily-story-short.mp4 -vf "select='eq(n,0)+eq(n,225)+eq(n,450)+eq(n,675)+eq(n,899)',scale=270:480,tile=5x1" -frames:v 1 out/daily-story-contact-sheet.jpg
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          ep=json.loads(Path("episodes/episode-001.json").read_text(encoding="utf-8"))
+          report=json.loads(Path("out/story-generation-report.json").read_text(encoding="utf-8"))
+          manifest={
+            "series":"Beyond the Frame",
+            "episode":ep.get("episode"),
+            "title":ep.get("title"),
+            "minimum_duration_seconds":30,
+            "outputs":["daily-story-short.mp4","daily-story-landscape.mp4"],
+            "story_generation":report,
+            "publishing":"disabled",
+            "status":"DRAFT_REQUIRES_VISUAL_AND_VOICE_REVIEW",
+            "character_asset":"stylized 2D continuity proxy; not the approved canonical visual asset"
+          }
+          Path("out/daily-export-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
+          PY
+
+      - name: Upload daily draft exports and QA evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: beyond-the-frame-inferway-daily-draft-${{ github.run_number }}
+          path: |
+            beyond-the-frame/out/daily-story-short.mp4
+            beyond-the-frame/out/daily-story-landscape.mp4
+            beyond-the-frame/out/daily-story-contact-sheet.jpg
+            beyond-the-frame/out/daily-export-manifest.json
+            beyond-the-frame/out/daily-voice-review.json
+            beyond-the-frame/out/story-generation-report.json
+          retention-days: 14
