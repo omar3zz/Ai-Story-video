@@ -48,7 +48,7 @@ jobs:
         env:
           INFERWAY_API_KEY: ${{ secrets.INFERWAY_API_KEY }}
         run: |
-          python ../scripts/generate_daily_story_inferway.py
+          python scripts/generate_daily_story_inferway.py
 
       - name: Generate Egyptian Arabic narration (free audition)
         working-directory: beyond-the-frame
