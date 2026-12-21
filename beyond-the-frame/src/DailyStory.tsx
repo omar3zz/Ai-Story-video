@@ -10,7 +10,9 @@ import {
 import episode from "../episodes/episode-001.json";
 
 type Beat = { time: number[]; narration: string; narration_en: string; purpose: string; shot?: string; camera?: string; sound?: string; };
-const beats = episode.beats as Beat[];\nconst episodeTitle = String((episode as { title?: string }).title ?? "Untitled Story");\nconst episodeNumber = Number((episode as { episode?: number }).episode ?? 1);
+const beats = episode.beats as Beat[];
+const episodeTitle = String((episode as { title?: string }).title ?? "Untitled Story");
+const episodeNumber = Number((episode as { episode?: number }).episode ?? 1);
 
 const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
 
