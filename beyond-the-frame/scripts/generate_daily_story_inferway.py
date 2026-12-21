@@ -71,7 +71,7 @@ def main() -> int:
     api_key = os.environ.get("INFERWAY_API_KEY", "").strip()
     if not api_key:
         report = {"provider": "existing-story-fallback", "model": None, "status": "FALLBACK_NO_API_KEY", "reason": "INFERWAY_API_KEY secret is not configured"}
-        EPISODE_PATH.write_text(json.dumps(original, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        EPISODE_PATH.write_text(json.dumps(original, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         print(json.dumps(report))
         return 0
@@ -120,7 +120,9 @@ Do not claim visual assets or voice are approved. creative_status must be STORY_
         episode["series"] = original["series"]
         episode["series_en"] = original.get("series_en", "Beyond the Frame")
         episode["continuity_bible"] = original["continuity_bible"]
-        EPISODE_PATH.write_text(json.dumps(episode, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        serialized = json.dumps(episode, ensure_ascii=False, indent=2) + "\n"
+        EPISODE_PATH.write_text(serialized, encoding="utf-8")
+        STATE_PATH.write_text(serialized, encoding="utf-8")
         usage = body.get("usage", {})
         report = {
             "provider": "Inferway",
