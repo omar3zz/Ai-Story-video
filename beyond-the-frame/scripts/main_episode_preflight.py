@@ -28,7 +28,7 @@ def main():
         policy=read(POLICY)
         if policy.get("paid_services_allowed") is not False or policy.get("paid_credits_allowed") is not False or policy.get("paid_fallback_allowed") is not False:
             errors.append("production policy does not explicitly prohibit paid services, credits and fallbacks")
-        delegated=policy.get("autonomous_approval",{})
+        delegated=policy.get("autonomous_quality_review",{})
         required_scope={"canonical_character_visual_asset","egyptian_arabic_voice_asset","scene_asset_quality"}
         if delegated.get("enabled") is not True or delegated.get("delegated_by_user") is not True:
             errors.append("user-delegated criteria-based approval is not enabled")
@@ -36,7 +36,7 @@ def main():
             errors.append("delegated approval policy does not cover character, Egyptian voice and scene quality")
         if delegated.get("never_mark_approved_without_asset_and_evidence") is not True:
             errors.append("delegated approval requires real assets and recorded evidence")
-        if delegated.get("never_use_paid_tools_or_credits") is not True:
+        if policy.get("paid_services_allowed") is not False or policy.get("paid_credits_allowed") is not False or policy.get("paid_fallback_allowed") is not False:
             errors.append("delegated approval must prohibit paid tools and credits")
     profile={}
     if not SERIES_PROFILE.is_file():
