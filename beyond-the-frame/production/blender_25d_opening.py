@@ -9,8 +9,16 @@ os.makedirs(out,exist_ok=True)
 bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
 s=bpy.context.scene
 # Blender 5.0 exposes BLENDER_EEVEE in its engine enum.
-s.render.engine="BLENDER_EEVEE"
-s.render.resolution_x=960; s.render.resolution_y=540; s.render.resolution_percentage=100
+s.render.engine="BLENDER_WORKBENCH"
+s.display.shading.light="STUDIO"
+s.display.shading.studio_light="paint.sl"
+s.display.shading.color_type="MATERIAL"
+s.display.shading.show_shadows=True
+s.display.shading.show_cavity=True
+s.display.shading.cavity_type="BOTH"
+s.display.shading.cavity_ridge_factor=1.2
+s.display.shading.cavity_valley_factor=1.0
+s.render.resolution_x=640; s.render.resolution_y=360; s.render.resolution_percentage=100
 s.render.fps=24; s.frame_start=1; s.frame_end=96
 s.world.color=(0.025,0.025,0.035)
 def mat(name,color,metal=0,rough=.7,emission=None):
