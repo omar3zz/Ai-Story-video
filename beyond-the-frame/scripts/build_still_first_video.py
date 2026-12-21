@@ -274,9 +274,26 @@ if audio.is_file() and audio.stat().st_size:
         "-c:a", "aac", "-b:a", "192k", "-t", str(DURATION),
     ]
     report["audio_attached"] = True
+    report["audio_type"] = "provided voice/music mix"
 else:
-    command += ["-map", "0:v:0", "-an", "-t", str(DURATION)]
-    report["audio_attached"] = False
+    # Free procedural ambience adds atmosphere, but is explicitly NOT narration.
+    ambience = OUT / "ambient-bed.wav"
+    run([
+        "ffmpeg", "-v", "error", "-y",
+        "-f", "lavfi", "-i", f"anoisesrc=color=pink:amplitude=0.055:sample_rate=48000:duration={DURATION}",
+        "-f", "lavfi", "-i", f"sine=frequency=54:sample_rate=48000:duration={DURATION}",
+        "-filter_complex",
+        "[0:a]lowpass=f=420,highpass=f=55,volume=0.34[n];"
+        "[1:a]lowpass=f=90,volume=0.12[d];"
+        "[n][d]amix=inputs=2:normalize=0,afade=t=in:st=0:d=1.0,afade=t=out:st=" + str(max(0, DURATION-1.0)) + ":d=1.0",
+        "-c:a", "pcm_s16le", str(ambience),
+    ])
+    command += [
+        "-i", str(ambience), "-map", "0:v:0", "-map", "1:a:0",
+        "-c:a", "aac", "-b:a", "160k", "-t", str(DURATION),
+    ]
+    report["audio_attached"] = True
+    report["audio_type"] = "procedural ambient sound design only; no spoken voice-over"
 command += ["-c:v", "copy", "-movflags", "+faststart", str(final_video)]
 run(command)
 
