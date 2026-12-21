@@ -1,0 +1,66 @@
+name: Free Egyptian Arabic voice preview (review only)
+on:
+  push:
+    paths:
+      - '.github/workflows/free-egyptian-voice-preview.yml'
+      - 'beyond-the-frame/scripts/generate_egyptian_voice_preview.py'
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: "Synthetic Egyptian voice"
+        required: true
+        default: "arzcs_male"
+        type: choice
+        options:
+          - arzcs_male
+          - arzcs_female
+permissions:
+  contents: read
+concurrency:
+  group: egyptian-voice-preview
+  cancel-in-progress: false
+jobs:
+  voice-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: beyond-the-frame
+      - name: Install free build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake build-essential
+          python -m pip install --upgrade pip
+          pip install numpy soundfile huggingface_hub
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Download and compile Egyptian phonemizer
+        run: |
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          snapshot_download(
+              repo_id="oddadmix/tiny-voca-neural-egyptian-code-switching",
+              local_dir="dist/egyptian-tts/model"
+          )
+          PY
+          mkdir -p dist/egyptian-tts/model/espeak-arz
+          tar xzf dist/egyptian-tts/model/espeak-ng-arz.tar.gz -C dist/egyptian-tts/model/espeak-arz
+          cmake -S dist/egyptian-tts/model/espeak-arz -B dist/egyptian-tts/model/espeak-arz/build -DCMAKE_BUILD_TYPE=Release -DUSE_LIBPCAUDIO=OFF -DUSE_LIBSONIC=OFF -DUSE_MBROLA=OFF
+          cmake --build dist/egyptian-tts/model/espeak-arz/build -j2
+      - name: Generate Egyptian narration preview
+        env:
+          EGYPTIAN_TTS_VOICE: ${{ inputs.voice || 'arzcs_male' }}
+        run: python beyond-the-frame/scripts/generate_egyptian_voice_preview.py
+      - name: Validate WAV
+        run: |
+          test -s dist/egyptian-tts/egyptian-narration-preview.wav
+          ffprobe -v error -show_entries stream=codec_name,sample_rate,channels -of json dist/egyptian-tts/egyptian-narration-preview.wav
+      - name: Upload review audio only
+        uses: actions/upload-artifact@v4
+        with:
+          name: beyond-the-frame-egyptian-voice-preview-${{ github.run_number }}
+          path: |
+            dist/egyptian-tts/egyptian-narration-preview.wav
+            dist/egyptian-tts/voice-preview-report.json
+          if-no-files-found: error
+          retention-days: 14
