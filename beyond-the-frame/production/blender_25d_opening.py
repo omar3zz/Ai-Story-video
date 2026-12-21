@@ -8,7 +8,8 @@ if "--out" in args: out=args[args.index("--out")+1]
 os.makedirs(out,exist_ok=True)
 bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
 s=bpy.context.scene
-s.render.engine="BLENDER_EEVEE_NEXT" if hasattr(bpy.types,"SceneEEVEE") else "BLENDER_EEVEE"
+# Blender 5.0 exposes BLENDER_EEVEE in its engine enum.
+s.render.engine="BLENDER_EEVEE"
 s.render.resolution_x=960; s.render.resolution_y=540; s.render.resolution_percentage=100
 s.render.fps=24; s.frame_start=1; s.frame_end=96
 s.world.color=(0.025,0.025,0.035)
@@ -56,7 +57,8 @@ bpy.ops.object.camera_add(location=(5,-11,5.0)); cam=bpy.context.object; cam.rot
 # light
 bpy.ops.object.light_add(type="AREA",location=(-4,-3,8)); key=bpy.context.object; key.data.energy=1700; key.data.shape="DISK"; key.data.size=8; key.rotation_euler=(Vector((0,0,0))-key.location).to_track_quat("-Z","Y").to_euler()
 bpy.ops.object.light_add(type="POINT",location=(1.35,-.3,.5)); glow=bpy.context.object; glow.data.energy=90; glow.data.color=(.02,.5,1); glow.data.shadow_soft_size=1
-s.view_settings.view_transform="Standard"; s.view_settings.look="AgX - Medium High Contrast" if "AgX - Medium High Contrast" in [x.name for x in bpy.types.ColorManagedViewSettings.bl_rna.properties["look"].enum_items] else "Medium High Contrast"
+s.view_settings.view_transform="Standard"
+# Keep the default display look for compatibility across packaged Blender builds.
 # restrained slow camera push, focus is the compass
 cam.keyframe_insert(data_path="location",frame=1); cam.location.x=4.2; cam.location.y=-9.5; cam.keyframe_insert(data_path="location",frame=96)
 for f in s.objects:
@@ -64,7 +66,9 @@ for f in s.objects:
   for fc in f.animation_data.action.fcurves:
    for k in fc.keyframe_points: k.interpolation="BEZIER"
 s.render.image_settings.file_format="PNG"; s.render.filepath=os.path.join(out,"frame_")
-s.frame_set(1); bpy.ops.render.render(write_still=True)
-# Render animation as PNG sequence for reliable resume; workflow encodes it.
+# Render the complete PNG sequence; workflow encodes it only after validating frames.
 s.render.filepath=os.path.join(out,"frame_"); bpy.ops.render.render(animation=True)
+frames=[name for name in os.listdir(out) if name.startswith("frame_") and name.endswith(".png")]
+if len(frames) != 96:
+ raise RuntimeError("Expected 96 PNG frames, found %d" % len(frames))
 print("BTF_25D_RENDER_COMPLETE",out)
