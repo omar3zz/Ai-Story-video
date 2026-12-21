@@ -60,7 +60,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check edge-tts
           mkdir -p public out
-          VOICE_PROVIDER="edge-tts ar-EG-ShakirNeural"
+          VOICE_PROVIDER="edge-tts ar-EG-ShakirNeural (audition only)"
           if ! python - <<'PY'
           import asyncio, json
           from pathlib import Path
@@ -124,6 +124,8 @@ jobs:
           from pathlib import Path
           ep=json.loads(Path("episodes/episode-001.json").read_text(encoding="utf-8"))
           report=json.loads(Path("out/story-generation-report.json").read_text(encoding="utf-8"))
+          assert len(ep.get("beats", [])) == 8, "Expected the generated 8-beat episode"
+          assert ep.get("episode") == report.get("episode"), "Rendered story/report episode mismatch"
           manifest={
             "series":"Beyond the Frame",
             "episode":ep.get("episode"),
@@ -133,6 +135,7 @@ jobs:
             "story_generation":report,
             "publishing":"disabled",
             "status":"DRAFT_REQUIRES_VISUAL_AND_VOICE_REVIEW",
+            "rendered_episode_matches_generation_report":True,
             "character_asset":"stylized 2D continuity proxy; not the approved canonical visual asset"
           }
           Path("out/daily-export-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
