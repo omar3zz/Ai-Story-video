@@ -35,7 +35,7 @@ def main():
     lines=["# Pinterest visual research — "+series,"","Inspiration only: do not reuse third-party images in production without a suitable license.",""]
     for label,query in topics:
         lines.append(f"- **{label}:** https://www.pinterest.com/search/pins/?q="+urllib.parse.quote(query))
-    (OUT/"research-searches.md").write_text("\\n".join(lines)+"\\n",encoding="utf-8")
+    (OUT/"research-searches.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     token=os.getenv("PINTEREST_ACCESS_TOKEN","").strip()
     cover=OUT/"episode-cover.jpg"
     if not token or not cover.is_file():
