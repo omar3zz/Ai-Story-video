@@ -171,4 +171,8 @@ jobs:
             beyond-the-frame/out/daily-export-manifest.json
             beyond-the-frame/out/daily-voice-review.json
             beyond-the-frame/out/story-generation-report.json
+            beyond-the-frame/out/pinterest/episode-cover.jpg
+            beyond-the-frame/out/pinterest/pin-draft.json
+            beyond-the-frame/out/pinterest/publish-report.json
+            beyond-the-frame/out/pinterest/research-searches.md
           retention-days: 14
