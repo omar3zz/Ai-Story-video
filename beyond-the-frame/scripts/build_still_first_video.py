@@ -105,6 +105,11 @@ def get_image(scene, destination: Path):
     fallback_value = scene.get("fallback_image")
     if not fallback_value:
         raise RuntimeError(f"{scene.get('id')}: no scene-specific fallback_image is declared.")
+    if Path(fallback_value).suffix.lower() in (".svg", ".png") and os.getenv("ALLOW_NONPHOTOREAL_FALLBACK", "").lower() != "true":
+        raise RuntimeError(
+            f"{scene.get('id')}: non-photorealistic fallback rejected. "
+            "Provide a real, character-consistent photographic still; vector placeholders are not production footage."
+        )
     fallback = (ROOT / fallback_value).resolve()
     if ROOT.resolve() not in fallback.parents:
         raise RuntimeError(f"{scene.get('id')}: fallback_image must stay inside the repository.")
@@ -201,13 +206,23 @@ for index, (scene, frame_count) in enumerate(zip(selected_scenes, scene_frames))
         "file": str(image_path.relative_to(ROOT)),
     })
 
-    zoom = "min(1.045,1+0.00022*on)" if index % 2 == 0 else "max(1,1.045-0.00022*on)"
+    move = scene.get("camera_move", ["push_in", "pull_out", "drift_left", "drift_right"][index % 4])
+    zoom = {
+        "push_in": "min(1.10,1+0.00042*on)",
+        "pull_out": "max(1,1.10-0.00042*on)",
+        "drift_left": "1.055",
+        "drift_right": "1.055",
+    }.get(move, "min(1.08,1+0.00032*on)")
+    x_expr = {
+        "drift_left": "iw/2-(iw/zoom/2)-min(90,on*1.8)",
+        "drift_right": "iw/2-(iw/zoom/2)+min(90,on*1.8)",
+    }.get(move, "iw/2-(iw/zoom/2)")
     vf = (
         "scale=2560:1440:force_original_aspect_ratio=increase,"
         "crop=2560:1440,"
-        f"zoompan=z='{zoom}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+        f"zoompan=z='{zoom}':x='{x_expr}':y='ih/2-(ih/zoom/2)':"
         f"d={frame_count}:s=1280x720:fps=24,"
-        "eq=contrast=1.035:saturation=1.04,noise=alls=4:allf=t+u,"
+        "eq=contrast=1.045:saturation=1.045,noise=alls=3:allf=t+u,"
         "vignette=PI/5,format=yuv420p"
     )
     clip = OUT / f"clip-{index:02}.mp4"
@@ -230,8 +245,14 @@ else:
     for index in range(1, len(clips)):
         output_label = f"v{index}"
         offset = elapsed_frames / 24 - 0.25
+        transition_name = selected_scenes[index].get(
+            "transition_in", ["fade", "smoothleft", "fadeblack", "circleopen"][index % 4]
+        )
+        allowed_transitions = {"fade", "smoothleft", "smoothright", "fadeblack", "fadewhite", "circleopen", "circleclose", "dissolve"}
+        if transition_name not in allowed_transitions:
+            transition_name = "fade"
         filters.append(
-            f"[{previous}][{index}:v]xfade=transition=fade:duration=0.25:"
+            f"[{previous}][{index}:v]xfade=transition={transition_name}:duration=0.45:"
             f"offset={offset:.6f}[{output_label}]"
         )
         previous = output_label
