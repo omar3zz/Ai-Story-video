@@ -1,5 +1,6 @@
 name: Free 2.5D opening proof
 # Default-branch workflow runner for the production-branch proof scene.
+# Retry after Blender 5.x animation API compatibility fix (5a51a3a20f6ef2581e1ea9f0d2a576a275c73a47).
 on:
   workflow_dispatch:
   push:
