@@ -6,7 +6,7 @@ on:
       - ".github/workflows/daily-story-export.yml"
   schedule:
     # Runs from the repository default branch; source is checked out from the production branch.
-    # v4: Retest structured Inferway JSON output and valid fallback recovery.
+    # v5: Retest structured Inferway JSON and corrected fallback newline handling.
     - cron: "15 4 * * *"
   workflow_dispatch:
 
