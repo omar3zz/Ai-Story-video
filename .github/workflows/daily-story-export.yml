@@ -1,6 +1,9 @@
 name: Beyond the Frame — Daily 30s Story Export
 
 on:
+  push:
+    paths:
+      - ".github/workflows/daily-story-export.yml"
   schedule:
     # Runs from the repository default branch; source is checked out from the production branch.
     - cron: "15 4 * * *"
@@ -42,6 +45,14 @@ jobs:
       - name: Install Remotion dependencies
         working-directory: beyond-the-frame
         run: npm install --no-audit --no-fund
+
+      - name: Restore sequential story continuity state
+        uses: actions/cache@v4
+        with:
+          path: beyond-the-frame/episodes/daily-story-state.json
+          key: btf-daily-story-state-${{ github.run_id }}
+          restore-keys: |
+            btf-daily-story-state-
 
       - name: Generate next story with Inferway (free quota; safe fallback)
         working-directory: beyond-the-frame
