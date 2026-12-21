@@ -1,8 +1,8 @@
 # Episode 001 — Production status
 
-Updated: 2026-12-19  
+Updated: 2026-12-21  
 Branch: `beyond-the-frame`  
-Latest verified workflow commit: `61a27dd8fcfe0dbc2936cf148fe0d6588ec53ad5`  
+Latest verified workflow commit: `f4f78cb326349817bdc12e0d5a980c7a77078f4b`  
 Latest production-guidance commit: `236f54465bc2ec2258800455a2bd6786e39c0800` (quality workflow not yet observed for this documentation-only commit).
 
 ## Latest automated checks
@@ -52,3 +52,27 @@ Latest production-guidance commit: `236f54465bc2ec2258800455a2bd6786e39c0800` (q
 - A weekly production review automation has been configured separately in ChatGPT; it is a review/reporting task, not a substitute for GitHub Actions or a continuously running production server.
 
 The blockers above remain unchanged: no approved canonical character, approved scene media, cleared and reviewed voice, approved dialogue subtitles, final mix, or validated main-episode MP4.
+
+
+## Automation review — 2026-12-21
+
+Latest branch checks inspected on 2026-12-21:
+
+- Code and manifest quality: **PASSED** on commit `f4f78cb3` — [run 50736688307](https://github.com/omar3zz/Ai-Story-video/actions/runs/50736688307). The job completed dependency installation, Remotion type-check, Python compilation, episode JSON validation, subtitle timing/manifest tests, voice handoff tests, and story timing/format validation.
+- Episode build/preflight: workflow **PASSED** on commit `f4f78cb3` — [run 50736688430](https://github.com/omar3zz/Ai-Story-video/actions/runs/50736688430). Teaser and main episode manifest validation and readiness checks completed. Remotion dependency installation, type-check for the render composition, footage staging, voice assembly, rendering, media validation and final artifact publication were all **SKIPPED**. This run did not render or publish a video.
+- Earlier build/preflight on commit `5cd354d3`: [run 50732584642](https://github.com/omar3zz/Ai-Story-video/actions/runs/50732584642), same outcome: manifest/readiness checks passed; render and publication steps skipped.
+- Earlier quality run [50729591413](https://github.com/omar3zz/Ai-Story-video/actions/runs/50729591413) and build run [50729553798](https://github.com/omar3zz/Ai-Story-video/actions/runs/50729553798) were cancelled during rapid successive pushes. Later runs on newer commits completed successfully; these cancellations are not evidence of a current code failure.
+
+The latest build workflow inspected is the teaser/build-preflight workflow, not evidence of a completed 235-second main-episode render. No validated final MP4 artifact was reported by the latest run.
+
+## Current release blockers — reconfirmed
+
+The release remains **BLOCKED**. The inspected workflows establish code/manifest correctness and readiness evaluation only. They do not establish that the following gates have passed:
+
+1. Approved, hash-bound canonical Explorer character asset.
+2. Seven approved, hash-bound and decodable scene clips and stills.
+3. Named approval for the exact Egyptian Arabic voice WAVs and evidence of commercial-use rights.
+4. Reviewed Arabic and English subtitle tracks bound to their exact hashes.
+5. A rendered 235-second main-episode MP4 that passes full media validation.
+
+Next actions: complete the canonical character and scene assets; obtain voice-rights evidence and review the exact voice takes; generate dialogue-aligned subtitles from measured audio timings and approve their hashes; then rerun the main-episode gate and render only when every required input is approved. Do not treat a successful manifest/preflight job as a finished episode.
