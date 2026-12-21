@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EPISODE_PATH = ROOT / "episodes" / "episode-001.json"
+STATE_PATH = ROOT / "episodes" / "daily-story-state.json"
 REPORT_PATH = ROOT / "out" / "story-generation-report.json"
 API_URL = "https://api.inferway.ai/v1/chat/completions"
 MODEL = "qwen/qwen4-35b-a3b-uncensored"
@@ -70,6 +71,7 @@ def main() -> int:
     api_key = os.environ.get("INFERWAY_API_KEY", "").strip()
     if not api_key:
         report = {"provider": "existing-story-fallback", "model": None, "status": "FALLBACK_NO_API_KEY", "reason": "INFERWAY_API_KEY secret is not configured"}
+        EPISODE_PATH.write_text(json.dumps(original, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
         REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         print(json.dumps(report))
         return 0
@@ -111,6 +113,9 @@ Do not claim visual assets or voice are approved. creative_status must be STORY_
         content = body["choices"][0]["message"]["content"]
         episode = extract_json(content)
         validate_episode(episode)
+        expected_number = int(original.get("episode", 1)) + 1
+        if int(episode.get("episode", 0)) != expected_number:
+            raise ValueError(f"Model returned episode {episode.get('episode')}; expected {expected_number}")
         # Keep the series identity and the stable production bible from the canonical episode.
         episode["series"] = original["series"]
         episode["series_en"] = original.get("series_en", "Beyond the Frame")
@@ -134,7 +139,8 @@ Do not claim visual assets or voice are approved. creative_status must be STORY_
             "reason": f"{type(exc).__name__}: {str(exc)[:500]}",
             "approval": "EXISTING_STORY_ONLY"
         }
-        print(f"Inferway unavailable; retaining existing episode: {exc}", file=sys.stderr)
+        EPISODE_PATH.write_text(json.dumps(original, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        print(f"Inferway unavailable; retaining last valid story: {exc}", file=sys.stderr)
     REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False))
     return 0
