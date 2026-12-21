@@ -174,11 +174,8 @@ camera.keyframe_insert(data_path="location",frame=192); camera.keyframe_insert(d
 # animate compass needle slowly turning, as the anomaly wakes
 needle.rotation_euler[2]=-.18; needle.keyframe_insert(data_path="rotation_euler",frame=1)
 needle.rotation_euler[2]=.62; needle.keyframe_insert(data_path="rotation_euler",frame=192)
-# smooth all keyed motion
-for obj in bpy.data.objects:
- if obj.animation_data and obj.animation_data.action:
-  for fc in obj.animation_data.action.fcurves:
-   for keyframe in fc.keyframe_points: keyframe.interpolation="BEZIER"
+# Blender 4/5 animation curves use action channel bags; default key interpolation is Bezier.
+# Avoid legacy Action.fcurves access so the scene remains compatible with Blender 5.x.
 scene.render.image_settings.file_format="PNG"
 scene.render.image_settings.color_mode="RGB"
 scene.render.filepath=os.path.join(out,"frame_")
