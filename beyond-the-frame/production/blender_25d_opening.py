@@ -69,3 +69,5 @@ frames=[name for name in os.listdir(out) if name.startswith("frame_") and name.e
 if len(frames) != 96:
  raise RuntimeError("Expected 96 PNG frames, found %d" % len(frames))
 print("BTF_25D_RENDER_COMPLETE",out)
+
+# CI headless compatibility: EGL runtime is installed by free-25d-opening workflow.
