@@ -26,8 +26,8 @@ jobs:
           blender --background --factory-startup --python beyond-the-frame/production/blender_25d_opening.py -- --out /tmp/btf-opening
       - name: Encode H.264 preview
         run: |
-          test "$(find /tmp/btf-opening -maxdepth 1 -name "frame_*.png" | wc -l)" -eq 96
-          ffmpeg -y -framerate 24 -start_number 1 -i /tmp/btf-opening/frame_%04d.png -frames:v 96 -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart /tmp/btf-opening/episode-001-opening-proof.mp4
+          test "$(find /tmp/btf-opening -maxdepth 1 -name "frame_*.png" | wc -l)" -eq 192
+          ffmpeg -y -framerate 24 -start_number 1 -i /tmp/btf-opening/frame_%04d.png -frames:v 192 -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart /tmp/btf-opening/episode-001-opening-proof.mp4
           test -s /tmp/btf-opening/episode-001-opening-proof.mp4
           ffprobe -v error -show_entries format=duration -of default=nw=1 /tmp/btf-opening/episode-001-opening-proof.mp4
       - name: Upload preview
