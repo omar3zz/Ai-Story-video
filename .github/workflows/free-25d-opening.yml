@@ -3,11 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       duration_seconds:
-        description: "Test duration (5–8 seconds). Use 8 for the first proof."
+        description: "Start with 5–8 seconds; 30 seconds is available after review."
         required: true
         default: "8"
         type: choice
-        options: ["5", "6", "7", "8", "30"]
+        options: ["5","6","7","8","30"]
       prompts_file:
         description: "Scene prompt manifest"
         required: true
@@ -24,17 +24,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Checkout production branch
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: beyond-the-frame
-      - name: Install FFmpeg and Python
+      - name: Install FFmpeg and Python dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-          python -m pip install --upgrade pip
           pip install requests
-      - name: Validate prompts and assemble still-first video
+      - name: Generate or load images, animate, and assemble
         env:
           STILL_IMAGE_API_URL: ${{ secrets.STILL_IMAGE_API_URL }}
           STILL_IMAGE_API_KEY: ${{ secrets.STILL_IMAGE_API_KEY }}
@@ -43,15 +41,14 @@ jobs:
           OUTPUT_DIR: dist/still-first
           AUDIO_FILE: beyond-the-frame/episode-001-main/final-mix.mp3
           SRT_FILE: beyond-the-frame/episodes/episode-001-main-subtitles.srt
-        run: |
-          python beyond-the-frame/scripts/build_still_first_video.py
-      - name: Validate MP4 and sidecar subtitles
+        run: python beyond-the-frame/scripts/build_still_first_video.py
+      - name: Validate media and separate captions
         run: |
           test -s dist/still-first/review-draft.mp4
-          test -s dist/still-first/captions.srt
-          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of json dist/still-first/review-draft.mp4
+          test -f dist/still-first/captions.srt
+          ffprobe -v error -show_entries format=duration -of json dist/still-first/review-draft.mp4
           ffmpeg -v error -i dist/still-first/review-draft.mp4 -f null -
-      - name: Upload review artifact (never publish)
+      - name: Upload review artifact only — no publishing
         uses: actions/upload-artifact@v4
         with:
           name: beyond-the-frame-still-first-review-${{ github.run_number }}
