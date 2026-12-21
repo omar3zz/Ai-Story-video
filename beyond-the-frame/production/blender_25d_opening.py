@@ -24,7 +24,7 @@ scene.render.resolution_x=1280; scene.render.resolution_y=720; scene.render.reso
 scene.render.fps=24; scene.frame_start=1; scene.frame_end=192
 scene.world.color=(0.012,0.016,0.025)
 scene.view_settings.view_transform="Standard"
-scene.view_settings.look="AgX - Medium High Contrast" if "AgX - Medium High Contrast" in bpy.context.preferences.view is None else "Standard"
+scene.view_settings.view_transform="Standard"
 
 def mat(name,color,metal=0.0,rough=.7,emission=0.0):
  m=bpy.data.materials.new(name); m.diffuse_color=(*color,1); m.use_nodes=True
