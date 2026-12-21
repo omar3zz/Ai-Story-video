@@ -153,6 +153,37 @@ for i in range(26):
  o=uv("cyan dust mote %02d"%i,(r*math.cos(a),3.7+r*math.sin(a),z),(.018,.018,.018),cyan)
  o.location.z=z+.14; o.keyframe_insert(data_path="location",frame=1)
  o.location.z=z-.08; o.keyframe_insert(data_path="location",frame=192)
+# Back-facing Explorer blocking proxy: composition test only, NOT the approved canonical character.
+# Keep face hidden; wardrobe colors and backpack silhouette follow the locked design brief.
+jacket=mat("11 | explorer charcoal-brown travel jacket",(.105,.073,.052),.05,.82)
+shirt=mat("12 | explorer charcoal shirt",(.025,.031,.035),.02,.86)
+trousers=mat("13 | dark olive utility trousers",(.075,.082,.052),.0,.9)
+boots=mat("14 | dark hiking boots",(.025,.029,.03),.03,.82)
+pack=mat("15 | expedition backpack",(.065,.052,.039),.0,.9)
+hair=mat("16 | black wavy hair silhouette",(.012,.012,.013),.0,.95)
+# The proxy stands beyond the compass, looking toward the anomaly; camera sees only the back.
+hx,hy=1.25,1.75
+# boots and legs
+for side in (-1,1):
+    x=hx+side*.16
+    boot=uv("explorer boot proxy",(x,hy-.06,.12),(.15,.27,.12),boots)
+    leg=uv("explorer utility trouser leg",(x,hy,.48),(.13,.16,.43),trousers)
+# torso and jacket
+torso=uv("explorer jacket torso proxy",(hx,hy,1.18),(.34,.22,.48),jacket)
+shoulder=uv("explorer shoulder yoke",(hx,hy-.015,1.48),(.39,.23,.18),jacket)
+# arms hang naturally at the sides
+for side in (-1,1):
+    arm=uv("explorer jacket sleeve",(hx+side*.39,hy-.005,1.18),(.14,.17,.39),jacket)
+    hand=uv("explorer gloved hand proxy",(hx+side*.40,hy-.025,.79),(.105,.11,.12),boots)
+# head and hair remain turned away from camera
+neck=uv("explorer neck",(hx,hy,1.68),(.105,.12,.13),shirt)
+head=uv("explorer head silhouette",(hx,hy+.015,1.88),(.19,.18,.24),jacket)
+capless_hair=uv("explorer black hair silhouette",(hx,hy+.045,2.04),(.205,.19,.14),hair)
+# compact expedition pack and visible shoulder straps
+backpack=uv("explorer expedition backpack",(hx,hy+.205,1.25),(.29,.16,.39),pack)
+for side in (-1,1):
+    rod("backpack shoulder strap",(hx+side*.22,hy+.065,1.52),(hx+side*.17,hy-.16,1.02),.035,stone_edge)
+# no face, hand-held compass, or final rig is implied by this proxy.
 # lighting
 bpy.ops.object.light_add(type="AREA",location=(-6,-4,9))
 key=bpy.context.object; key.name="low warm desert key"; key.data.energy=1900; key.data.shape="DISK"; key.data.size=9
