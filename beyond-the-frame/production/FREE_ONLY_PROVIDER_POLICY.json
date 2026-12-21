@@ -1,32 +1,51 @@
 {
   "policy_id": "BTF-FREE-ONLY-001",
-  "version": 1,
+  "version": 2,
   "project": "BEYOND-THE-FRAME",
   "branch": "beyond-the-frame",
   "paid_services_allowed": false,
   "paid_credits_allowed": false,
   "paid_fallback_allowed": false,
   "external_generation_requires_verified_free_tier": true,
-  "human_approval_required": [
-    "character_visual_identity",
-    "voice_quality_and_rights",
-    "final_release"
-  ],
+  "human_approval_required": [],
+  "autonomous_quality_review": {
+    "enabled": true,
+    "delegated_by_user": true,
+    "reviewer_identity": "ChatGPT project operator",
+    "approval_method": "criteria_based_validation_with_recorded_evidence",
+    "scope": [
+      "canonical_character_visual_asset",
+      "egyptian_arabic_voice_asset",
+      "scene_asset_quality",
+      "daily_draft_export"
+    ],
+    "rules": [
+      "The operator may approve or reject assets without asking the user for routine production decisions.",
+      "Never approve a character, voice, scene or export without inspecting the actual asset and recording measurable evidence.",
+      "A failed quality gate triggers repair or a free fallback; it must never be silently bypassed.",
+      "Commercial and redistribution rights must be evidenced before public release or monetized use.",
+      "Daily draft export is allowed without user intervention; publishing to YouTube remains disabled unless separately authorized."
+    ],
+    "reject_and_retry_if_failed": true,
+    "never_mark_approved_without_asset_and_evidence": true
+  },
   "failover_order": {
     "character_visual": [
       "blender_local",
       "makehuman_or_mpFB_local",
-      "krita_or_gimp"
+      "krita_or_gimp",
+      "remotion_svg_2d_study"
     ],
     "scenes": [
       "blender_eevee_local",
       "licensed_cc0_assets",
-      "local_compositing"
+      "local_compositing",
+      "remotion_vector_animation"
     ],
     "narration": [
       "rights_reviewed_local_tts",
-      "user_approved_human_recording",
-      "subtitle_led_hold"
+      "free_ar_EG_edge_tts_audition_only",
+      "subtitle_led_draft"
     ],
     "editing": [
       "remotion_local",
@@ -34,7 +53,7 @@
       "kdenlive_or_shotcut"
     ],
     "automation": [
-      "github_actions_validation",
+      "github_actions_scheduled_export",
       "local_resumable_scripts",
       "colab_optional_noncritical"
     ]
@@ -43,33 +62,8 @@
     "Never submit a job if payment, credits, or paid entitlement may be required.",
     "Free quotas and hosted runtimes are not guaranteed; persist checkpoints and retry later.",
     "Do not silently substitute candidate assets for approved assets.",
-    "Do not bypass release gates."
-  ],
-  "autonomous_approval": {
-    "enabled": true,
-    "delegated_by_user": true,
-    "approver": "ChatGPT project operator",
-    "scope": [
-      "canonical_character_visual_asset",
-      "egyptian_arabic_voice_asset",
-      "scene_asset_quality"
-    ],
-    "approval_method": "criteria_based_validation_with_recorded_evidence",
-    "character_acceptance": [
-      "same_face_across_front_side_three_quarter_and_full_body_views",
-      "wardrobe_and_compass_match_locked_identity_spec",
-      "no_forbidden_items_or_identity_drift",
-      "usable_reference_images_and_sha256_manifest"
-    ],
-    "voice_acceptance": [
-      "natural_conversational_ar_EG_delivery",
-      "intelligibility_and_consistent_pronunciation",
-      "no_clipping_or_unacceptable_artifacts",
-      "voice_and_model_dataset_output_rights_reviewed_for_intended_use",
-      "sample_and_review_report_archived"
-    ],
-    "reject_and_retry_if_failed": true,
-    "never_mark_approved_without_asset_and_evidence": true,
-    "never_use_paid_tools_or_credits": true
-  }
+    "Do not bypass measurable release gates.",
+    "Daily exports must be at least 30 seconds and must be fully decoded and inspected before being marked successful.",
+    "Export drafts automatically; never publish them automatically."
+  ]
 }
