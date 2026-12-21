@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a Pinterest Pin draft and optionally publish it using Pinterest API v5."""
 from __future__ import annotations
-import base64, json, os, urllib.error, urllib.request
+import base64, json, os, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -31,6 +31,11 @@ def main():
          "destination_url":os.getenv("PINTEREST_VIDEO_URL","").strip(),
          "status":"DRAFT_READY_FOR_REVIEW"}
     (OUT/"pin-draft.json").write_text(json.dumps(pin,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    topics=[("environment","mystic sci-fi desert cinematic environment concept art"),("lighting","cinematic teal amber volumetric lighting mystery film"),("character","stylized 2D male explorer character turnaround travel jacket"),("props","antique brass compass glowing portal prop design"),("composition","cinematic storyboard framing 2D animated mystery scene")]
+    lines=["# Pinterest visual research — "+series,"","Inspiration only: do not reuse third-party images in production without a suitable license.",""]
+    for label,query in topics:
+        lines.append(f"- **{label}:** https://www.pinterest.com/search/pins/?q="+urllib.parse.quote(query))
+    (OUT/"research-searches.md").write_text("\\n".join(lines)+"\\n",encoding="utf-8")
     token=os.getenv("PINTEREST_ACCESS_TOKEN","").strip()
     cover=OUT/"episode-cover.jpg"
     if not token or not cover.is_file():
