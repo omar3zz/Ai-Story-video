@@ -1,0 +1,21 @@
+{
+  "status": "PENDING_REVIEW",
+  "reviewer": "",
+  "voice_model": "tiny-voca-neural-egyptian-code-switching",
+  "voice_id": "arzcs_male",
+  "artifact": "egyptian-narration-preview.wav",
+  "audio_review": {
+    "pronunciation": "PENDING",
+    "egyptian_dialect": "PENDING",
+    "naturalness": "PENDING",
+    "pacing": "PENDING",
+    "noise_and_clipping": "PENDING",
+    "overall_quality": "PENDING"
+  },
+  "usage_rights": {
+    "commercial_use_cleared": false,
+    "evidence": "",
+    "synthetic_voice_disclosure": true
+  },
+  "decision": "PENDING"
+}
