@@ -46,9 +46,22 @@ audio=Path(os.getenv("AUDIO_FILE","")); final=OUT/"review-draft.mp4"; cmd=["ffmp
 if audio.is_file(): cmd+=["-i",str(audio),"-map","0:v:0","-map","1:a:0","-c:a","aac","-b:a","192k","-shortest"]
 else: cmd+=["-map","0:v:0","-an"]
 cmd+=["-c:v","copy","-movflags","+faststart",str(final)]; run(cmd)
-srt=Path(os.getenv("SRT_FILE","")); dest=OUT/"captions.srt"
-if srt.is_file(): shutil.copy2(srt,dest)
-else: dest.write_text("",encoding="utf-8")
+dest=OUT/"captions.srt"; srt=Path(os.getenv("SRT_FILE",""))
+if srt.is_file():
+ shutil.copy2(srt,dest)
+else:
+ subjson=Path(os.getenv("SUBTITLE_JSON","beyond-the-frame/episodes/episode-001-main-subtitles.json"))
+ if subjson.is_file():
+  cues=json.loads(subjson.read_text(encoding="utf-8")).get("cues",[])
+  def stamp(t):
+   ms=round(float(t)*1000); h,ms=divmod(ms,3600000); m,ms=divmod(ms,60000); sec,ms=divmod(ms,1000)
+   return f"{h:02}:{m:02}:{sec:02},{ms:03}"
+  lines=[]
+  for idx,c in enumerate(cues,1):
+   ar=c.get("arabic_text","").strip(); en=c.get("english_text","").strip()
+   lines += [str(idx),f"{stamp(c.get('start_seconds',0))} --> {stamp(c.get('end_seconds',0))}",ar+"\\n"+en,""]
+  dest.write_text("\\n".join(lines),encoding="utf-8")
+ else: dest.write_text("",encoding="utf-8")
 report["audio_attached"]=audio.is_file(); report["srt_separate"]=True; report["note"]="SRT is not burned into video; attach in CapCut or apply a verified Arabic font later."
 (OUT/"production-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print("ASSEMBLY_OK",final)
