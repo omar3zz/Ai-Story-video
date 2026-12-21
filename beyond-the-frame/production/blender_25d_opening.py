@@ -61,10 +61,7 @@ s.view_settings.view_transform="Standard"
 # Keep the default display look for compatibility across packaged Blender builds.
 # restrained slow camera push, focus is the compass
 cam.keyframe_insert(data_path="location",frame=1); cam.location.x=4.2; cam.location.y=-9.5; cam.keyframe_insert(data_path="location",frame=96)
-for f in s.objects:
- if f.animation_data and f.animation_data.action:
-  for fc in f.animation_data.action.fcurves:
-   for k in fc.keyframe_points: k.interpolation="BEZIER"
+# Blender default keyframe interpolation is retained for API compatibility.
 s.render.image_settings.file_format="PNG"; s.render.filepath=os.path.join(out,"frame_")
 # Render the complete PNG sequence; workflow encodes it only after validating frames.
 s.render.filepath=os.path.join(out,"frame_"); bpy.ops.render.render(animation=True)
