@@ -1,0 +1,38 @@
+name: Free 2.5D opening proof
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/free-25d-opening.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: beyond-the-frame
+      - name: Install free open-source renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxrender1 libxkbcommon0
+      - name: Render deterministic 2.5D environment and compass proof
+        run: |
+          mkdir -p /tmp/btf-opening
+          blender --background --factory-startup --python beyond-the-frame/production/blender_25d_opening.py -- --out /tmp/btf-opening
+      - name: Encode and validate watermark-free H.264 preview
+        run: |
+          test "$(find /tmp/btf-opening -maxdepth 1 -name "frame_*.png" | wc -l)" -eq 192
+          ffmpeg -y -framerate 24 -start_number 1 -i /tmp/btf-opening/frame_%04d.png -frames:v 192 -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart /tmp/btf-opening/episode-001-opening-environment-proof.mp4
+          test -s /tmp/btf-opening/episode-001-opening-environment-proof.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate -show_entries format=duration -of default=nw=1 /tmp/btf-opening/episode-001-opening-environment-proof.mp4
+          ffmpeg -v error -i /tmp/btf-opening/episode-001-opening-environment-proof.mp4 -f null -
+      - name: Upload preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: btf-free-25d-opening-environment-proof
+          path: /tmp/btf-opening/episode-001-opening-environment-proof.mp4
+          retention-days: 14
