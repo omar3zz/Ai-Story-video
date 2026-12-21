@@ -93,7 +93,8 @@ Do not claim visual assets or voice are approved. creative_status must be STORY_
     payload = json.dumps({
         "model": MODEL,
         "stream": False,
-        "temperature": 0.85,
+        "temperature": 0.25,
+        "response_format": {"type": "json_object"},
         "max_tokens": 5000,
         "messages": [
             {"role": "system", "content": system},
@@ -110,7 +111,12 @@ Do not claim visual assets or voice are approved. creative_status must be STORY_
             body = json.loads(response.read().decode("utf-8"))
         if body.get("error"):
             raise RuntimeError(body["error"].get("message", "Inferway returned an API error"))
-        content = body["choices"][0]["message"]["content"]
+        message = body["choices"][0]["message"]
+        content = message.get("content") or ""
+        if isinstance(content, list):
+            content = "".join(part.get("text", "") for part in content if isinstance(part, dict))
+        if not isinstance(content, str) or not content.strip():
+            raise ValueError("Inferway returned empty/non-text content")
         episode = extract_json(content)
         validate_episode(episode)
         expected_number = int(original.get("episode", 1)) + 1
@@ -141,7 +147,7 @@ Do not claim visual assets or voice are approved. creative_status must be STORY_
             "reason": f"{type(exc).__name__}: {str(exc)[:500]}",
             "approval": "EXISTING_STORY_ONLY"
         }
-        EPISODE_PATH.write_text(json.dumps(original, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        EPISODE_PATH.write_text(json.dumps(original, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"Inferway unavailable; retaining last valid story: {exc}", file=sys.stderr)
     REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False))
