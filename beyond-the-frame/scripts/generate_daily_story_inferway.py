@@ -65,7 +65,8 @@ def validate_episode(data: dict) -> None:
 
 def main() -> int:
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    original = json.loads(EPISODE_PATH.read_text(encoding="utf-8"))
+    base_episode = json.loads(EPISODE_PATH.read_text(encoding="utf-8"))
+    original = json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else base_episode
     api_key = os.environ.get("INFERWAY_API_KEY", "").strip()
     if not api_key:
         report = {"provider": "existing-story-fallback", "model": None, "status": "FALLBACK_NO_API_KEY", "reason": "INFERWAY_API_KEY secret is not configured"}
