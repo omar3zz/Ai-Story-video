@@ -11,7 +11,7 @@ from pathlib import Path
 import requests
 
 ROOT = Path.cwd()
-OUT = Path(os.getenv("OUTPUT_DIR", "dist/still-first"))
+OUT = Path(os.getenv("OUTPUT_DIR", "dist/still-first")).resolve()
 ASSETS = OUT / "scene-assets"
 OUT.mkdir(parents=True, exist_ok=True)
 ASSETS.mkdir(parents=True, exist_ok=True)
