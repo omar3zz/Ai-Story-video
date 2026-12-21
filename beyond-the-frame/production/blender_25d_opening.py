@@ -42,14 +42,52 @@ for i in range(7):
 # horizon monoliths
 for x,h in [(-7,2.6),(-5,1.7),(6,2.2),(8,3.1)]:
  cube("Buried standing stone",(x,5,-.05),(.45,.65,h),stone,.12)
-# explorer graphic silhouette, deliberate non-canonical proxy
-uv("Explorer head",(0.15,-1.05,.65),(.34,.34,.42),dark)
-body=uv("Explorer jacket torso",(0,-1.1,.0),(.48,.35,.72),dark); body.rotation_euler[1]=-.2
-# bent legs
-for x,ang in [(-.25,-.6),(.28,.85)]:
- leg=cube("Kneeling trouser silhouette",(x,-1.12,-.58),(.25,.28,.95),dark,.09); leg.rotation_euler[1]=ang
-# arms reach toward compass
-arm=cube("Reaching arm",(.58,-.72,-.02),(.9,.2,.2),dark,.08); arm.rotation_euler[1]=-.25
+# Stylized 2.5D explorer proxy: readable travel outfit, still NOT the canonical face asset.
+jacket=mat("Explorer charcoal-brown field jacket",(.12,.075,.045),.05,.82)
+trousers=mat("Explorer dark olive utility trousers",(.075,.09,.055),0,.9)
+skin=mat("Warm olive skin",(.38,.22,.14),0,.8)
+hair=mat("Black wavy hair",(.012,.009,.008),0,.95)
+boots=mat("Dark hiking boots",(.025,.03,.028),.05,.85)
+strap=mat("Canvas backpack and straps",(.09,.055,.03),0,.95)
+def rod(name,p1,p2,r,material):
+ mid=(Vector(p1)+Vector(p2))/2
+ vec=Vector(p2)-Vector(p1)
+ bpy.ops.mesh.primitive_cylinder_add(vertices=20,radius=r,depth=vec.length,location=mid)
+ o=bpy.context.object; o.name=name; o.data.materials.append(material)
+ o.rotation_euler=vec.to_track_quat("Z","Y").to_euler()
+ bevel=o.modifiers.new("Soft cloth edges","BEVEL"); bevel.width=min(r*.35,.06); bevel.segments=2
+ return o
+# Backpack sits behind the torso; straps remain visible over the jacket.
+cube("Explorer canvas backpack",(-.12,-.82,.12),(.62,.30,.86),strap,.14)
+# Torso and layered jacket silhouette.
+torso=uv("Explorer field jacket",(0,-1.08,.03),(.52,.34,.72),jacket); torso.rotation_euler[1]=-.12
+cube("Jacket front panel",(.12,-1.405,.10),(.36,.035,.78),jacket,.045)
+rod("Left backpack strap",(-.32,-1.34,.55),(-.25,-1.40,-.30),.055,strap)
+rod("Right backpack strap",(.27,-1.34,.55),(.30,-1.40,-.30),.055,strap)
+# Raised collar and shoulder seams.
+rod("Raised jacket collar",(-.22,-1.38,.62),(.20,-1.38,.62),.09,jacket)
+# Head, neck and hair mass; intentionally generic until the approved reference is rebuilt.
+uv("Explorer neck",(0,-1.08,.72),(.17,.18,.22),skin)
+uv("Explorer face",(0,-1.12,1.02),(.29,.27,.38),skin)
+uv("Explorer swept black hair",(-.025,-1.10,1.29),(.32,.29,.20),hair)
+uv("Explorer hair side lock",(-.25,-1.20,1.12),(.10,.18,.24),hair)
+uv("Explorer hair rear lock",(.22,-.92,1.10),(.12,.18,.25),hair)
+# Beard shadow and nose add a readable profile without claiming a final likeness.
+uv("Short beard silhouette",(0,-1.34,.88),(.23,.075,.13),hair)
+uv("Nose",(0,-1.385,1.02),(.055,.065,.09),skin)
+# Utility trousers, bent knees and hiking boots.
+rod("Left utility trouser",(-.22,-1.10,-.35),(-.48,-1.12,-.95),.16,trousers)
+rod("Right utility trouser",(.20,-1.10,-.35),(.42,-1.10,-.88),.16,trousers)
+uv("Left hiking boot",(-.50,-1.22,-.99),(.25,.34,.13),boots)
+uv("Right hiking boot",(.45,-1.20,-.93),(.25,.34,.13),boots)
+# Reaching arm toward the compass, with sleeve and hand.
+rod("Explorer right jacket sleeve",(.32,-1.10,.35),(.83,-.72,.03),.14,jacket)
+uv("Explorer right hand",(.92,-.67,.02),(.13,.12,.11),skin)
+rod("Explorer left jacket sleeve",(-.36,-1.10,.32),(-.62,-.82,-.03),.13,jacket)
+uv("Explorer left hand",(-.66,-.78,-.08),(.11,.12,.10),skin)
+# Small field details: chest pocket and belt.
+cube("Jacket chest pocket",(.20,-1.435,.28),(.18,.035,.20),strap,.025)
+cube("Explorer utility belt",(0,-1.39,-.38),(.70,.06,.09),strap,.025)
 # large readable brass compass prop
 bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=.72, depth=.16, location=(1.35,-.35,-.15)); comp=bpy.context.object; comp.name="Hero brass compass"; comp.data.materials.append(brass)
 for v in comp.data.polygons: v.use_smooth=True
