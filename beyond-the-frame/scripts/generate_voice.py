@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VOICE_ROOT = ROOT / "production" / "voice" / "episode-001"
-REVIEW = VOICE_ROOT / "voice_review.json"
+REVIEW = ROOT / "production" / "voice_review.json"
 BEATS = 8
 
 
@@ -25,11 +25,11 @@ def main():
     if not ffmpeg:
         raise SystemExit("FFmpeg is required to assemble the approved voice takes.")
     if not REVIEW.is_file():
-        raise SystemExit("voice_review.json is missing. Run the documented audition and obtain human approval first.")
+        raise SystemExit("production/voice_review.json is missing. Run the documented audition and obtain human approval first.")
 
     review = json.loads(REVIEW.read_text(encoding="utf-8"))
     if review.get("status") != "APPROVED" or not str(review.get("reviewer", "")).strip():
-        raise SystemExit("Voice review is not explicitly approved by a named human reviewer.")
+        raise SystemExit("Voice review is not explicitly approved for production by a named reviewer.")
     rights = review.get("usage_rights", {})
     if rights.get("commercial_use_cleared") is not True or not str(rights.get("evidence", "")).strip():
         raise SystemExit("Commercial-use rights are not explicitly cleared with evidence. Use an owned recording or verify the complete voice-service/model terms before release.")
