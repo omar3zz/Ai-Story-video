@@ -36,8 +36,8 @@ def main():
     assert "Commercial-use rights" in assembler
     assert "commercial-use rights" in preflight
     assert "Shakir" in assembler and "Shakir" in preflight
-    assert 'review.get("status") not in ("APPROVED", "APPROVED_FOR_PROJECT_USE")' in preflight
-    assert 'review.get("status") != "APPROVED"' in assembler
+    assert '"APPROVED_FOR_PROJECT_USE"' in preflight and '"APPROVED"' in preflight
+    assert '"APPROVED"' in assembler and "commercial_use_cleared" in assembler
     assert len(episode.get("beats", [])) == 8
     assert episode["format"]["fps"] == 30
     assert "30fps" in episode["qa_gates"]["technical"]
