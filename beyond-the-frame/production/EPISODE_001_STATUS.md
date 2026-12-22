@@ -76,3 +76,31 @@ The release remains **BLOCKED**. The inspected workflows establish code/manifest
 5. A rendered 235-second main-episode MP4 that passes full media validation.
 
 Next actions: complete the canonical character and scene assets; obtain voice-rights evidence and review the exact voice takes; generate dialogue-aligned subtitles from measured audio timings and approve their hashes; then rerun the main-episode gate and render only when every required input is approved. Do not treat a successful manifest/preflight job as a finished episode.
+
+## Automation review — 2026-12-22
+
+Latest observed branch activity and release checks:
+
+- NAMAA Egyptian TTS audition: **workflow succeeded** — [run 50989808882](https://github.com/omar3zz/Ai-Story-video/actions/runs/50989808882), commit `663231ff9fbd0762cb6d52ecb1ab013608e31e11`. All job steps completed, including audio validation and upload of review-only artifact `beyond-the-frame-namaa-egyptian-voice-audition` (artifact ID `17517079652`, 716,492 bytes, not expired at inspection).
+- A second NAMAA audition also succeeded — [run 50989778507](https://github.com/omar3zz/Ai-Story-video/actions/runs/50989778507), commit `e2339f8b384521335bfef51124d596664cf4520e`. It uploaded a separate review-only artifact (ID `17518251325`, 720,034 bytes, not expired at inspection). Workflow success and artifact presence do not establish listening approval, voice identity suitability, dataset provenance or commercial rights.
+- Free Egyptian Arabic teaser voice audition: **workflow succeeded** — [run 50987273860](https://github.com/omar3zz/Ai-Story-video/actions/runs/50987273860), commit `c6541f85c746ab0530ba51145535e560fc56df67`. All generation, WAV/SRT validation and review-only artifact upload steps completed (artifact ID `17517477840`). This is an eight-beat teaser audition, not the 235-second main episode narration.
+- Latest observed code/manifest quality run: **PASSED** — [run 50915350213](https://github.com/omar3zz/Ai-Story-video/actions/runs/50915350213), commit `1ca81824b5c8fa4b9a652fd4b62ca067f726b924`. Dependency installation, Remotion type-check, Python compilation, episode JSON, subtitle timing/manifest, voice handoff and story format checks succeeded.
+- Latest observed episode build/preflight: [run 50915350171](https://github.com/omar3zz/Ai-Story-video/actions/runs/50915350171), same commit. Manifest and readiness checks passed, but Remotion install, render composition type-check, approved-footage staging, voice assembly, render, media validation and artifact publication were **SKIPPED**. No MP4 was produced by this run.
+- Earlier voice-preview failures: [run 50914443595](https://github.com/omar3zz/Ai-Story-video/actions/runs/50914443595) and [run 50914409200](https://github.com/omar3zz/Ai-Story-video/actions/runs/50914409200) failed at WAV validation after narration generation; artifact upload was skipped. Later separate audition workflows succeeded, but these failures remain historical failed attempts rather than proof of a current pipeline regression.
+
+## Release gate reconfirmation — 2026-12-22
+
+- The repository's root voice review record remains `PENDING_REVIEW`; reviewer is blank, all listening criteria are pending, and `commercial_use_cleared` is false with no evidence.
+- The technical review record for the Tiny-Voca audition explicitly says `TECHNICAL_QA_ONLY_NOT_APPROVED`; objective signal checks do not establish naturalness or rights clearance.
+- `HERO_ASSET_MANIFEST.json` still says `NO_APPROVED_CANONICAL_VISUAL_ASSET`. The listed dressed hero candidate was rejected after visual QA; the MPFB2 base rig is prototype-only.
+- The latest observed build/preflight still skipped render and final artifact publication. No validated 235-second main-episode MP4 is evidenced by these runs.
+
+Next actions:
+1. Inspect and listen to the two NAMAA review artifacts and teaser audition; record a decision only against the exact selected artifact and its measured SHA-256. Keep review pending until an actual reviewer decision is recorded.
+2. Establish documented model, dataset and output-use rights for whichever voice candidate is selected; do not infer commercial clearance from a successful free Space run.
+3. Replace the rejected hero candidate with a visually compliant canonical master, then bind approval to its exact file hash.
+4. Produce and inspect seven scene assets using that same master identity.
+5. Generate dialogue-aligned main-episode subtitles from measured per-line audio timing, review both languages and bind approval to their exact hashes.
+6. Re-run the main-episode readiness gate. Render only after every release gate passes; validate the resulting MP4's duration, frame rate, dimensions, audio streams and full decode before considering publication.
+
+The release remains **BLOCKED**. No approval, rights clearance, final main-episode render or YouTube publication is inferred from the successful audition workflows.
