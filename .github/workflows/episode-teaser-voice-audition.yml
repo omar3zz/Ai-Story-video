@@ -1,0 +1,146 @@
+name: Free Egyptian Arabic Episode 01 teaser voice audition (review only)
+
+on:
+  push:
+    branches: [beyond-the-frame]
+    paths:
+      - ".github/workflows/episode-teaser-voice-audition.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: btf-episode-teaser-voice-audition
+  cancel-in-progress: false
+
+jobs:
+  teaser-voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          ref: beyond-the-frame
+
+      - name: Install free CPU TTS dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake build-essential ffmpeg
+          python -m pip install --upgrade pip
+          pip install numpy soundfile huggingface_hub
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Download and compile Egyptian phonemizer
+        run: |
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          snapshot_download(
+              repo_id="oddadmix/tiny-voca-neural-egyptian-code-switching",
+              local_dir="dist/egyptian-tts/model"
+          )
+          PY
+          mkdir -p dist/egyptian-tts/model/espeak-arz
+          tar xzf dist/egyptian-tts/model/espeak-ng-arz.tar.gz -C dist/egyptian-tts/model/espeak-arz
+          cmake -S dist/egyptian-tts/model/espeak-arz -B dist/egyptian-tts/model/espeak-arz/build -DCMAKE_BUILD_TYPE=Release -DUSE_LIBPCAUDIO=OFF -DUSE_LIBSONIC=OFF -DUSE_MBROLA=OFF
+          cmake --build dist/egyptian-tts/model/espeak-arz/build -j2
+
+      - name: Generate full 8-beat Egyptian teaser audition and timed captions
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          import numpy as np
+          import soundfile as sf
+          root = Path.cwd()
+          model_dir = (root / "dist/egyptian-tts/model").resolve()
+          os.environ["ARZ_ESPEAK_ROOT"] = str((model_dir / "espeak-arz/build").resolve())
+          os.environ["DIZIONE_DATA"] = str((model_dir / "phonemizer").resolve())
+          sys.path.insert(0, str(model_dir / "code"))
+          import tiny_voca_neural as tvn
+
+          episode = json.loads((root / "beyond-the-frame/episodes/episode-001.json").read_text(encoding="utf-8"))
+          beats = episode["beats"]
+          if len(beats) != 8 or any(not b.get("narration") for b in beats):
+              raise SystemExit("Expected exactly eight non-empty Egyptian Arabic teaser narration beats")
+
+          voice = "arzcs_male"
+          model = tvn.load(str(model_dir / "tiny-voca-neural-egyptian-code-switching.pt"))
+          out = root / "dist/episode-001-teaser-voice"
+          out.mkdir(parents=True, exist_ok=True)
+          sample_rate = 24000
+          gap = np.zeros(int(sample_rate * 0.16), dtype=np.float32)
+          pieces, cues, cursor = [], [], 0.0
+
+          def srt_time(seconds):
+              ms = round(seconds * 1000)
+              h, ms = divmod(ms, 3600000)
+              m, ms = divmod(ms, 60000)
+              s, ms = divmod(ms, 1000)
+              return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+          for index, beat in enumerate(beats, start=1):
+              audio = np.asarray(tvn.speak(model, beat["narration"], voice, speed=0.98), dtype=np.float32).reshape(-1)
+              if not len(audio) or not np.isfinite(audio).all():
+                  raise SystemExit(f"Invalid generated audio for beat {index}")
+              sf.write(out / f"beat-{index:02d}.wav", audio, sample_rate, subtype="PCM_16")
+              duration = len(audio) / sample_rate
+              start, end = cursor, cursor + duration
+              cues.append({
+                  "beat": beat["id"], "start_seconds": round(start, 3),
+                  "end_seconds": round(end, 3), "duration_seconds": round(duration, 3),
+                  "text_ar": beat["narration"], "text_en": beat.get("narration_en", "")
+              })
+              pieces.append(audio)
+              cursor = end
+              if index < len(beats):
+                  pieces.append(gap)
+                  cursor += len(gap) / sample_rate
+
+          mix = np.concatenate(pieces)
+          mix_path = out / "episode-001-teaser-egyptian-male-review.wav"
+          sf.write(mix_path, mix, sample_rate, subtype="PCM_16")
+          srt = []
+          for i, cue in enumerate(cues, start=1):
+              srt.append(
+                  f"{i}\\n{srt_time(cue['start_seconds'])} --> {srt_time(cue['end_seconds'])}\\n"
+                  f"{cue['text_ar']}\\n"
+              )
+          (out / "episode-001-teaser-ar.srt").write_text("\\n".join(srt), encoding="utf-8")
+          report = {
+              "status": "GENERATED_REVIEW_ONLY_NOT_APPROVED",
+              "episode": "episode-001",
+              "voice_model": "oddadmix/tiny-voca-neural-egyptian-code-switching",
+              "voice_id": voice,
+              "model_weights_and_python_code_license": "Apache-2.0",
+              "bundled_egyptian_espeak_license": "GPL-3.0",
+              "sample_rate": sample_rate,
+              "channels": 1,
+              "duration_seconds": round(len(mix) / sample_rate, 3),
+              "beats": cues,
+              "human_audio_review": "PENDING",
+              "commercial_use_cleared": False,
+              "synthetic_voice_disclosure_required": True,
+              "publish_enabled": False
+          }
+          (out / "voice-audition-report.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
+          )
+          print(json.dumps({"status": report["status"], "duration_seconds": report["duration_seconds"], "beats": len(cues)}, ensure_ascii=False))
+          PY
+
+      - name: Validate WAV and SRT outputs
+        run: |
+          test -s dist/episode-001-teaser-voice/episode-001-teaser-egyptian-male-review.wav
+          test -s dist/episode-001-teaser-voice/episode-001-teaser-ar.srt
+          ffprobe -v error -show_entries stream=codec_name,sample_rate,channels -show_entries format=duration -of json dist/episode-001-teaser-voice/episode-001-teaser-egyptian-male-review.wav
+          ffmpeg -v error -i dist/episode-001-teaser-voice/episode-001-teaser-egyptian-male-review.wav -f null -
+
+      - name: Upload review-only voice artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: beyond-the-frame-episode-001-teaser-egyptian-voice-review
+          path: dist/episode-001-teaser-voice/
+          if-no-files-found: error
+          retention-days: 14
