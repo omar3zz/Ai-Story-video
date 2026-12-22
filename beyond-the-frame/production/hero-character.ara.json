@@ -8,19 +8,19 @@
     "seed": 2069,
     "gender": 1,
     "ageYears": 24,
-    "muscle": 0.56,
+    "muscle": 0.58,
     "weight": 0.46,
     "height": 0.58,
-    "proportions": 0.52,
+    "proportions": 0.5,
     "african": 0.28,
     "asian": 0.08,
     "caucasian": 0.64,
-    "skin": "auto",
+    "skin": "young_caucasian_male",
     "skinTint": "#A9785D",
     "eyes": "darkbrown",
     "hair": "short02",
     "hairColor": "#090807",
-    "facialHair": "stubble",
+    "facialHair": "short_beard",
     "beardColor": "#090807",
     "makeup": 0,
     "outfit": "none",
@@ -29,27 +29,18 @@
     "bottom": "cargo_pants",
     "shoes": "combat_boots",
     "hat": "none",
-    "accessories": [
-      "belt",
-      "watch"
-    ],
+    "accessories": ["belt", "watch"],
     "garmentStyles": {
-      "fatigue_shirt": {
-        "pattern": "solid",
-        "color": "#332820",
-        "color2": "#211B18"
-      },
-      "overcoat": {
-        "pattern": "solid",
-        "color": "#49372B",
-        "color2": "#211B18"
-      },
-      "cargo_pants": {
-        "pattern": "solid",
-        "color": "#252629",
-        "color2": "#17181A"
-      }
+      "fatigue_shirt": {"pattern": "solid", "color": "#332820", "color2": "#211B18"},
+      "overcoat": {"pattern": "solid", "color": "#49372B", "color2": "#211B18"},
+      "cargo_pants": {"pattern": "solid", "color": "#252629", "color2": "#17181A"}
     },
-    "carry": "backpack"
+    "carry": "none",
+    "rig": "full",
+    "faceBones": true,
+    "faceShapes": true,
+    "speechShapes": true,
+    "expression": "determined",
+    "restPose": "A"
   }
 }
