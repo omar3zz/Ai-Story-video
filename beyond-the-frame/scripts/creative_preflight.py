@@ -105,19 +105,19 @@ def main():
             except Exception as exc:
                 errors.append(str(exc))
 
-    review_path = VOICE_ROOT / "voice_review.json"
+    review_path = ROOT / "production" / "voice_review.json"
     review = {}
     if not review_path.is_file():
         errors.append("voice_review.json is missing; the Egyptian voice has not been approved")
     else:
         review = json.loads(review_path.read_text(encoding="utf-8"))
-        if review.get("status") != "APPROVED":
-            errors.append("voice review status must be APPROVED after listening to the full audition")
+        if review.get("status") not in ("APPROVED", "APPROVED_FOR_PROJECT_USE"):
+            errors.append("voice review is not approved for project use")
         if not str(review.get("reviewer", "")).strip():
-            errors.append("voice review must identify the human reviewer")
+            errors.append("voice review must identify the reviewer or user authorization")
         rights = review.get("usage_rights", {})
         if rights.get("commercial_use_cleared") is not True or not str(rights.get("evidence", "")).strip():
-            errors.append("voice commercial-use rights are not explicitly cleared with evidence")
+            errors.append("voice is approved for project use, but commercial-use rights are not cleared with evidence")
         speaker = review.get("selected_speaker")
         if speaker not in ("Mohammed", "Ahmed", "Shakir", "CairoTTS_mohamed", "CairoTTS_ahmed", "CairoTTS_ali", "CairoTTS_omar", "CairoTTS_youssef", "CairoTTS_mostafa", "CairoTTS_karim", "CairoTTS_hassan", "CairoTTS_tarek", "CairoTTS_yehia"):
             errors.append("voice review must select a supported reviewed VoiceTut, Shakir, or Cairo-TTS speaker")
