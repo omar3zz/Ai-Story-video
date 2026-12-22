@@ -1,4 +1,5 @@
 name: NAMAA Egyptian TTS audition (free Space, review only)
+# Trigger this isolated audition only; no production render or publishing.
 
 on:
   push:
