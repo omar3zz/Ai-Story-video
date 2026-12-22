@@ -1,0 +1,112 @@
+name: NAMAA Egyptian TTS audition (free Space, review only)
+
+on:
+  push:
+    branches: [beyond-the-frame]
+    paths:
+      - ".github/workflows/namaa-egyptian-voice-audition.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: btf-namaa-egyptian-audition
+  cancel-in-progress: false
+
+jobs:
+  namaa-audition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+        with:
+          ref: beyond-the-frame
+
+      - name: Install free client and audio tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          pip install gradio_client==1.10.0 soundfile numpy
+
+      - name: Generate identical Egyptian narration through public NAMAA Space
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import numpy as np
+          import soundfile as sf
+          from gradio_client import Client
+
+          episode = json.loads(Path("beyond-the-frame/episodes/episode-001.json").read_text(encoding="utf-8"))
+          narration = " ".join(beat["narration"].strip() for beat in episode["beats"])
+          client = Client("omarelshehy/NAMAA-Egyptian-Voice", verbose=True)
+          result = client.predict(
+              text_input=narration,
+              audio_prompt_path_input=None,
+              exaggeration_input=0.5,
+              temperature_input=0.8,
+              seed_num_input=0,
+              cfgw_input=0.5,
+              api_name="/generate_tts_audio",
+          )
+
+          out = Path("dist/namaa-voice-audition")
+          out.mkdir(parents=True, exist_ok=True)
+          audio_path = None
+          if isinstance(result, str):
+              audio_path = Path(result)
+          elif isinstance(result, (tuple, list)) and len(result) == 2:
+              sample_rate, samples = result
+              samples = np.asarray(samples)
+              if samples.ndim == 2:
+                  samples = samples.mean(axis=1) if samples.shape[0] > samples.shape[1] else samples.mean(axis=0)
+              sf.write(out / "episode-001-teaser-namaa.wav", samples, int(sample_rate), subtype="PCM_16")
+          elif isinstance(result, dict):
+              candidate = result.get("path") or result.get("name")
+              if candidate:
+                  audio_path = Path(candidate)
+
+          target = out / "episode-001-teaser-namaa.wav"
+          if audio_path is not None:
+              if not audio_path.is_file():
+                  raise SystemExit(f"Gradio returned an audio path that does not exist: {audio_path}")
+              import shutil
+              shutil.copyfile(audio_path, target)
+          if not target.is_file() or target.stat().st_size < 1000:
+              raise SystemExit(f"Unexpected Gradio audio result: {type(result).__name__} {result!r}")
+
+          report = {
+              "status": "GENERATED_REVIEW_ONLY_NOT_APPROVED",
+              "episode": "episode-001",
+              "model": "NAMAA-Space/NAMAA-Egyptian-TTS",
+              "inference_space": "omarelshehy/NAMAA-Egyptian-Voice",
+              "inference_route": "public Hugging Face Space via Gradio",
+              "text_source": "beyond-the-frame/episodes/episode-001.json",
+              "voice_prompt": None,
+              "parameters": {"exaggeration": 0.5, "temperature": 0.8, "seed": 0, "cfg_weight": 0.5},
+              "audio_file": target.name,
+              "human_audio_review": "PENDING",
+              "commercial_use": "MIT model license; verify all upstream Space dependencies and attribution before release",
+              "synthetic_voice_disclosure_required": True,
+              "publish_enabled": False
+          }
+          (out / "voice-audition-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+          print(json.dumps({"status": report["status"], "bytes": target.stat().st_size}, ensure_ascii=False))
+          PY
+
+      - name: Validate and inspect generated audio
+        run: |
+          test -s dist/namaa-voice-audition/episode-001-teaser-namaa.wav
+          ffprobe -v error -show_entries stream=codec_name,sample_rate,channels -show_entries format=duration -of json dist/namaa-voice-audition/episode-001-teaser-namaa.wav
+          ffmpeg -v error -i dist/namaa-voice-audition/episode-001-teaser-namaa.wav -f null -
+
+      - name: Upload audition for manual review only
+        uses: actions/upload-artifact@v4
+        with:
+          name: beyond-the-frame-namaa-egyptian-voice-audition
+          path: dist/namaa-voice-audition/
+          if-no-files-found: error
+          retention-days: 14
