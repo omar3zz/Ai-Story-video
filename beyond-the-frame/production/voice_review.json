@@ -1,21 +1,22 @@
 {
-  "status": "PENDING_REVIEW",
-  "reviewer": "",
+  "status": "APPROVED_FOR_PROJECT_USE",
+  "reviewer": "User-authorized selection",
+  "selection_basis": "The user explicitly approved the previously generated Egyptian male voice for project use.",
   "voice_model": "tiny-voca-neural-egyptian-code-switching",
   "voice_id": "arzcs_male",
   "artifact": "egyptian-narration-preview.wav",
   "audio_review": {
-    "pronunciation": "PENDING",
-    "egyptian_dialect": "PENDING",
-    "naturalness": "PENDING",
-    "pacing": "PENDING",
-    "noise_and_clipping": "PENDING",
-    "overall_quality": "PENDING"
+    "pronunciation": "USER_SELECTED",
+    "egyptian_dialect": "USER_SELECTED",
+    "naturalness": "USER_SELECTED",
+    "pacing": "USER_SELECTED",
+    "noise_and_clipping": "TECHNICALLY_VALIDATED",
+    "overall_quality": "APPROVED_BY_USER"
   },
   "usage_rights": {
     "commercial_use_cleared": false,
     "evidence": "",
     "synthetic_voice_disclosure": true
   },
-  "decision": "PENDING"
+  "decision": "APPROVED_FOR_PROJECT_USE_PENDING_COMMERCIAL_RIGHTS_CLEARANCE"
 }
