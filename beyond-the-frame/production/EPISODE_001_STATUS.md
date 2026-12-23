@@ -104,3 +104,25 @@ Next actions:
 6. Re-run the main-episode readiness gate. Render only after every release gate passes; validate the resulting MP4's duration, frame rate, dimensions, audio streams and full decode before considering publication.
 
 The release remains **BLOCKED**. No approval, rights clearance, final main-episode render or YouTube publication is inferred from the successful audition workflows.
+
+
+## Automation review — 2026-12-23 (latest verified branch activity)
+
+Latest observed branch head in this review: `33ad12a1ad2c95c1c9ce3e9626aead3e441eb3a9`.
+
+- Code and manifest quality: **PASSED** — [run 51220820421](https://github.com/omar3zz/Ai-Story-video/actions/runs/51220820421). The single validation job completed dependency installation, Remotion type-check, Python compilation, episode JSON validation, subtitle timing/manifest tests, voice handoff tests and story timing/format validation.
+- Episode build: **FAILED CLOSED** — [run 51220820450](https://github.com/omar3zz/Ai-Story-video/actions/runs/51220820450). Both episode manifests validated, but teaser creative preflight failed. Its log explicitly reports that the Explorer master remains a candidate, no canonical approved artifact is recorded, the incoming manifest is not approved for production, all eight teaser takes lack human visual approval and video files, and the selected voice has no evidenced commercial-use clearance and is not a supported reviewed speaker. Main-episode check and all render/media/publish steps were skipped. No video was rendered.
+- Main episode readiness check: **FAILED CLOSED** — [run 51219353398](https://github.com/omar3zz/Ai-Story-video/actions/runs/51219353398). The seven Tiny-Voca WAV audition files were imported without overwriting approvals. The voice check blocked because named human approval/date and commercial-use evidence are absent and no exact WAV hashes have been approved. The main preflight reports no approved canonical Explorer asset/path/hash, no approved shot manifest, seven missing/unapproved clips and still reviews, no approved series voice profile, no final narration mix, and no hash-bound Arabic/English subtitle approvals. Subtitle review materials were uploaded as artifact [17614408640](https://github.com/omar3zz/Ai-Story-video/actions/runs/51219353398/artifacts/17614408640); upload does not constitute subtitle approval. Render, media validation and final publication were skipped.
+- MPFB2 hero base-rig prototype: **workflow succeeded** — [run 51220820483](https://github.com/omar3zz/Ai-Story-video/actions/runs/51220820483). It installed Blender/MPFB2/Rigify, built a human base rig, encoded a turntable preview and uploaded artifact [17618048427](https://github.com/omar3zz/Ai-Story-video/actions/runs/51220820483/artifacts/17618048427) (6,919,384 bytes). This is explicitly a base-rig prototype, not an approved dressed canonical Explorer and not evidence of visual/deformation approval.
+- Earlier same-day build attempts [51219360871](https://github.com/omar3zz/Ai-Story-video/actions/runs/51219360871), [51219346651](https://github.com/omar3zz/Ai-Story-video/actions/runs/51219346651), [51217810291](https://github.com/omar3zz/Ai-Story-video/actions/runs/51217810291) and [51217589888](https://github.com/omar3zz/Ai-Story-video/actions/runs/51217589888) also failed at the teaser creative-readiness gate. The newer run 51220820450 confirms that the gate remains blocked.
+
+### Verified next actions
+
+1. Treat artifact 17618048427 as a rigging prototype only. Complete the dressed Explorer identity, inspect the face/wardrobe/props, run deformation tests, and only then record a canonical file path and measured SHA-256 with the required approval.
+2. For the teaser, provide eight actual scene video assets and named visual reviews; update the incoming manifest only after review, never to bypass it.
+3. For the main episode, create seven approved stills and clips tied to the exact canonical character hash.
+4. Review the imported voice WAVs by listening to the exact takes; record reviewer/date and approved per-scene hashes only after an actual decision. Obtain model, dataset and output-use rights evidence before any commercial release.
+5. Review the generated bilingual subtitle artifact and approve the exact Arabic and English SRT hashes. The successful subtitle-generation step is not a review decision.
+6. Re-run both readiness gates. Render only after all checks pass, then verify the MP4's duration, dimensions, frame rate, audio and full decode.
+
+The release remains **BLOCKED**. The green quality run proves code/manifest checks only. Neither the successful base-rig workflow nor the successful voice/subtitle artifact uploads establish a canonical character, approved voice, cleared rights, approved footage, validated episode MP4 or YouTube publication.
