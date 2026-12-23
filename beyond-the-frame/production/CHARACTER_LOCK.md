@@ -44,3 +44,8 @@ After review, update this file with the approved artifact name, SHA-256, review 
 ## Production rule
 
 Every shot manifest must reference `BTF-EXPLORER-2069` and the approved master asset version. A shot that drifts from the identity is rejected and regenerated; do not fix continuity by changing the canonical character.
+
+
+## 2026-12-23 candidate update
+
+A new 2D concept/reference sheet was generated and recorded in `HERO_REFERENCE_SHEET_CANDIDATE.md`. It is a design candidate only; it is not a canonical image, rigged character, GLB, or approved episode asset. The existing approval gate remains unchanged and closed.
