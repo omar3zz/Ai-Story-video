@@ -52,11 +52,11 @@ jobs:
 
       - name: Check teaser production readiness
         id: creative
-        run: python beyond-the-frame/scripts/creative_preflight.py --report-only
+        run: python beyond-the-frame/scripts/creative_preflight.py
 
       - name: Check main episode production readiness
         id: main_creative
-        run: python beyond-the-frame/scripts/main_episode_preflight.py --report-only
+        run: python beyond-the-frame/scripts/main_episode_preflight.py
 
       - name: Install Remotion dependencies
         if: steps.creative.outputs.ready == 'true'
