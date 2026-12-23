@@ -24,13 +24,24 @@
       "artifact_name": "beyond-frame-mpfb2-hero-base-rig-prototype",
       "status": "BASE_RIG_PROTOTYPE_ONLY_NOT_EPISODE_CHARACTER",
       "run_url": "https://github.com/omar3zz/Ai-Story-video/actions/runs/49832565742"
+    },
+    {
+      "workflow": "ChatGPT image generation — hero reference sheet candidate v0.1",
+      "generated_at": "2026-12-23",
+      "artifact_type": "2D_PNG_REFERENCE_SHEET",
+      "delivery": "conversation_attachment_not_committed_to_repository",
+      "local_filename": "a_cinematic_character_design_sheet_composite_in_a.png",
+      "resolution": "1536x1024",
+      "sha256": "89bfa02e6c009ff31c5f196079efb14b8ded4665231e25d85589a02b8adc78c8",
+      "status": "CANDIDATE_CONCEPT_ONLY_NOT_CANONICAL",
+      "review_note": "Promising design direction; 2D sheet only. Face consistency across small views, compass details, costume precision and all 3D/rig/deformation checks remain unverified."
     }
   ],
   "visual_approval": {
     "approved": false,
     "reviewer": "ChatGPT project operator",
     "reviewed_at": "2026-12-20",
-    "reason": "Artifact 17335922498 front, three-quarter and profile turnarounds were visually inspected and rejected. Face identity is unfinished; hair reads as crude cap/strands; wardrobe silhouette/materials do not match the locked travel outfit; backpack, left wristwatch and brass compass are not visibly established; exposure obscures material quality. No motion/deformation approval.",
+    "reason": "Existing 3D candidates remain rejected/unapproved. A new ChatGPT-generated 2D concept sheet was created on 2026-12-23 and logged as candidate only; it is not a rigged model and has not passed human approval, 3D deformation or continuity checks.",
     "required_checks": [
       "same finished face and hair across front, three-quarter, profile and rear",
       "specified jacket, charcoal shirt, utility trousers and hiking boots with credible tailored silhouette",
@@ -51,6 +62,6 @@
     }
   },
   "reuse_policy": "All episode shots must use one exact master character asset after visual and deformation approval. Never generate independent replacement faces or costume variants.",
-  "last_verified": "2026-12-20",
-  "next_required_action": "Replace the current MPFB2 surface-shell approach with a properly modeled/sculpted character and tailored garments; do not promote the current candidate."
+  "last_verified": "2026-12-23",
+  "next_required_action": "Review the new 2D concept sheet; then create a clean master reference and rigged 3D asset from the same identity. Keep episode gate closed until actual GLB, deformation test and approved footage exist."
 }
