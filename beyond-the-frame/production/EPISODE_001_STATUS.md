@@ -126,3 +126,24 @@ Latest observed branch head in this review: `33ad12a1ad2c95c1c9ce3e9626aead3e441
 6. Re-run both readiness gates. Render only after all checks pass, then verify the MP4's duration, dimensions, frame rate, audio and full decode.
 
 The release remains **BLOCKED**. The green quality run proves code/manifest checks only. Neither the successful base-rig workflow nor the successful voice/subtitle artifact uploads establish a canonical character, approved voice, cleared rights, approved footage, validated episode MP4 or YouTube publication.
+
+
+## Automation review — 2026-12-24 (latest verified branch activity)
+
+Latest branch head observed: `dd47f6207c414bed4605517deb4624a5f51ec81f` (the status-document commit itself). No newer run was present in the latest 12 branch runs returned by GitHub at review time.
+
+- Latest code/manifest quality run: **PASSED** — [run 51263583773](https://github.com/omar3zz/Ai-Story-video/actions/runs/51263583773), pushed at 2026-12-23 06:13 UTC on commit `dd47f6207c414bed4605517deb4624a5f51ec81f`. Its validation job completed dependency installation, Remotion type-check, Python compilation, episode JSON validation, bilingual subtitle timing/manifest tests, voice handoff tests, and story timing/format checks.
+- Latest episode build: **FAILED CLOSED at teaser creative preflight** — [run 51263584017](https://github.com/omar3zz/Ai-Story-video/actions/runs/51263584017), same commit, pushed at 2026-12-23 06:13 UTC. Both shot manifests and both episode JSON manifests passed their structural checks. The creative preflight then failed. The log states: Explorer master remains a candidate and has not passed named visual/deformation review; no approved canonical Explorer artifact is recorded; incoming manifest is not approved for production; all eight teaser shots lack human visual approval, generation prompt/timestamp evidence, and video files; voice commercial-use rights lack evidence; and the selected voice is not one of the supported reviewed VoiceTut, Shakir, or Cairo-TTS speakers. The main-episode readiness step and all render, media-validation and artifact-publication steps were skipped. No render was attempted.
+- The latest successful MPFB2 base-rig prototype remains [run 51220820483](https://github.com/omar3zz/Ai-Story-video/actions/runs/51220820483), with artifact [17618048427](https://github.com/omar3zz/Ai-Story-video/actions/runs/51220820483/artifacts/17618048427). It is a prototype only and does not satisfy the canonical Explorer visual/deformation approval gate.
+- Earlier main-episode readiness check [run 51219353398](https://github.com/omar3zz/Ai-Story-video/actions/runs/51219353398) failed closed on missing canonical Explorer asset/path/hash, approved seven-shot manifest and clips/stills, reviewed series voice profile and commercial rights, final narration mix, and hash-bound Arabic/English subtitle approvals. Its subtitle artifact upload is review material only, not approval.
+
+### Verified next actions
+
+1. Finish the dressed Explorer asset from the rig prototype, then perform named visual and deformation review. Record the canonical asset path and measured hash only after that review.
+2. Supply actual eight teaser video takes with generation provenance and human visual review; do not change incoming status to approved before those checks occur.
+3. Resolve the voice speaker compatibility gate using a supported, reviewed speaker. Separately establish model, dataset and output-use rights evidence; technical generation success is not rights clearance.
+4. For the 235-second main episode, create seven approved stills and video clips tied to the exact canonical character hash.
+5. Review the exact Arabic and English subtitle files and bind approval to their measured hashes.
+6. Re-run readiness checks. Only then render and validate a real MP4's duration, frame rate, dimensions, audio streams and full decode.
+
+The branch's latest quality checks pass, but the latest production build still fails at creative preflight. Release remains **BLOCKED**; no final MP4 or YouTube publication is evidenced. No approvals, hashes, or rights clearance were created by this review.
