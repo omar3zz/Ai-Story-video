@@ -147,3 +147,14 @@ Latest branch head observed: `dd47f6207c414bed4605517deb4624a5f51ec81f` (the sta
 6. Re-run readiness checks. Only then render and validate a real MP4's duration, frame rate, dimensions, audio streams and full decode.
 
 The branch's latest quality checks pass, but the latest production build still fails at creative preflight. Release remains **BLOCKED**; no final MP4 or YouTube publication is evidenced. No approvals, hashes, or rights clearance were created by this review.
+
+
+## Verified production review — 2026-12-24 (artifact inspected)
+
+- Branch head at review start: `6fd8e53e2fcc0aadff69a8d4fa342ac520947851`. Code/manifest quality run [51524871443](https://github.com/omar3zz/Ai-Story-video/actions/runs/51524871443) passed; episode build [51524871328](https://github.com/omar3zz/Ai-Story-video/actions/runs/51524871328) failed closed at creative preflight.
+- The latest build log confirms structural manifest checks passed, but production preflight blocked because the hero is still a candidate, no canonical approved artifact is recorded, all eight teaser shots lack approved video files and named visual review, and the selected voice lacks commercial-use evidence and supported-speaker review. Render, media validation and publish steps were skipped; no MP4 was produced.
+- The successful hero workflow [51220820483](https://github.com/omar3zz/Ai-Story-video/actions/runs/51220820483) produced artifact [17618048427](https://github.com/omar3zz/Ai-Story-video/actions/runs/51220820483/artifacts/17618048427). The ZIP was downloaded and inspected. Its preview is H.264, 540x960, 24 fps, 4 seconds. A frame was visually inspected: the subject is a primitive capsule/blockout mannequin and does not match the approved Explorer identity. The build report itself says `BASE_RIG_PROTOTYPE_CREATED` and `NOT_APPROVED_FOR_EPISODE_USE`; it lists the finished face, hair, jacket, trousers, boots, backpack, watch, compass and turnaround approval as not yet created.
+- The prototype script's clothing/props are root-parented overlays, not fitted/skinned garments. The turntable is not a deformation test. Therefore the workflow success is limited to base mesh/rig/export/preview generation.
+- Detailed evidence: [HERO_PROTOTYPE_VISUAL_QA_2026-12-24.md](HERO_PROTOTYPE_VISUAL_QA_2026-12-24.md).
+
+**Release remains BLOCKED.** No character approval, approved footage, commercial voice clearance, final MP4 or YouTube publication is evidenced. Do not bypass the readiness gates or label candidate media as approved.
