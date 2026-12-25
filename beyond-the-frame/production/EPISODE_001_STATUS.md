@@ -158,3 +158,32 @@ The branch's latest quality checks pass, but the latest production build still f
 - Detailed evidence: [HERO_PROTOTYPE_VISUAL_QA_2026-12-24.md](HERO_PROTOTYPE_VISUAL_QA_2026-12-24.md).
 
 **Release remains BLOCKED.** No character approval, approved footage, commercial voice clearance, final MP4 or YouTube publication is evidenced. Do not bypass the readiness gates or label candidate media as approved.
+
+
+## Automation review — 2026-12-25 (latest observed branch runs)
+
+Latest observed branch head in this review: `69761b1c0b6943d0eeb8b70e1fdb67169899e3d5`. The latest run list returned by GitHub was current through 2026-12-24 06:30 UTC.
+
+- Code and manifest quality: **PASSED** — [run 51527020777](https://github.com/omar3zz/Ai-Story-video/actions/runs/51527020777), commit `69761b1c0b6943d0eeb8b70e1fdb67169899e3d5`. All steps in the validation job succeeded: dependency install, Remotion type-check, Python compilation, episode JSON, subtitle timing/manifest integrity, voice handoff and story timing/format.
+- Build workflow: **FAILED CLOSED** — [run 51527020798](https://github.com/omar3zz/Ai-Story-video/actions/runs/51527020798), same commit. Both teaser and 235-second main manifests validated, and the still-first shot-manifest checker passed while explicitly reporting both productions BLOCKED. The teaser creative preflight then failed. The main-episode check and all rendering/media/publication steps were skipped.
+- Exact teaser creative-preflight blockers from job `render-short` (job ID `159244286362`): Explorer master remains a candidate; no named visual/deformation approval or canonical artifact is recorded; incoming manifest is not approved for production; all eight selected takes lack human visual approval, prompt/generation timestamp and video files; voice commercial-use rights are not evidenced; and the voice speaker is not one of the supported reviewed VoiceTut, Shakir or Cairo-TTS speakers.
+- The workflow emitted a deprecation warning that checkout/setup actions currently target Node.js 20 and will be forced to Node.js 24 on GitHub runners. This is a maintenance warning, not the cause of the creative-preflight failure.
+- Earlier build run [51527002246](https://github.com/omar3zz/Ai-Story-video/actions/runs/51527002246) also failed. The quality run on its commit [51527002158](https://github.com/omar3zz/Ai-Story-video/actions/runs/51527002158) was cancelled during successive pushes. The later quality run 51527020777 passed on the newer branch head.
+- The latest run list contained no newer successful render or final-video artifact. This review therefore does not establish that either the teaser or the 235-second main episode was rendered.
+
+### Main-episode asset manifest state
+
+The current `production/shots/episode-001-main.json` still lists seven shots as `PLANNED`, with null still/clip SHA-256 values, null reviewer/review timestamps, pending decisions and unchecked identity/wardrobe/props/composition/anatomy checks. Character version remains `1.0.0-candidate` and `CANDIDATE_NOT_APPROVED`.
+
+The current `production/HERO_ASSET_MANIFEST.json` still declares `NO_APPROVED_CANONICAL_VISUAL_ASSET` and `canonical_artifact: null`. The 2D concept sheet is explicitly `CANDIDATE_CONCEPT_ONLY_NOT_CANONICAL`; the earlier dressed candidate is recorded as rejected after visual QA; the MPFB2 output is a base-rig prototype only.
+
+### Verified next actions
+
+1. Complete one consistent Explorer master asset; verify face, hair, wardrobe, backpack, left-wrist watch and brass compass; complete rig/deformation checks; then record actual canonical artifact path, measured hash and required approval.
+2. For the teaser, supply eight actual video takes with prompt/model/generation provenance and named visual review for each exact take. Keep incoming manifest unapproved until those checks are real.
+3. For the main episode, create seven actual stills and clips tied to the same approved character hash; fill their real metadata and review records only after inspection.
+4. Select a supported reviewed voice speaker, listen to the exact WAV takes, record reviewer/date and approved take hashes only after a real decision, and attach evidence for model, dataset and output-use rights.
+5. Review Arabic and English subtitle files against measured dialogue timings and approve their exact hashes.
+6. Re-run readiness. Render only after all release gates pass, then validate the final MP4's duration, dimensions, frame rate, audio streams and full decode.
+
+Release remains **BLOCKED**. Successful code/manifest checks and a passing still-first manifest syntax check do not mean footage exists or a video was rendered. No human approval, rights clearance or YouTube publication is inferred.
