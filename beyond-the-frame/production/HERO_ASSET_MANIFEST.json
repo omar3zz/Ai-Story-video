@@ -34,17 +34,30 @@
       "resolution": "1536x1024",
       "sha256": "89bfa02e6c009ff31c5f196079efb14b8ded4665231e25d85589a02b8adc78c8",
       "status": "CANDIDATE_CONCEPT_ONLY_NOT_CANONICAL",
-      "review_note": "Promising design direction; 2D sheet only. Face consistency across small views, compass details, costume precision and all 3D/rig/deformation checks remain unverified."
+      "review_note": "2D sheet only; not a rigged model. Face consistency, compass details, costume precision and 3D/rig/deformation checks remain unverified."
+    },
+    {
+      "workflow": "Library character turnaround reference recovered for production handoff",
+      "generated_at": "2026-12-17",
+      "artifact_type": "2D_PNG_CHARACTER_TURNAROUND_AND_EXPRESSION_SHEET",
+      "source_library_filename": "ورقة تصميم شخصية المغامر الشاب.png",
+      "resolution": "1199x1312",
+      "sha256": "f13f60e1649d2571929a111a22986005cb7a4c3cc587b092c19291f80e46907b",
+      "size_bytes": 2439801,
+      "delivery": "RECOVERED_FROM_CHATGPT_LIBRARY_AND_STAGED_IN_CURRENT_WORKSPACE_ONLY_NOT_UPLOADED_TO_GITHUB",
+      "status": "REFERENCE_CANDIDATE_NOT_CANONICAL",
+      "review_note": "Visually inspected: four full-body views (front, three-quarter, profile, rear) and five facial expressions; dark wavy hair, short beard/stubble, brown explorer jacket, dark shirt, cargo trousers, boots, backpack, wristwatch and brass compass. This is a useful 2D guide, not a 3D asset or rig. Confirm it is the intended final character before canonical approval."
     }
   ],
   "visual_approval": {
     "approved": false,
     "reviewer": "ChatGPT project operator",
-    "reviewed_at": "2026-12-20",
-    "reason": "Existing 3D candidates remain rejected/unapproved. A new ChatGPT-generated 2D concept sheet was created on 2026-12-23 and logged as candidate only; it is not a rigged model and has not passed human approval, 3D deformation or continuity checks.",
+    "reviewed_at": "2026-12-25",
+    "reason": "The recovered Library turnaround is a strong visual reference candidate, but it has not been confirmed as the user's final chosen design and is not a rigged 3D asset. Existing 3D candidates remain unapproved.",
     "required_checks": [
+      "user confirms this exact turnaround as the final identity reference",
       "same finished face and hair across front, three-quarter, profile and rear",
-      "specified jacket, charcoal shirt, utility trousers and hiking boots with credible tailored silhouette",
+      "specified jacket, dark shirt, utility trousers and hiking boots with credible tailored silhouette",
       "backpack and straps visibly plausible",
       "watch fixed to left wrist",
       "same aged brass compass with star needle clearly visible and correctly held",
@@ -53,15 +66,15 @@
       "GLB import and prop parenting validated"
     ],
     "last_inspected_artifact": {
-      "run_id": 50553652446,
-      "artifact_id": 17335922498,
-      "artifact_sha256": "d75abfd6a2c156bac357a2904cbbe587157ca892faf37910737922e01ad830fe",
-      "inspection": "front, three-quarter and profile PNGs visually inspected; build report/log reviewed",
-      "result": "REJECTED_NOT_FOR_EPISODE_USE",
-      "inspected_at": "2026-12-20"
+      "source": "ChatGPT Library",
+      "filename": "ورقة تصميم شخصية المغامر الشاب.png",
+      "sha256": "f13f60e1649d2571929a111a22986005cb7a4c3cc587b092c19291f80e46907b",
+      "inspection": "full image visually inspected; four turnarounds and five facial expressions are visible",
+      "result": "REFERENCE_CANDIDATE_ONLY_NOT_APPROVED_FOR_EPISODE_USE",
+      "inspected_at": "2026-12-25"
     }
   },
   "reuse_policy": "All episode shots must use one exact master character asset after visual and deformation approval. Never generate independent replacement faces or costume variants.",
-  "last_verified": "2026-12-23",
-  "next_required_action": "Review the new 2D concept sheet; then create a clean master reference and rigged 3D asset from the same identity. Keep episode gate closed until actual GLB, deformation test and approved footage exist."
+  "last_verified": "2026-12-25",
+  "next_required_action": "Transfer the exact PNG binary into the repository or Colab, confirm it is the user's intended final identity reference, then build and visually validate a rigged 3D master asset. Keep the episode gate closed until actual GLB, deformation test and approved footage exist."
 }
