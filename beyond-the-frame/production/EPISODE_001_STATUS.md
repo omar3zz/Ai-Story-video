@@ -187,3 +187,35 @@ The current `production/HERO_ASSET_MANIFEST.json` still declares `NO_APPROVED_CA
 6. Re-run readiness. Render only after all release gates pass, then validate the final MP4's duration, dimensions, frame rate, audio streams and full decode.
 
 Release remains **BLOCKED**. Successful code/manifest checks and a passing still-first manifest syntax check do not mean footage exists or a video was rendered. No human approval, rights clearance or YouTube publication is inferred.
+
+
+## Verified production review — 2026-12-25 (latest GitHub run + Colab screenshot)
+
+Latest observed branch head: `f04bcccd2046fef1016986a5a340efd18b7b0da9`.
+
+- Code and manifest quality: **PASSED** — [run 51741627306](https://github.com/omar3zz/Ai-Story-video/actions/runs/51741627306). This establishes repository validation only.
+- Episode build: **FAILED CLOSED** — [run 51741627209](https://github.com/omar3zz/Ai-Story-video/actions/runs/51741627209), job `render-short` (`159953634409`). Both episode JSON manifests and still-first shot manifests passed structural checks. Creative preflight then blocked the teaser. All eight teaser takes still lack named visual review, generation prompt/timestamp provenance and actual video files. The Explorer master remains a candidate with no approved canonical artifact or deformation review. Voice commercial-use rights are not evidenced, and the selected speaker is not one of the supported reviewed VoiceTut, Shakir or Cairo-TTS speakers. Main-episode readiness, Remotion install/type-check, footage staging, voice assembly, render, media validation and publication were skipped. No MP4 was rendered.
+- The latest Colab screenshot supplied on 2026-12-25 shows a connected session and a completed cell that reports successful creation of Arabic and English SRT files under `/content/Beyond_The_Frame/assets/subtitles/`. This is evidence of subtitle file generation in that Colab session only; the screenshot does not establish review/approval, hash registration, audio synchronization, GPU availability, generated footage or a final video.
+- The screenshot's subsequent vertical-video/concat cell and ffprobe/download cell are visible but have no execution output shown. Therefore a silent vertical candidate or downloadable MP4 is not verified from the screenshot.
+- The same screenshot shows Gemini stating GPU is not currently available for heavy video generation and offering an action to enable T4. No CUDA/T4 confirmation is visible. The previous Colab diagnostic also reported `torch.cuda.is_available() == False`; do not assume GPU was enabled.
+
+### Current verified state
+
+1. Repository code/manifest checks pass.
+2. Arabic and English SRT generation was reported successful in the Colab session, but subtitle review and hash-bound approval remain pending.
+3. Canonical character remains unapproved.
+4. All eight teaser video files remain missing/unapproved in the repository preflight.
+5. Voice speaker review and commercial-use rights remain unresolved.
+6. No verified final MP4, final audio mix, or publication exists.
+
+### Next actions — fail-closed
+
+1. In Colab, verify `nvidia-smi`, `torch.cuda.is_available()`, GPU name and memory. If T4 is unavailable, do not run Wan2.1; choose a genuinely free feasible alternative and disclose quality limitations.
+2. Preserve the generated SRT files and compute SHA-256; inspect timing against actual narration before any approval.
+3. Do not treat the screenshot's unexecuted vertical/concat and ffprobe cells as completed work. Run them only against actual generated footage, then inspect the resulting MP4 and streams.
+4. Complete and inspect one canonical Explorer asset and deformation test before using it in shots.
+5. Generate actual shot media with prompt/model/timestamp provenance and obtain visual review for every selected take.
+6. Resolve the supported-speaker and documented commercial-rights gates for narration/music.
+7. Re-run production preflight; render and publish only after all gates pass.
+
+Release remains **BLOCKED**. No approval, GPU activation, scene generation, final MP4, commercial voice clearance or YouTube publication is inferred from the latest evidence.
