@@ -219,3 +219,28 @@ Latest observed branch head: `f04bcccd2046fef1016986a5a340efd18b7b0da9`.
 7. Re-run production preflight; render and publish only after all gates pass.
 
 Release remains **BLOCKED**. No approval, GPU activation, scene generation, final MP4, commercial voice clearance or YouTube publication is inferred from the latest evidence.
+
+
+## Automation review — 2026-12-26
+
+Latest branch runs inspected from the GitHub Actions API (latest push activity observed 2026-12-25 UTC):
+
+- Code and manifest quality: **PASSED** on commit `829f090a6bf19158e12203a8e317774ab2be3eef` — [run 51851787762](https://github.com/omar3zz/Ai-Story-video/actions/runs/51851787762). All listed steps succeeded: dependency installation, Remotion type-check, Python compilation, episode JSON validation, subtitle timing/manifest tests, voice handoff tests, and story format validation.
+- Episode build: **FAILED CLOSED** on the same commit — [run 51851787795](https://github.com/omar3zz/Ai-Story-video/actions/runs/51851787795). Shot-manifest validation and both episode JSON preflights passed. The `creative_preflight` then failed for the 30-second teaser because the Explorer master remains a candidate, is not named-reviewed for visual/deformation approval, has no approved canonical artifact, and the incoming manifest is not explicitly approved for production. Each of teaser shots 01–08 lacks a human-reviewed selected take, prompt/generation timestamp, and actual video file. The log also reports that commercial-use rights for the selected voice are not evidenced and that the selected voice is not one of the supported reviewed VoiceTut, Shakir, or Cairo-TTS speakers. The main-episode readiness step and all render-related steps were skipped. No render was attempted.
+- The separate main-episode readiness workflow [run 51850719640](https://github.com/omar3zz/Ai-Story-video/actions/runs/51850719640) also completed with a blocked release gate. It successfully generated procedural ambience and subtitle review materials, checked all seven scenes/character/voice/subtitles/media, then deliberately failed the final gate. Remotion install, staging, 235-second render, media validation and final artifact publication were skipped.
+- Several rapid successive pushes produced cancelled quality runs and repeated blocked build runs; the latest quality run on commit `829f090a` is successful. The cancellations are not evidence of a current code-test failure.
+- The root `production/voice_review.json` currently records `APPROVED_FOR_PROJECT_USE_PENDING_COMMERCIAL_RIGHTS_CLEARANCE`, with reviewer text `User-authorized selection`, voice model `tiny-voca-neural-egyptian-code-switching`, voice ID `arzcs_male`, and `commercial_use_cleared: false`. This records a project-use selection, not commercial clearance or hash-bound approval of every final take. The build log independently rejects this model for the current creative preflight because it requires a supported reviewed VoiceTut, Shakir, or Cairo-TTS speaker.
+- `HERO_ASSET_MANIFEST.json` remains `NO_APPROVED_CANONICAL_VISUAL_ASSET`; its canonical artifact is null. The 2D reference remains a concept candidate, not a rigged approved character. The main seven-shot manifest remains `PREPRODUCTION` / `BLOCKED`, with shots still `PLANNED`, null media hashes and pending review.
+
+## Release decision — 2026-12-26
+
+Release remains **BLOCKED**. The latest green quality run establishes code/manifest test success only. The latest build is specifically the teaser build and stopped before rendering; it is not evidence of a teaser or main-episode MP4. The separate main-episode readiness run also did not render the 235-second episode.
+
+Next actions:
+1. Finish and record a canonical Explorer asset, including named visual/deformation review and verified artifact hash.
+2. Supply actual teaser shots 01–08 with generation prompts/timestamps, then record human review and media probes; separately supply the seven main-episode clips.
+3. Resolve the voice compatibility gate using a supported reviewed speaker, and attach evidence for the intended commercial use. Preserve the existing project-use selection record without treating it as rights clearance.
+4. Generate dialogue-aligned Arabic/English subtitle tracks from measured audio timings and obtain review bound to the exact output hashes.
+5. Re-run the teaser and main-episode gates independently; render and publish artifacts only after all respective gates pass full media validation.
+
+No human approval, asset hash, rights clearance, render or publication was fabricated or changed by this review.
