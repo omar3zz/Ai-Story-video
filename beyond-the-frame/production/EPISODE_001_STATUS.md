@@ -244,3 +244,29 @@ Next actions:
 5. Re-run the teaser and main-episode gates independently; render and publish artifacts only after all respective gates pass full media validation.
 
 No human approval, asset hash, rights clearance, render or publication was fabricated or changed by this review.
+
+
+## Verified cross-system review — 2026-12-27
+
+### GitHub Actions evidence
+- Latest branch head inspected: `b5e47df5ad24a425d38a4a47a26f67258661620a`.
+- Code/manifest quality passed: [run 51911262856](https://github.com/omar3zz/Ai-Story-video/actions/runs/51911262856). The validation job completed dependency installation, Remotion type-check, Python compilation, episode JSON validation, bilingual subtitle timing/manifest checks, voice handoff tests and story-format validation. This is a code/manifest result only.
+- Episode build failed closed: [run 51911262858](https://github.com/omar3zz/Ai-Story-video/actions/runs/51911262858), job `render-short` ID `160496854387`. Both episode manifests and shot-manifest structure checks passed, but creative preflight failed. The exact blockers are: no approved canonical Explorer asset or named visual/deformation review; all eight teaser shots lack reviewed video files and generation provenance; voice commercial-use rights are not evidenced; and the selected speaker is not among the supported reviewed VoiceTut, Shakir, or Cairo-TTS speakers. Main readiness, Remotion installation, footage staging, voice assembly, rendering, media validation and artifact publication were skipped. The log explicitly states no episode render was attempted.
+- A separate scheduled daily-export workflow passed on `main`: [run 51937598968](https://github.com/omar3zz/Ai-Story-video/actions/runs/51937598968). This is a separate workflow on `main`; it is not evidence that Episode 01 was rendered or published.
+
+### Character reference handoff
+- `HERO_ASSET_MANIFEST.json` still says `NO_APPROVED_CANONICAL_VISUAL_ASSET`, with `canonical_artifact: null`.
+- The 1199x1312 PNG reference remains a candidate only. Its recorded SHA-256 is `f13f60e1649d2571929a111a22986005cb7a4c3cc587b092c19291f80e46907b`; size is 2,439,801 bytes.
+- `prepare_character_reference.py` now checks existing local/Drive locations and, if missing in Colab, invokes the Colab upload picker once. It validates the PNG, dimensions and hash, then stages it at `/content/Beyond_The_Frame/reference/BTF_Explorer_Reference_Turnaround.png`.
+- The helper and handoff instructions are committed to this branch. However, this review has no live access to the user's Colab runtime or Google Drive, so it cannot verify that the PNG has actually been uploaded there or that the helper has been run. Do not claim Colab handoff complete until the Colab output prints `REFERENCE_READY` and the expected hash.
+
+### Required next execution in Colab
+1. Pull the latest `beyond-the-frame` branch.
+2. Run `python beyond-the-frame/production/prepare_character_reference.py`; if the Colab picker opens, select the original PNG once.
+3. Require `REFERENCE_READY`, dimensions `1199x1312`, size `2439801`, and exact SHA-256 above.
+4. Run `nvidia-smi` and check `torch.cuda.is_available()`, GPU name and VRAM. Do not download Wan2.1 unless GPU and free disk/VRAM are sufficient.
+5. Build the character with a reproducible Blender workflow; produce front/side/back/three-quarter turntable, face close-up and deformation tests. Export BLEND and GLB. Do not label the model approved until inspected against the reference.
+6. Preserve generated SRTs, but hash and review their timing against final narration. Resolve the supported voice speaker and commercial-use rights evidence.
+7. Generate actual shot footage with prompt/model/timestamp provenance and review each take. Only then rerun production preflight and render.
+
+**Release remains BLOCKED.** No live Colab GPU status, uploaded reference in Colab, approved 3D character, approved footage, cleared commercial voice rights, final MP4 or publication is evidenced by this review.
