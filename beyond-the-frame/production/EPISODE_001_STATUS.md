@@ -282,3 +282,24 @@ No human approval, asset hash, rights clearance, render or publication was fabri
 - Added [MASTER_EXECUTION_ROADMAP_AR.md](MASTER_EXECUTION_ROADMAP_AR.md), with deliverables, WP0–WP7, exact acceptance criteria, free-only fallback rules and reporting format.
 
 **Current release status: BLOCKED / preproduction.** No approved 3D character, reviewed scene footage, commercially cleared voice, final MP4, or verified publishing is evidenced.
+
+
+## Verified review — 2026-12-27 (latest GitHub Actions)
+
+- Latest branch head: `6ca679dc2e99838debf9a26a6db7baff7bc643dd`.
+- Latest code/manifest quality run: **PASSED** — [run 52054763099](https://github.com/omar3zz/Ai-Story-video/actions/runs/52054763099). All listed validation steps passed: Remotion type-check, Python compilation, episode JSON, bilingual subtitle/manifest checks, voice handoff and story-format validation. This is code/metadata validation only.
+- Latest episode build: **FAILED CLOSED** — [run 52054763167](https://github.com/omar3zz/Ai-Story-video/actions/runs/52054763167), job `render-short` ID `160953966332`. Both teaser (8-shot) and main (7-scene) manifests validated structurally, but creative preflight failed. The log explicitly reports: no approved canonical Explorer asset or named visual/deformation review; no approved canonical artifact; all eight teaser takes lack human visual review, prompt/timestamp provenance and actual video files; narration commercial-use rights are not evidenced; selected speaker is outside the supported reviewed VoiceTut, Shakir or Cairo-TTS set. Main readiness and all footage staging, voice assembly, render, media validation and artifact publication steps were skipped. **No render was attempted.**
+- The earlier Colab screenshot evidence recorded in this status file still reports `Generated candidate clips: 0`. This latest GitHub review does not provide live access to the current Colab runtime or Drive, so any later-reported local `.blend`, `.glb`, or edge-tts outputs remain unverified here until their paths, hashes and actual media probes are supplied.
+- The latest commit did not change the production gate or create episode footage. The release remains **BLOCKED / preproduction**.
+
+### Immediate next execution order
+
+1. In the current Colab runtime, inventory the exact files and hash-check the character reference, `.blend`, `.glb`, narration and any MP4s. Save the report and a Drive backup.
+2. Probe `nvidia-smi`, CUDA, free VRAM and disk. Do not download Wan2.1 until resource checks show it is feasible; if GPU is unavailable, use the documented free Blender/Eevee procedural fallback.
+3. Produce and visually inspect one real moving test shot before generating the eight teaser shots. A still-frame loop or audio mux is not a generated shot.
+4. Complete and approve the canonical character, with visual/deformation review and a measured hash.
+5. Resolve the supported reviewed voice-speaker gate and document commercial-use rights; keep the exact voice output under review until then.
+6. Generate, inspect and record provenance for each of the eight teaser shots and seven main scenes; then rerun both readiness gates independently.
+7. Render, probe and visually review the final MP4s only after every required gate passes.
+
+No files were deleted, no approval was fabricated, and no production status was promoted by this review.
