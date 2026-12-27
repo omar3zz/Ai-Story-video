@@ -303,3 +303,25 @@ No human approval, asset hash, rights clearance, render or publication was fabri
 7. Render, probe and visually review the final MP4s only after every required gate passes.
 
 No files were deleted, no approval was fabricated, and no production status was promoted by this review.
+
+
+## Automation review — 2026-12-27 (latest verified branch activity)
+
+Latest branch head observed: `b6c656b88821a95ee01fcca3c5b0deffc9317e55`.
+
+- Code and manifest quality: **PASSED** — [run 52058835593](https://github.com/omar3zz/Ai-Story-video/actions/runs/52058835593), created 2026-12-27 04:48:24 UTC. Its validation job completed dependency installation, Remotion type-check, Python compilation, episode JSON validation, bilingual subtitle timing/manifest checks, voice handoff tests, and story timing/format validation.
+- Episode 01 build: **FAILED CLOSED** — [run 52058835559](https://github.com/omar3zz/Ai-Story-video/actions/runs/52058835559), same commit and creation time. Shot-manifest validation passed; both episode JSON preflights passed (teaser: 8 shots / 30 seconds; main: 7 shots / 235 seconds). The teaser creative preflight then failed. Its log states: Explorer master remains a candidate; named visual/deformation review and canonical artifact record are absent; incoming manifest is not approved; all eight teaser shots lack human visual review, generation prompt/timestamp evidence and actual video files; the selected voice lacks documented commercial-use clearance and does not match a supported reviewed VoiceTut, Shakir or Cairo-TTS speaker. The main-episode readiness check and all Remotion installation, footage staging, voice assembly, render, media validation and artifact publication steps were skipped. No render was attempted and this run uploaded no build artifact.
+- Additional same-day attempts: quality [run 52054763099](https://github.com/omar3zz/Ai-Story-video/actions/runs/52054763099) passed; build [run 52054763167](https://github.com/omar3zz/Ai-Story-video/actions/runs/52054763167) failed. An earlier quality run [52054751249](https://github.com/omar3zz/Ai-Story-video/actions/runs/52054751249) was cancelled while a build [52054751283](https://github.com/omar3zz/Ai-Story-video/actions/runs/52054751283) failed. The newest pair is 52058835593 / 52058835559.
+- The current root voice review file records `APPROVED_FOR_PROJECT_USE` based on the user's earlier selection of Tiny-Voca `arzcs_male`, but explicitly records `commercial_use_cleared: false` and no rights evidence. The build gate additionally requires a supported reviewed speaker; project-use selection does not satisfy that separate gate.
+- The main episode shot manifest remains preproduction: seven shots are `PLANNED`, character asset status is `CANDIDATE_NOT_APPROVED`, reference SHA-256 values are null, still/clip SHA-256 values are null, and review decisions remain `PENDING`. The hero manifest still has no approved canonical visual asset.
+
+### Verified next actions
+
+1. Complete the Explorer master from the visual reference, run face/wardrobe/prop consistency and rig deformation checks, and record the canonical artifact only after an actual named review and measured hash.
+2. Generate the eight teaser video files from traceable prompts with timestamps/model provenance; inspect each selected take and record its real human review before approving the incoming manifest.
+3. For the main episode, produce seven stills and clips tied to the exact approved canonical character asset; collect media probes and SHA-256 values.
+4. Resolve the voice gate by selecting a supported reviewed speaker or changing the gate only through a documented, technically validated project decision. Separately obtain evidence for model, dataset and output commercial-use rights; do not infer rights from free access or user preference.
+5. Review Arabic and English dialogue subtitle files against measured audio timings and bind any approval to the exact file hashes.
+6. Re-run readiness checks. Render only after every gate passes, then validate duration, dimensions, frame rate, audio streams and full decode.
+
+Release remains **BLOCKED**. The latest green workflow proves code and manifest checks only. No teaser or 235-second main-episode MP4 was rendered by the latest build, no final artifact was uploaded, and no YouTube publication is evidenced. No approvals or rights status were changed in this review.
