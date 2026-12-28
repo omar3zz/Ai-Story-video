@@ -325,3 +325,27 @@ Latest branch head observed: `b6c656b88821a95ee01fcca3c5b0deffc9317e55`.
 6. Re-run readiness checks. Render only after every gate passes, then validate duration, dimensions, frame rate, audio streams and full decode.
 
 Release remains **BLOCKED**. The latest green workflow proves code and manifest checks only. No teaser or 235-second main-episode MP4 was rendered by the latest build, no final artifact was uploaded, and no YouTube publication is evidenced. No approvals or rights status were changed in this review.
+
+
+
+## Automation review — 2026-12-28 (latest verified GitHub Actions)
+
+Latest observed branch head: `268f13f4eedffe7d93a1f84d2855a568b15b09f0`.
+
+- Code and manifest quality: **PASSED** — [run 52070194001](https://github.com/omar3zz/Ai-Story-video/actions/runs/52070194001), created 2026-12-27 06:40:25 UTC. This validates code and manifests only.
+- Episode 01 build: **FAILED CLOSED** — [run 52070194002](https://github.com/omar3zz/Ai-Story-video/actions/runs/52070194002), same commit and timestamp. Job `render-short` ID `161003019308`. Structural shot-manifest checks passed (teaser 8 shots; main 7 shots / 235 seconds), but `creative_preflight` failed.
+- The build log explicitly reports: Explorer master remains a candidate; named visual/deformation review and approved canonical artifact are absent; incoming manifest is not approved; each of the eight teaser shots lacks a human-reviewed selected take, prompt or generation timestamp, and actual video file; voice commercial-use rights lack evidence; selected Tiny-Voca speaker is outside the supported reviewed VoiceTut, Shakir or Cairo-TTS set. Main readiness and all Remotion installation, footage staging, voice assembly, render, media validation and final artifact publication steps were skipped. **No render was attempted.**
+- The current `HERO_ASSET_MANIFEST.json` still says `NO_APPROVED_CANONICAL_VISUAL_ASSET`, with `canonical_artifact: null`. Its reference-sheet candidates remain candidate-only.
+- The current `voice_review.json` records `APPROVED_FOR_PROJECT_USE` for Tiny-Voca `arzcs_male`, but `commercial_use_cleared: false` and the rights evidence field is empty. The user-selected project voice and commercial rights are separate conditions; the workflow also requires a supported reviewed speaker.
+- The main shot manifest remains `PREPRODUCTION` / `BLOCKED`; seven scenes are planned, character status is candidate-not-approved, reference and media SHA-256 fields are null, and review decisions are pending.
+
+### Required next actions
+
+1. Complete the Explorer master and record it as canonical only after named visual and deformation review, a real repository artifact, and a measured hash.
+2. Produce the eight teaser video takes with prompt/model/time provenance; review each actual take and approve the incoming manifest only after review.
+3. Produce the seven main-episode stills and clips from the same approved character asset; probe each file and record its measured hash.
+4. Resolve the voice compatibility requirement and obtain documentary commercial-use rights evidence for model, dataset and outputs. Do not change the existing user selection record merely to bypass the separate rights/speaker checks.
+5. Review Arabic and English dialogue subtitles against measured narration timing and bind approvals to exact file hashes.
+6. Re-run preflight and render only when every gate passes; then validate duration, dimensions, frame rate, audio streams and full decode.
+
+Release remains **BLOCKED**. The latest green quality workflow is not a rendered episode. No final teaser or main MP4 was produced, no final build artifact was published, and no YouTube publication is evidenced by these runs. No approval or rights record was changed in this review.
