@@ -349,3 +349,29 @@ Latest observed branch head: `268f13f4eedffe7d93a1f84d2855a568b15b09f0`.
 6. Re-run preflight and render only when every gate passes; then validate duration, dimensions, frame rate, audio streams and full decode.
 
 Release remains **BLOCKED**. The latest green quality workflow is not a rendered episode. No final teaser or main MP4 was produced, no final build artifact was published, and no YouTube publication is evidenced by these runs. No approval or rights record was changed in this review.
+
+
+## Automation review — 2026-12-29 (latest verified GitHub Actions)
+
+Latest observed branch head: `9d40df99086e1f1c4d7c36d4328786ebfebe8c14`.
+
+- Latest code and manifest quality: **PASSED** — [run 52238482598](https://github.com/omar3zz/Ai-Story-video/actions/runs/52238482598), created 2026-12-28 06:19:51 UTC, run #270. Its `validate` job completed dependency installation, Remotion type-check, Python compilation, episode JSON validation, bilingual subtitle timing/manifest checks, voice handoff tests and story timing/format validation.
+- Latest Episode 01 build: **FAILED CLOSED** — [run 52238482616](https://github.com/omar3zz/Ai-Story-video/actions/runs/52238482616), created 2026-12-28 06:19:51 UTC, run #348, job `render-short` ID `161542271434`. Shot manifest checks passed but explicitly reported both teaser (8 shots / 30 seconds) and main (7 scenes / 235 seconds) as **BLOCKED**. Episode JSON structure checks passed. `creative_preflight` then failed.
+- The latest build log explicitly reports: Explorer remains a candidate, has not passed named visual/deformation review, and has no approved canonical artifact; the incoming manifest is not approved for production; all eight teaser shots lack human-reviewed selected takes, prompt or generation timestamp, and actual video files; the voice is approved for project use but has no evidenced commercial-use clearance; and the selected speaker is not one of the supported reviewed VoiceTut, Shakir or Cairo-TTS speakers. Main readiness, Remotion dependency installation, composition type-check, approved-footage staging, voice assembly, render, media validation and final artifact publication were skipped. **No episode render was attempted.**
+- Current `HERO_ASSET_MANIFEST.json` still records `NO_APPROVED_CANONICAL_VISUAL_ASSET` and `canonical_artifact: null`. Candidate reference sheets are not canonical or episode-approved.
+- Current `voice_review.json` records Tiny-Voca `arzcs_male` as `APPROVED_FOR_PROJECT_USE`, while `commercial_use_cleared` remains `false` and the evidence field is empty. The workflow's supported-speaker condition is separate from the user's project-use selection and rights clearance.
+- Current main shot manifest remains `PREPRODUCTION` / `BLOCKED`: seven shots are `PLANNED`, character status is `CANDIDATE_NOT_APPROVED`, reference and media SHA-256 fields are null, and reviews are `PENDING`. The teaser manifest likewise has eight planned shots with null generation provenance, null media hashes and pending reviews.
+- The branch head is still `9d40df99086e1f1c4d7c36d4328786ebfebe8c14`; these two latest runs are the newest runs returned by the branch-filtered Actions listing. No newer run appeared in the first ten results.
+
+### Required next actions
+
+1. In Colab, mount Drive and verify the exact original character-sheet binary exists; the latest screenshot/repository status did not establish that the PNG was uploaded into this runtime. Do not substitute Wan example images or metadata for the original.
+2. Confirm the Colab repository checkout is on `beyond-the-frame` at the current branch head, and inventory/hash actual source and output files before any model download.
+3. Check GPU, VRAM, disk and model availability before attempting Wan VACE; do not download a different Wan model as a substitute.
+4. Build and inspect one real character motion test, then complete the canonical character's visual and deformation review. Do not mark it approved before the actual asset is inspected.
+5. Generate and review each of the eight teaser clips with real prompt/model/timestamp provenance and measured file hashes; only then consider the incoming manifest for approval.
+6. Resolve the supported-speaker gate and obtain documentary commercial-use rights evidence. Keep the existing Tiny-Voca user selection record intact unless a verified, user-authorized decision changes it.
+7. Produce and review the seven main-episode scene assets and clips; verify every file with media probes and SHA-256 values.
+8. Re-run the readiness gates and render only after every required gate passes. Validate duration, dimensions, frame rate, audio streams and full decode.
+
+Release remains **BLOCKED**. The latest green run proves code/manifest validation only; the latest build did not render or publish an episode artifact. No YouTube publication is evidenced. This review changed no asset, approval, voice-rights or publication record.
