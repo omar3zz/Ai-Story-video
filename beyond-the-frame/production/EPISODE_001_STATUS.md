@@ -386,9 +386,13 @@ Latest verified branch head at review time: `05691cf8c8d84dd028a2c9861978d21e7e2
 - Episode Build #352: **FAILED** — [run 52669172580](https://github.com/omar3zz/Ai-Story-video/actions/runs/52669172580). Manifest validation passed, but `creative_preflight` blocked the teaser: Explorer master remains candidate/unreviewed, canonical artifact absent, incoming manifest not approved for production, all eight teaser takes lack human visual review and generation provenance, and their video files are missing or implausibly small. Voice commercial-use rights remain uncleared and the selected speaker is not one of the supported reviewed speakers. Render, media validation and artifact publication were skipped; no episode render was attempted.
 - Episode Build #350: **FAILED** — [run 52669162838](https://github.com/omar3zz/Ai-Story-video/actions/runs/52669162838), with the same creative-preflight blockers.
 
-## Additional verified Colab blocker
+## Colab notebook correction — 2026-12-30
 
-The current `colab/wan21_episode001_free_video_lab.ipynb` still clones Wan2.1 and downloads `Wan-AI/Wan2.1-T2V-1.3B`, then invokes `generate.py --task t2v-1.3B`. It is therefore a text-to-video notebook, not the required reference-to-video VACE workflow. Do not run its generation cells as the character-consistent production path. A corrected VACE notebook must be validated against the official model/repository and must stop on missing GPU, missing reference assets, insufficient storage or model/API incompatibility.
+- Replaced the obsolete T2V notebook with a one-shot Diffusers VACE reference-to-video test in `colab/wan21_episode001_free_video_lab.ipynb` — notebook commit `ab4d489de60f35cd3ef8be7e01705d9f9d4b92bd`.
+- The notebook now targets `Wan-AI/Wan2.1-VACE-1.3B-diffusers`, checks GPU/VRAM/disk before model download, mounts Drive, preserves existing assets, requires separate face/full-body references (or stops if only an uncropped sheet is found), runs one 480p test only, probes the real MP4, computes SHA-256, and saves the output/report to Drive as `GENERATED_UNREVIEWED`.
+- Official model card and Diffusers VACE example: https://huggingface.co/Wan-AI/Wan2.1-VACE-1.3B-diffusers . The model files are large (approximately 19GB in the repository file listing); the free Colab runtime is not guaranteed to have enough disk/VRAM or a T4. The notebook must stop rather than silently fall back to CPU or fake a result.
+- The notebook has been committed but has **not** been executed in Colab. No VACE model download, GPU inference, or video generation is claimed.
+
 
 ## Remaining release blockers
 
