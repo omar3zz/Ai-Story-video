@@ -1,0 +1,336 @@
+{
+  "version": "1.0.0",
+  "policy": "select only techniques supported by shot intent and runtime; never imply a technique was rendered merely because it was selected",
+  "techniques": {
+    "sculpting": {
+      "when": [
+        "character",
+        "statue",
+        "face",
+        "stone",
+        "engraved"
+      ],
+      "blender": [
+        "Sculpt Mode",
+        "Multiresolution",
+        "Voxel Remesh"
+      ],
+      "cost": "high",
+      "fallback": "normal/displacement maps and reviewed mesh assets"
+    },
+    "particles": {
+      "when": [
+        "sand",
+        "dust",
+        "grain",
+        "spark",
+        "debris",
+        "floating"
+      ],
+      "blender": [
+        "Geometry Nodes",
+        "Particle System"
+      ],
+      "cost": "medium",
+      "fallback": "instanced low-poly grains and composited dust"
+    },
+    "inverse_kinematics": {
+      "when": [
+        "walk",
+        "step",
+        "reach",
+        "hand",
+        "arm",
+        "foot",
+        "hold",
+        "turn"
+      ],
+      "blender": [
+        "Armature IK constraints",
+        "pole targets"
+      ],
+      "cost": "medium",
+      "fallback": "keyframed FK with constrained hand/prop targets"
+    },
+    "instancing": {
+      "when": [
+        "statue",
+        "copy",
+        "many",
+        "lights",
+        "pillar",
+        "repeat",
+        "corridor"
+      ],
+      "blender": [
+        "Geometry Nodes instances"
+      ],
+      "cost": "low",
+      "fallback": "linked duplicates"
+    },
+    "hair_simulation": {
+      "when": [
+        "hair",
+        "wind",
+        "hair moves"
+      ],
+      "blender": [
+        "Curves hair dynamics"
+      ],
+      "cost": "high",
+      "fallback": "static groom with subtle bone/shape-key motion"
+    },
+    "ray_tracing": {
+      "when": [
+        "reflection",
+        "mirror",
+        "glass",
+        "metal"
+      ],
+      "blender": [
+        "Cycles path tracing or supported Eevee ray tracing features"
+      ],
+      "cost": "high",
+      "fallback": "reflection probes, planar reflection where supported, authored highlights"
+    },
+    "pbr_materials": {
+      "when": [
+        "brass",
+        "copper",
+        "stone",
+        "sand",
+        "leather",
+        "glass",
+        "metal",
+        "cloth"
+      ],
+      "blender": [
+        "Principled BSDF",
+        "roughness/metallic maps"
+      ],
+      "cost": "low",
+      "fallback": "procedural Principled BSDF materials"
+    },
+    "emission": {
+      "when": [
+        "glow",
+        "cyan",
+        "blue line",
+        "needle",
+        "light",
+        "portal",
+        "eye"
+      ],
+      "blender": [
+        "Emission shader",
+        "Bloom/glare compositor"
+      ],
+      "cost": "low",
+      "fallback": "emission material plus compositor glare"
+    },
+    "displacement": {
+      "when": [
+        "terrain",
+        "dune",
+        "engraving",
+        "rough surface",
+        "stone relief"
+      ],
+      "blender": [
+        "Displacement modifier",
+        "shader displacement when supported"
+      ],
+      "cost": "medium",
+      "fallback": "bump/normal maps"
+    },
+    "hdri_sky": {
+      "when": [
+        "sky",
+        "desert",
+        "moon",
+        "sunset",
+        "horizon",
+        "environment"
+      ],
+      "blender": [
+        "World environment texture"
+      ],
+      "cost": "low",
+      "fallback": "procedural world gradient and area lights"
+    },
+    "normal_map": {
+      "when": [
+        "surface detail",
+        "stone",
+        "leather",
+        "metal",
+        "sand",
+        "engraving"
+      ],
+      "blender": [
+        "Normal Map node"
+      ],
+      "cost": "low",
+      "fallback": "procedural bump"
+    },
+    "volumetric_light": {
+      "when": [
+        "beam",
+        "volumetric",
+        "dust",
+        "corridor",
+        "portal",
+        "moonlight",
+        "fog"
+      ],
+      "blender": [
+        "Volume Scatter",
+        "compositor fog"
+      ],
+      "cost": "high",
+      "fallback": "2D light shafts and layered haze"
+    },
+    "erosion": {
+      "when": [
+        "eroded",
+        "ancient",
+        "weathered",
+        "ruin",
+        "worn",
+        "buried"
+      ],
+      "blender": [
+        "procedural erosion masks",
+        "Geometry Nodes"
+      ],
+      "cost": "medium",
+      "fallback": "texture masks and displacement"
+    },
+    "depth_of_field": {
+      "when": [
+        "macro",
+        "close-up",
+        "focus",
+        "rack focus",
+        "eye",
+        "compass",
+        "detail"
+      ],
+      "blender": [
+        "Camera DOF",
+        "focus object animation"
+      ],
+      "cost": "low",
+      "fallback": "compositor depth pass if available"
+    },
+    "ballistic_trajectory": {
+      "when": [
+        "thrown",
+        "fall",
+        "rise",
+        "debris",
+        "trajectory",
+        "against gravity",
+        "flying"
+      ],
+      "blender": [
+        "rigid-body/curve-follow animation"
+      ],
+      "cost": "medium",
+      "fallback": "keyframed arc with easing"
+    },
+    "color_grade": {
+      "when": [
+        "cinematic",
+        "night",
+        "moon",
+        "desert",
+        "blue",
+        "copper",
+        "mystery"
+      ],
+      "blender": [
+        "Color Management",
+        "Compositor curves/LUT"
+      ],
+      "cost": "low",
+      "fallback": "scene-referred grade in FFmpeg/Remotion"
+    },
+    "constraints": {
+      "when": [
+        "compass",
+        "hand",
+        "prop",
+        "attached",
+        "needle",
+        "statue",
+        "door"
+      ],
+      "blender": [
+        "Child Of",
+        "Copy Transforms",
+        "Track To"
+      ],
+      "cost": "low",
+      "fallback": "parenting plus keyframed transforms"
+    },
+    "motion_blur": {
+      "when": [
+        "fast",
+        "snap",
+        "sweep",
+        "rush",
+        "fall",
+        "rise",
+        "turn"
+      ],
+      "blender": [
+        "Cycles/Eevee motion blur if supported"
+      ],
+      "cost": "medium",
+      "fallback": "subtle post motion blur"
+    },
+    "cloth_simulation": {
+      "when": [
+        "jacket",
+        "cloth",
+        "fabric",
+        "cape",
+        "flag",
+        "wind",
+        "backpack"
+      ],
+      "blender": [
+        "Cloth modifier with pin groups"
+      ],
+      "cost": "high",
+      "fallback": "shape keys and restrained bone-driven cloth motion"
+    },
+    "time_remapping": {
+      "when": [
+        "slow",
+        "suddenly",
+        "snap",
+        "suspended",
+        "time",
+        "reverse",
+        "pause",
+        "three knocks"
+      ],
+      "blender": [
+        "Time remapping",
+        "keyframe retiming"
+      ],
+      "cost": "low",
+      "fallback": "editor speed curves with optical-flow only if artifact-free"
+    }
+  },
+  "global_invariants": [
+    "preserve BTF-EXPLORER-2069 identity, face, proportions, costume and props",
+    "one motivated camera move and one readable focal action per shot",
+    "no baked text, watermark or UI",
+    "record tool/model/version/prompt/time/seed when available and SHA-256 for every produced asset",
+    "never set reviewer, approval, rights or hash fields automatically",
+    "free-only: do not call paid APIs or consume paid credits"
+  ]
+}
