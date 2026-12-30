@@ -375,3 +375,21 @@ Latest observed branch head: `9d40df99086e1f1c4d7c36d4328786ebfebe8c14`.
 8. Re-run the readiness gates and render only after every required gate passes. Validate duration, dimensions, frame rate, audio streams and full decode.
 
 Release remains **BLOCKED**. The latest green run proves code/manifest validation only; the latest build did not render or publish an episode artifact. No YouTube publication is evidenced. This review changed no asset, approval, voice-rights or publication record.
+
+
+## Automation review — 2026-12-30
+
+Latest verified branch head at review time: `05691cf8c8d84dd028a2c9861978d21e7e2b8fa3`.
+
+- Scene-aware Creative Brain specification, technique library and planner were added: `production/AUTONOMOUS_CREATIVE_BRAIN.md`, `production/SCENE_TECHNIQUE_LIBRARY.json`, and `production/scene_director.py`.
+- Code and Manifest Quality: **PASSED** on commit `05691cf8c8d84dd028a2c9861978d21e7e2b8fa3` — [run 52669182127](https://github.com/omar3zz/Ai-Story-video/actions/runs/52669182127). This confirms the planner and existing quality checks ran successfully; it does not confirm media generation or release readiness.
+- Episode Build #352: **FAILED** — [run 52669172580](https://github.com/omar3zz/Ai-Story-video/actions/runs/52669172580). Manifest validation passed, but `creative_preflight` blocked the teaser: Explorer master remains candidate/unreviewed, canonical artifact absent, incoming manifest not approved for production, all eight teaser takes lack human visual review and generation provenance, and their video files are missing or implausibly small. Voice commercial-use rights remain uncleared and the selected speaker is not one of the supported reviewed speakers. Render, media validation and artifact publication were skipped; no episode render was attempted.
+- Episode Build #350: **FAILED** — [run 52669162838](https://github.com/omar3zz/Ai-Story-video/actions/runs/52669162838), with the same creative-preflight blockers.
+
+## Additional verified Colab blocker
+
+The current `colab/wan21_episode001_free_video_lab.ipynb` still clones Wan2.1 and downloads `Wan-AI/Wan2.1-T2V-1.3B`, then invokes `generate.py --task t2v-1.3B`. It is therefore a text-to-video notebook, not the required reference-to-video VACE workflow. Do not run its generation cells as the character-consistent production path. A corrected VACE notebook must be validated against the official model/repository and must stop on missing GPU, missing reference assets, insufficient storage or model/API incompatibility.
+
+## Remaining release blockers
+
+The canonical character asset and review, eight teaser videos and seven main-episode clips with provenance and review, commercial voice rights, supported reviewed voice take, reviewed bilingual subtitles, final mix and validated final MP4 remain unresolved. Release remains **BLOCKED**. No YouTube publication or paid-credit use is authorized.
