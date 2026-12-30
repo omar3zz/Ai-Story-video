@@ -397,3 +397,26 @@ Latest verified branch head at review time: `05691cf8c8d84dd028a2c9861978d21e7e2
 ## Remaining release blockers
 
 The canonical character asset and review, eight teaser videos and seven main-episode clips with provenance and review, commercial voice rights, supported reviewed voice take, reviewed bilingual subtitles, final mix and validated final MP4 remain unresolved. Release remains **BLOCKED**. No YouTube publication or paid-credit use is authorized.
+
+
+## Automation review — 2026-12-30 (latest verified Actions on branch)
+
+Verified branch head: `2fb816b9eeff266aaa576a8152652011fdef0ebb` (commit `fix(btf): preflight VACE inputs and ffmpeg before model download`).
+
+- Code and Manifest Quality run #279: **PASSED** — [run 52670905202](https://github.com/omar3zz/Ai-Story-video/actions/runs/52670905202), created 2026-12-30 03:26:14 UTC, job `validate` ID `163001710228`. Dependency installation, Remotion type-check, Python compilation, episode JSON validation, scene-aware Creative Brain plan, bilingual subtitle/manifest checks, Egyptian voice handoff test, and story timing/format validation all passed.
+- Episode 01 Build run #356: **FAILED CLOSED** — [run 52670905222](https://github.com/omar3zz/Ai-Story-video/actions/runs/52670905222), same commit and timestamp, job `render-short` ID `163001710320`. Teaser and main episode structural manifest checks passed (8-shot/30-second teaser; 7-scene/235-second main). `creative_preflight` failed.
+- Verified blockers from the build log: Explorer master is still a candidate; named visual/deformation review and approved canonical artifact are absent; incoming manifest is not approved for production; each of teaser shots 01–08 lacks human visual review, prompt or generation timestamp, and a usable video file; voice commercial-use rights lack evidence; selected speaker is not in the supported reviewed VoiceTut, Shakir, or Cairo-TTS set.
+- Main readiness, Remotion installation/type-check, approved footage staging, voice assembly, rendering, media validation, and final artifact publication were skipped. **No render was attempted and no build artifact was published.**
+- The current notebook change adds a pre-download guard for the installed `WanVACEPipeline.__call__` signature and checks `ffmpeg`/`ffprobe`. This is a defensive check only; it does not prove the selected `image` argument is the correct official reference-to-video input path. The notebook has not been executed in Colab; no model download or generated video is verified.
+
+### Next actions
+
+1. Resolve the VACE reference-to-video API against the installed official implementation before downloading weights; confirm the actual reference-image input contract, not just the presence of `image` and `prompt` parameters.
+2. Verify the original character sheet exists in the Colab/Drive runtime, preserve it, and create separate face and full-body references only from that source; stop if crop coordinates cannot be grounded.
+3. Complete the Explorer master and named visual/deformation review; record a canonical artifact and measured hash only after inspecting the actual file.
+4. Generate all eight teaser takes with prompt/model/time provenance, real video files and measured hashes; conduct and record actual human reviews before approving the incoming manifest.
+5. Resolve the supported reviewed-speaker requirement and obtain documentary commercial-use rights evidence. Do not infer clearance from free access or project-use approval.
+6. Produce and review the seven main-episode scene assets/clips, verify media metadata and hashes, then review bilingual subtitles and final audio mix.
+7. Re-run readiness checks. Render and validate only after every gate passes.
+
+Release remains **BLOCKED**. The green quality run proves code/manifest checks only. No episode render, final MP4, approval, commercial rights clearance, or YouTube publication is evidenced. No assets, approval records, rights records, or publication settings were changed in this review.
