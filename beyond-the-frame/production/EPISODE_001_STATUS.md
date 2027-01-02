@@ -447,3 +447,33 @@ Release remains **BLOCKED**. The latest successful quality workflow establishes 
 6. Re-run readiness checks; render only after all gates pass, then validate the actual MP4's duration, dimensions, frame rate, audio streams, and full decode.
 
 No asset, approval, voice-rights, or publication record was changed in this review. No paid credits were used, and no YouTube publication is evidenced or authorized.
+
+
+## Automation review — 2027-01-02 (verified latest branch Actions)
+
+Verified branch head at review: `f648eef0c601d900f79f97c0574ecd20530ea55b` (commit message: `docs(btf): update verified Jan 1 production review`). The branch-filtered Actions API returned the following newest runs, both on this head commit and created 2027-01-01 06:34:11 UTC:
+
+- Code and Manifest Quality run #281: **PASSED** — [run 53101291054](https://github.com/omar3zz/Ai-Story-video/actions/runs/53101291054). Job `validate` ID `164434653256` completed dependency installation, Remotion type-check, Python compilation, episode JSON validation, scene-aware creative direction plan, bilingual subtitle/manifest tests, voice handoff tests, and story timing/format checks.
+- Episode 01 Build run #358: **FAILED CLOSED** — [run 53101291028](https://github.com/omar3zz/Ai-Story-video/actions/runs/53101291028). Job `render-short` ID `164434653087`. Both short and main shot manifests were structurally valid but reported `BLOCKED`; the short and main episode JSON preflight checks passed. `creative_preflight` then failed.
+
+### Exact blockers from run #358 log
+
+- Explorer master is still a candidate and has not passed named visual/deformation review; no approved canonical Explorer artifact is recorded.
+- Incoming teaser manifest is not explicitly `approved_for_production`.
+- Teaser shots 01–08 each lack human visual review, prompt or generation timestamp provenance, and a usable video file.
+- Voice is marked approved for project use, but commercial-use rights are not cleared with evidence.
+- Voice review must select a supported reviewed VoiceTut, Shakir, or Cairo-TTS speaker.
+- The main readiness check, Remotion install/type-check, approved footage staging, voice assembly, render, media validation, and final artifact publication were skipped after the teaser gate failed. **No render was attempted.**
+
+Run #358 has no workflow artifacts. The repository Releases API returned an empty list at this review. The branch contains `BTF_wan_test.ipynb`, but repository presence does not establish that Colab executed it or produced `/content/test.mp4`; no such successful execution is evidenced by these GitHub Actions results.
+
+### Next actions
+
+1. Complete and inspect the canonical Explorer asset; record the real repository path and measured SHA-256 only after actual named visual and deformation review.
+2. Generate each of the eight teaser videos with prompt/model/time provenance; inspect the actual files and record human decisions before setting the incoming manifest to production-approved.
+3. Resolve the supported reviewed-speaker requirement and obtain documentary commercial-use rights evidence for the selected voice, model, dataset, and outputs.
+4. Produce and review the seven main-episode scene assets and clips tied to the approved canonical character.
+5. Review Arabic and English dialogue subtitles and the final narration mix, binding any approvals to measured file hashes.
+6. Re-run the readiness gates. Render only after every required gate passes; then validate the actual MP4's duration, dimensions, frame rate, audio streams, and full decode.
+
+Release remains **BLOCKED**. Run #281 proves code/manifest validation only; run #358 proves the creative preflight is still failing. No final teaser or main-episode MP4, rights clearance, new human approval, or YouTube publication is evidenced. No asset, approval, rights, or publication record was changed in this review.
